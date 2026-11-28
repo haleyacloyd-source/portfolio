@@ -56,6 +56,7 @@ I use AI as a collaborator that helps me explore and work faster, while I stay i
 ## Projects
 
 **What are you most proud of?**
+In terms of helping people, I'm proudest of leading the move from Adobe XD to Figma at Oneil. It was more than a tool switch. I designed how designers, account managers, project managers and developers work together, wrote the guides, and trained more than 30 people on the new workflow. Seeing a whole agency's jobs get easier and clearer because of a process I designed meant a lot to me. In terms of what I've created, I'm proudest of my work on Homefiniti, the platform behind more than 100 home builder websites. I'm redesigning it from the ground up, from the navigation and terminology to a new component-based interface, so that something complex finally feels simple for the people who use it every day.
 
 
 **What was the hardest problem you've worked on?**
