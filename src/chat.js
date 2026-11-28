@@ -8,7 +8,7 @@
   const AVATAR = 'assets/img/haley-portrait-crop.webp';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const SUGGESTED = ['How do you start a new project?', 'What did you design at Lowe’s?', 'How do you work with engineers?', 'What are you looking for next?'];
+  const SUGGESTED = ['How do you start a new project?', 'What did you design at Lowe’s?', 'How do you work with engineers?', 'What are you most proud of?'];
   const NOTE_KNOWN = "That’s not something I’ve written down yet, so I don’t want to guess. Email me and I’ll answer it myself.";
 
   // ---------- pre-written answers (used until the live chat is connected) ----------
@@ -27,9 +27,11 @@
     contact: ['Email is best, and I’ll get back to you.', [], true],
     chat: ['It’s an AI version of me. When you ask something, a small server function sends your question to Claude along with my resume, my case studies and notes I wrote just for this, and Claude answers in my words. If the answer isn’t in that material, it says so instead of guessing.', ['ai-assistant']],
     salary: ['That’s something I’d rather talk about directly. Email me and we can set up a time.', [], true],
+    proud: ['In terms of helping people, I’m proudest of leading Oneil’s move from Adobe XD to Figma. I designed how designers, account managers, project managers and developers work together, wrote the guides, and trained 30+ people. In terms of what I’ve created, I’m proudest of Homefiniti, which I’m redesigning from the ground up so something complex finally feels simple.', ['figma-way-of-working', 'homefiniti']],
     hello: ['Hi! Ask me anything about my work: the products I’ve designed, how I work, or what I’m like on a team.', []],
   };
   const RULES = [
+    ['proud', /\b(proud|favou?rite project|best work)\w*/i],
     ['salary', /\b(salary|pay|compensation|rate|money|paid)\w*/i],
     ['chat', /\b(this chat|chatbot|ai version|how does this|built this|claude)\w*/i],
     ['figma', /\b(figma|xd|migration|train(ed|ing)?|way of working|workflow)\w*/i],
@@ -46,7 +48,7 @@
     ['contact', /\b(contact|reach|email|hire|talk|call)\w*/i],
     ['hello', /^\s*(hi|hey|hello|hiya|howdy)\b/i],
   ];
-  const PERSONAL = /\b(proud|next role|looking for|remote|hybrid|relocat|favou?rite)\w*/i;
+  const PERSONAL = /\b(next role|looking for|remote|hybrid|relocat|favou?rite)\w*/i;
   function localAnswer(q) {
     if (PERSONAL.test(q)) return { text: NOTE_KNOWN, refs: [], email: true };
     for (const [id, re] of RULES) if (re.test(q)) { const a = ANSWERS[id]; return { text: a[0], refs: a[1], email: !!a[2] }; }
