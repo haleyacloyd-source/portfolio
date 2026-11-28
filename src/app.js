@@ -165,7 +165,7 @@
         <div class="s-grid">${aiCardHTML()}${prod.map((id) => cardHTML(id)).join('')}</div>
       </div>
     </section>
-    <section class="wrap s-sec"><div class="s-head"><h2>Kind words</h2></div>
+    <section class="wrap s-sec"><div class="s-head"><h2>Testimonials</h2></div>
       <figure class="quote" style="margin-inline-end:0"><p>“Haley is creative, innovative, patient, and an outstanding design leader; she inspires and brings out the best in her teammates.”</p><figcaption class="who"><span class="ini" aria-hidden="true">MM</span><span><b style="font-weight:500">Meade McCoy</b><em>Digital Product Designer, Lowe’s</em></span></figcaption></figure></section>
     <section class="wrap s-sec"><div class="s-head"><h2>What I do</h2><a href="#about">More about me <span class="arr">→</span></a></div>
       <div class="svc">${SERVICES.map(([t, d, id]) => `<a href="#${id}"><span class="t">${esc(t)} <span class="arr">→</span></span><span class="d"><span>${d}</span><b>See it in ${esc(byId[id].title)} →</b></span></a>`).join('')}</div></section>
