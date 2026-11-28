@@ -196,7 +196,7 @@ section.stats { border-block: 0; }
 /* case study */
 .cs-top { padding-top: clamp(48px, 7vw, 88px); display: flex; flex-direction: column; gap: 0; }
 .cs-kick { margin: 24px 0 0; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.45; letter-spacing: -0.015em; max-width: 900px; }
-.cs-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; margin: 48px 0 0; }
+.cs-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; margin: 48px 0 0; padding-top: 0; border-top: 0; }
 .cs-meta div { display: flex; flex-direction: column; gap: 6px; padding-block: 22px; border-top: 1px solid var(--line); }
 .cs-meta dt { font-size: 13px; color: var(--ink-2); } .cs-meta dd { margin: 0; font-size: 16px; line-height: 1.5; }
 @media (max-width: 860px) { .cs-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; } }
