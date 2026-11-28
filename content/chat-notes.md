@@ -101,6 +101,6 @@ List topics the chat should politely skip and send to email instead, such as sal
 
 - **Based in:** Asheville, NC
 - **Current role:** Senior Product Designer at Oneil Interactive, leading design for Homefiniti
-- **Previously:** UX/UI Designer at Southbound (2024–2026), Digital Product Designer at Lowe's (2020–2024), UX/UI Designer at Ecomdash (2017–2020)
+- **Previously:** UX/UI Designer at Southbound in Columbia, SC (2024–2026), Digital Product Designer at Lowe's (2020–2024), UX/UI Designer at Ecomdash (2017–2020)
 - **Education:** BA in Visual Communications, cum laude, University of South Carolina
 - **Best way to reach me:** email, through the Email me button on the site

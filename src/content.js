@@ -583,7 +583,7 @@ const RESUME = {
       'Lead company-wide migration from Adobe XD to Figma, training 30+ people and creating the workflow, templates, and documentation with role-specific instructions now used by the entire team',
       'Create buyer personas and journey maps, validated with leadership, used by sales in client kickoffs and by designers to guide UX decisions',
     ]},
-    { co: 'Southbound Digital Marketing & Branding Solutions', where: 'Marketing agency', role: 'UX/UI Designer', dates: '04/2024 – 03/2026', points: [
+    { co: 'Southbound Digital Marketing & Branding Solutions', where: 'Columbia, SC', role: 'UX/UI Designer', dates: '04/2024 – 03/2026', points: [
       'Designed and built Shopify ecommerce websites for a range of client brands, including MenSuits, ScentBridge, Giorgio Men’s Wear, WeddingSuits.com, and Sticky Fingers',
       'Designed digital assets for client websites in Adobe Creative Suite, from page graphics and product imagery to brand elements',
       'Redesigned ecommerce experiences on desktop and mobile, including carts and product filtering; online orders increased MenSuits’ monthly revenue 71%',
