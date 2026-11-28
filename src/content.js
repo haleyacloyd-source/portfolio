@@ -114,26 +114,26 @@ ${animFig(HFT_HTML, 'Toasts with sample copy. Success and Info close on their ow
 /* ===================================================== CAPS */
 {
   id: 'caps', cat: 'product-design', group: 'applications',
-  title: 'Merchandise Assortment Planning Tool', client: 'Lowe’s', year: '2020–2022',
+  title: 'Cluster and Assortment Planning Tool', client: 'Lowe’s', year: '2020–2022',
   tags: ['Enterprise', 'Workflows', 'Research'],
   kicker: 'Two years of design ownership of an internal planning tool for the people who decide what goes on the shelves of all 1,748 Lowe’s stores across the country',
   cover: { type: 'CAPS', sub: 'Lowe’s', logo: 'caps-logo.svg' },
   meta: [
-    ['Role', 'Digital Product Designer (UX design, research, testing)'],
+    ['Role', 'Digital Product Designer (sole design owner: UX design, research, testing)'],
     ['Team', 'Two product managers, a UX architect'],
     ['Platform', 'Internal web application'],
     ['Users', 'Assortment Planners and Merchants'],
   ],
   body: `
 <h2>Overview</h2>
-<p>Assortment Planners decide which products belong in which stores at which times. CAPS is the internal suite they use to build, compare, and execute those strategies using store, product, and buyer data. I owned design on CAPS for about two years, delivering multiple features through repeated handoffs to engineering. This case study covers one of them, which gave planners a way to manage the growing number of working variations in their reviews and commit to a final plan.</p>
+<p>Assortment Planners decide which products belong in which stores at which times. CAPS is the internal suite they use to build, compare, and execute those strategies using store, product, and buyer data. I was the sole design owner on CAPS for about two years, delivering multiple features through repeated handoffs to engineering. This case study covers one of them, which gave planners a way to manage the growing number of working variations in their reviews and commit to a final plan.</p>
 <p>CAPS is one of two core internal merchandising products I owned at Lowe’s, alongside the Pricing tool. Planners use it to make high-stakes decisions about what goes on shelves, working with large volumes of store and product data. Because I stayed on the product for about two years, I built lasting relationships with its users and could carry lessons from one release into the next. This case study is about organizing complex work.</p>
 
 <h2>The problem</h2>
 <p>Planners worked on several product line reviews at once. Within each, they built multiple versions of workbooks, clustering methods, and assortment plans. At the end of a review, they had to choose the clustering method and plan that best fit the merchant’s goals and maximized sales, then publish that choice as a single stocking plan that downstream teams acted on. The tool made it hard to organize these variations and move from many options to one decision.</p>
 
 <h2>My role and constraints</h2>
-<p>I owned UX design, research, and testing alongside a UX architect and two product managers. We had one quarter to move from discovery to handoff, with no dedicated researcher or content strategist, so we ran research ourselves.</p>
+<p>As the sole designer, I owned UX design, research, and testing, working with a UX architect and two product managers. We had one quarter to move from discovery to handoff, with no dedicated researcher or content strategist, so we ran research ourselves.</p>
 
 <h2>Discovery</h2>
 <p>Because I’d worked on CAPS for a long time, I already had relationships with its users and personas I’d built earlier. That meant I could skip the cold start and focus on the root of this particular problem.</p>
@@ -169,21 +169,21 @@ ${figPair(fig('caps-affinity-map.webp', 'Affinity map of pain points, opportunit
   kicker: 'Two years of designing approval and exception workflows for high-volume price changes',
   cover: { type: 'Pricing', sub: 'Lowe’s' },
   meta: [
-    ['Role', 'Digital Product Designer (design owner for two years)'],
+    ['Role', 'Digital Product Designer (sole design owner for two years)'],
     ['Team', 'UX architect, product managers, engineering teams'],
     ['Platform', 'Internal web application'],
     ['Users', 'Pricing analysts'],
   ],
   body: `
 <h2>Overview</h2>
-<p>The Pricing tool is an internal application where analysts submit large batches of price changes, resolve problems the system finds, and run price tests. I took over design while the product was new and owned it for two years, through multiple phases and expansions. When the original design team moved on, I became the continuity for the product, carrying its design decisions forward and bringing a new UX architect up to speed. This case study covers the workflows at its center: how a submission moves from upload to approval, what happens when it’s rejected or needs an override, and how the notification system brings analysts back at the right moments.</p>
+<p>The Pricing tool is an internal application where analysts submit large batches of price changes, resolve problems the system finds, and run price tests. I took over design while the product was new and was its sole design owner for two years, through multiple phases and expansions. When the original design team moved on, I became the continuity for the product, carrying its design decisions forward and bringing a new UX architect up to speed. This case study covers the workflows at its center: how a submission moves from upload to approval, what happens when it’s rejected or needs an override, and how the notification system brings analysts back at the right moments.</p>
 <p>The Pricing tool is one of two core internal merchandising products I owned at Lowe’s, alongside CAPS. Analysts rely on it for high-stakes decisions about what products cost, in a data-heavy application where price changes move in volume. Staying on the product for two years let me see which design decisions held up and improve them release over release. This case study is about designing workflows for when things go wrong.</p>
 
 <h2>The problem</h2>
 <p>Price changes moved in volume, and plenty could go wrong with a batch: items rejected, files on hold, submissions over a limit, price zones in conflict. Analysts needed to see what happened to each submission, understand why, and act on it without losing time or trust in the system. Every outcome needed a clear state, a clear explanation, and a clear next step.</p>
 
 <h2>My role</h2>
-<p>I owned the design of the workflows, notification system, data tables, and component specifications, working with a UX architect, product managers, and engineers. After the original designers left, I was the sole design owner, so the product’s history, and the reasoning behind its patterns, lived with me.</p>
+<p>I owned the design of the workflows, notification system, data tables, and component specifications, working with a UX architect, product managers, and engineers. As the sole design owner after the original designers left, the product’s history, and the reasoning behind its patterns, lived with me.</p>
 
 <h2>The workflow: designing for what goes wrong</h2>
 <p>Most of the design effort went into the unhappy path. The dashboard alone covers rejected, on-hold, over-limit, zero-change, and multi-reason rejection states, each with its own detail view.</p>
@@ -590,8 +590,8 @@ const RESUME = {
       'Created logos and brand style guides, including a new identity for luxury menswear brand Sterling Sewn',
     ]},
     { co: 'Lowe’s Companies, Inc.', where: 'Charlotte, NC', role: 'Digital Product Designer', dates: '04/2020 – 03/2024', points: [
-      'Owned end-to-end design for several internal merchandising applications used by thousands of employees, including the Cluster & Assortment Planning Suite and the Pricing Tool, two years each',
-      'Became sole design owner of the Pricing Tool after the original design team moved on, carrying its design decisions through multiple releases and an expansion to Canada',
+      'Sole design owner for two internal merchandising applications used by thousands of employees, the Cluster and Assortment Planning Tool and the Pricing Tool, two years each',
+      'Carried each product’s design decisions through multiple releases and handoffs, including the Pricing Tool’s expansion to Canada',
       'Designed and shipped complex workflows, data tables, and notification features across multiple releases, taking work from wireframes and prototypes through engineering handoff',
       'Conducted one-on-one user interviews and discovery research, synthesizing findings into personas, affinity maps, swim lanes, and current-state user flows',
       'Facilitated ideation, prioritization, and alignment workshops with product managers, UX architects, and users, and tested low- and high-fidelity prototypes with users before handoff',
