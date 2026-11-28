@@ -117,7 +117,7 @@
     return `<div class="media ${size} ${mode === 'pers' ? '' : mode}" style="background:${bg}">${inner}</div>`;
   }
   const titleOf = (w) => w.title;
-  const cardHTML = (id, size = '', tag = '') => { const w = byId[id]; return `<a class="card" href="#${id}" data-k="${keysFor(w)}">${mediaHTML(id, size)}<span class="cap"><b>${esc(titleOf(w))} →${tag}</b><span>${SUB[id] || w.kicker}</span></span></a>`; };
+  const cardHTML = (id, size = '', tag = '') => { const w = byId[id]; return `<a class="card" href="#${id}" data-k="${keysFor(w)}">${mediaHTML(id, size, true)}<span class="cap"><b>${esc(titleOf(w))} →${tag}</b><span>${SUB[id] || w.kicker}</span></span></a>`; };
 
   const SPARK = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="currentColor"/></svg>';
   const chatHTML = (key) => `<div><h2 class="chat-h">Ask me about my work <span class="ai-pill">${SPARK} AI</span></h2><div class="chat-mount" data-chat="${key}"></div></div>`;
