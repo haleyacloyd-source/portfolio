@@ -14,9 +14,10 @@ This document is for the "Ask me about my work" chat on my portfolio. The AI ans
 ## About me
 
 **How would you describe yourself as a designer?**
-*Draft from your site:* I design the tools people rely on to get their work done. I'm happiest on complex, data-heavy products, where good design means fewer mistakes and less frustration for people who use the tool every day.
+I'm a creative problem solver who designs the tools people rely on to get their work done. My goal is to make complex problems simple for everyone involved, both the people using the product and the people building it. I'm happiest on complex, data-heavy products, where good design means fewer mistakes and less frustration, and I back my work with clear documentation so no one is left guessing.
 
 **What do you like outside of work?**
+Outside of work, I'm a ceramic artist. I've worked with clay for over 15 years, and I make and sell my own pottery and teach pottery classes. It has more in common with UX than people expect, because a good piece starts with empathy for the person using it. Will this mug sit comfortably in someone's hand? Is the handle too large? Is the spout long enough to pour without splashing or spilling? I ask the same kinds of questions in both crafts.
 
 
 **What's something people are surprised to learn about you?**
