@@ -77,12 +77,14 @@ The decision to move to Figma had already been made before I joined Oneil. The t
 ## Leadership and teams
 
 **Have you led or mentored other designers?**
+Yes. At Lowe's, I regularly onboarded and mentored new designers. During their first week, I met with each of them every day to answer questions about how the team worked, their own projects and anything else that came up. I also led a weekly meeting for the designers across all of the merchandising digital products, where we shared what we were working on and the problems we were running into. I then brought those themes to leadership, so the team's challenges were heard and addressed.
 
 
 **How do you run a design critique?**
 
 
 **What kind of team do you do your best work on?**
+I do my best work on a team that trusts each other and doesn't micromanage. My ideal rhythm is to come together for updates, break apart to focus on the work, and know that teammates are available for a quick question in chat or a meeting when something needs a deeper discussion.
 
 
 ## What I'm looking for
