@@ -1,0 +1,36 @@
+
+/* ============================================================
+   Homefiniti KPI tiles – animated case-study asset
+   Scales to its container width at a 3:1 ratio. Sample data only.
+   ============================================================ */
+.hfk{position:relative;width:100%;aspect-ratio:3/1;overflow:hidden;border-radius:16px;background:#F2F3F5;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1C2230;-webkit-font-smoothing:antialiased}
+.hfk *{box-sizing:border-box}
+.hfk svg{display:block;flex:none}
+.hfk-stage{position:absolute;top:0;left:0;width:1200px;height:400px;transform-origin:0 0;transform:scale(var(--s,1));transition:opacity .6s ease}
+.hfk-card{position:absolute;left:48px;right:48px;top:48px;bottom:48px;background:#fff;border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -16px rgba(16,24,40,.10);display:flex;flex-direction:column;gap:16px}
+.hfk-head{display:flex;justify-content:space-between;align-items:center}
+.hfk-h2{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600}
+.hfk-field{position:relative;display:flex;align-items:center;gap:8px;width:208px;height:40px;padding:0 16px;border:1px solid #8A919E;border-radius:10px;background:#fff;font-size:14px;transition:border-color .2s,box-shadow .2s}
+.hfk-field.focus{border-color:#2563EB;box-shadow:0 0 0 1px #2563EB}
+.hfk-field span{flex:1;position:relative;height:20px;overflow:hidden}
+.hfk-field em{position:absolute;inset:0;font-style:normal;line-height:20px;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s}
+.hfk-field em.b{transform:translateY(100%);opacity:0}
+.hfk.alt .hfk-field em.a{transform:translateY(-100%);opacity:0}
+.hfk.alt .hfk-field em.b{transform:none;opacity:1}
+.hfk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;flex:1}
+.hfk-tile{background:#F7F8FA;border-radius:16px;padding:16px 24px;display:flex;flex-direction:column;gap:8px;justify-content:center;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.hfk.in .hfk-tile{opacity:1;transform:none}
+.hfk-lbl{font-size:13px;font-weight:500;color:#5F6673}
+.hfk-val{font-size:30px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.hfk-chg{display:flex;align-items:center;gap:8px}
+.hfk-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;transform:scale(.6);opacity:0;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .3s,background-color .3s,color .3s}
+.hfk-pill.show{transform:none;opacity:1}
+.hfk-pill.up{background:#DCFCE7;color:#15803D}.hfk-pill.dn{background:#FEE2E2;color:#B91C1C}
+.hfk-pill .ar{display:inline-block;transition:transform .3s}
+.hfk-pill.dn .ar{transform:rotate(90deg)}
+.hfk-cap{font-size:12px;color:#5F6673}
+.hfk-cursor{position:absolute;left:0;top:0;width:22px;height:22px;z-index:6;opacity:0;transition:transform 1s cubic-bezier(.65,0,.35,1),opacity .4s ease;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.hfk-cursor.click{animation:hfkClick .35s ease}
+@keyframes hfkClick{50%{transform:var(--pos) scale(.82)}}
+.hfk.out .hfk-stage{opacity:0}
+@media (prefers-reduced-motion: reduce){.hfk *{transition:none!important;animation:none!important}}

@@ -1,0 +1,40 @@
+
+/* ============================================================
+   Homefiniti toasts – animated case-study asset
+   Scales to its container width at a 16:10 ratio. Sample copy only.
+   ============================================================ */
+.hft{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:16px;background:#F2F3F5;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1C2230;-webkit-font-smoothing:antialiased}
+.hft *{box-sizing:border-box}
+.hft svg{display:block;flex:none}
+.hft-stage{position:absolute;top:0;left:0;width:960px;height:600px;transform-origin:0 0;transform:scale(var(--s,1));transition:opacity .6s ease}
+/* muted dashboard backdrop */
+.hft-bg{position:absolute;inset:0;padding:16px;display:flex;gap:16px;opacity:0;transition:opacity .6s ease}
+.hft.in .hft-bg{opacity:1}
+.hft-side{flex:0 0 176px;background:#fff;border-radius:20px;padding:24px 16px;display:flex;flex-direction:column;gap:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -16px rgba(16,24,40,.10)}
+.hft-main{flex:1;display:flex;flex-direction:column;gap:16px}
+.hft-top{height:56px;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -16px rgba(16,24,40,.10);display:flex;align-items:center;gap:8px;padding:0 16px}
+.hft-card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -16px rgba(16,24,40,.10);display:flex;flex-direction:column;gap:16px}
+.hft-sk{height:10px;border-radius:999px;background:#ECEDF0}
+.hft-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hft-tile{height:88px;border-radius:16px;background:#F7F8FA;padding:16px;display:flex;flex-direction:column;gap:8px}
+/* toast stack */
+.hft-stack{position:absolute;top:88px;right:24px;width:384px;display:flex;flex-direction:column;z-index:5}
+.hft-toast{position:relative;overflow:hidden;display:flex;gap:16px;align-items:flex-start;padding:16px 8px 16px 16px;background:#fff;border:1px solid #ECEDF0;border-radius:16px;box-shadow:0 2px 4px rgba(16,24,40,.06),0 20px 40px -12px rgba(16,24,40,.22);
+  max-height:160px;margin-bottom:8px;animation:hftIn .45s cubic-bezier(.22,1,.36,1);transition:opacity .3s ease,transform .3s ease,max-height .35s ease .2s,margin .35s ease .2s,padding .35s ease .2s,border-width .35s ease .2s}
+.hft-toast.leave{opacity:0;transform:translateX(32px);max-height:0;margin-bottom:0;padding-top:0;padding-bottom:0;border-width:0}
+@keyframes hftIn{from{opacity:0;transform:translateY(-12px) scale(.98)}to{opacity:1;transform:none}}
+.hft-badge{width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex:none}
+.hft-body{flex:1;display:flex;flex-direction:column}
+.hft-body b{font-size:14px;font-weight:600;line-height:20px}
+.hft-body span{font-size:13px;line-height:21px;color:#3A4252}
+.hft-body small{font-size:12px;color:#5F6673;margin-top:8px}
+.hft-x{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#5F6673;transition:background .2s}
+.hft-x.hover{background:#F5F6F8}
+.hft-timer{position:absolute;left:0;right:0;bottom:0;height:3px;background:#F2F3F5}
+.hft-timer i{display:block;height:100%;width:100%;animation:hftBar 4s linear forwards}
+@keyframes hftBar{to{width:0}}
+.hft-cursor{position:absolute;left:0;top:0;width:22px;height:22px;z-index:9;opacity:0;transition:transform 1s cubic-bezier(.65,0,.35,1),opacity .4s ease;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.hft-cursor.click{animation:hftClick .35s ease}
+@keyframes hftClick{50%{transform:var(--pos) scale(.82)}}
+.hft.out .hft-stage{opacity:0}
+@media (prefers-reduced-motion: reduce){.hft *{transition:none!important;animation:none!important}}

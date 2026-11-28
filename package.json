@@ -1,0 +1,12 @@
+{
+  "name": "haley-cloyd-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 build.py && node scripts/build-knowledge.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.8.0",
+    "@netlify/blobs": "11.1.9"
+  }
+}

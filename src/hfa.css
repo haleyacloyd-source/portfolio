@@ -1,0 +1,81 @@
+
+/* ============================================================
+   Homefiniti dashboard – animated case-study asset
+   Drop the .hfa block anywhere; it scales to its container width
+   and keeps a 16:10 ratio. Sample data only.
+   ============================================================ */
+.hfa{--w:1440;--h:900;position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:16px;background:#F2F3F5;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1C2230;-webkit-font-smoothing:antialiased}
+.hfa *{box-sizing:border-box}
+.hfa-stage{position:absolute;top:0;left:0;width:1440px;height:900px;transform-origin:0 0;transform:scale(var(--s,1))}
+.hfa-cam{position:absolute;inset:0 0 auto 0;height:1500px;transition:transform 2.4s cubic-bezier(.65,0,.35,1)}
+.hfa svg{display:block;flex:none}
+
+/* layout */
+.hfa-app{display:flex;gap:16px;padding:16px;height:100%}
+.hfa-side{flex:0 0 240px;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -16px rgba(16,24,40,.10);padding:24px 8px;display:flex;flex-direction:column;gap:24px}
+.hfa-logo{padding:0 8px 0 16px;height:32px;display:flex;align-items:center}
+.hfa-logo img{width:132px;height:auto;display:block}
+.hfa-nav{display:flex;flex-direction:column;gap:0}
+.hfa-navi{display:flex;align-items:center;gap:8px;height:44px;padding:0 8px 0 16px;border-radius:12px;font-size:13.5px;font-weight:500;color:#3A4252}
+.hfa-navi.on{background:#EFF5FF;color:#1D4ED8;font-weight:600}
+.hfa-navi span{flex:1}
+.hfa-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:24px;padding:0 8px 16px}
+.hfa-top{display:flex;align-items:center;justify-content:space-between;height:64px;padding:8px 16px;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -16px rgba(16,24,40,.10)}
+.hfa-row{display:flex;align-items:center;gap:8px}
+.hfa-field{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid #8A919E;border-radius:10px;background:#fff;font-size:14px;color:#1C2230}
+.hfa-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;font-size:14px;font-weight:600;white-space:nowrap}
+.hfa-btn.pri{background:#2563EB;color:#fff}.hfa-btn.sec{background:#fff;color:#1D4ED8;box-shadow:inset 0 0 0 1px #BFD3FB}.hfa-btn.ter{color:#3A4252}
+.hfa-btn.sm{height:32px;padding:0 8px;border-radius:8px;font-size:13px}
+.hfa-circle{width:44px;height:44px;border-radius:999px;background:#F5F6F8;display:flex;align-items:center;justify-content:center;color:#3A4252}
+.hfa-div{width:1px;height:24px;background:#E4E6EA;margin:0 8px}
+.hfa-h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.02em}
+.hfa-card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -16px rgba(16,24,40,.10);display:flex;flex-direction:column;gap:16px}
+.hfa-h2{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600}
+.hfa-tile{background:#F7F8FA;border-radius:16px;padding:16px 24px;display:flex;flex-direction:column;gap:8px}
+.hfa-lbl{font-size:13px;font-weight:500;color:#5F6673}
+.hfa-val{font-size:30px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hfa-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.hfa-pill.up{background:#DCFCE7;color:#15803D}.hfa-pill.dn{background:#FEE2E2;color:#B91C1C}
+.hfa-cap{font-size:12px;color:#5F6673}
+.hfa-bar{height:10px;border-radius:999px;background:#E4E7EB;overflow:hidden}
+.hfa-bar i{display:block;height:100%;width:0;border-radius:999px;transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+.hfa-item{border:1px solid #ECEDF0;border-radius:16px;overflow:hidden}
+.hfa-ihead{display:flex;align-items:center;gap:16px;padding:16px}
+.hfa-badge{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.hfa-ibody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.22,1,.36,1)}
+.hfa-ibody>div{overflow:hidden}
+.hfa-item.open .hfa-ibody{grid-template-rows:1fr}
+.hfa-box{background:#F7F8FA;border-radius:12px;padding:16px;font-size:13px;line-height:21px;color:#3A4252}
+.hfa-box b{display:block;font-weight:600;color:#1C2230;margin-bottom:8px}
+.hfa-chev{transition:transform .5s ease}
+.hfa-item.open .hfa-chev{transform:rotate(180deg)}
+.hfa-group{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#3A4252}
+.hfa-dot{width:8px;height:8px;border-radius:999px;flex:none}
+.hfa-upd{padding:16px 0;border-top:1px solid #ECEDF0;display:flex;flex-direction:column;gap:8px}
+.hfa-upd:first-child{border-top:0}
+.hfa-skel{height:10px;border-radius:999px;background:#ECEDF0}
+.hfa-panel{background:#F7F8FA;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:16px}
+.hfa-ic40{width:40px;height:40px;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.06);display:flex;align-items:center;justify-content:center;color:#1D4ED8}
+
+/* toast */
+.hfa-toast{position:absolute;top:88px;right:16px;width:384px;display:flex;gap:16px;align-items:flex-start;padding:16px 8px 16px 16px;background:#fff;border:1px solid #ECEDF0;border-radius:16px;box-shadow:0 2px 4px rgba(16,24,40,.06),0 20px 40px -12px rgba(16,24,40,.22);opacity:0;transform:translateY(-16px) scale(.98);transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1);z-index:5}
+.hfa.toast .hfa-toast{opacity:1;transform:none}
+
+/* cursor */
+.hfa-cursor{position:absolute;left:0;top:0;width:22px;height:22px;z-index:6;opacity:0;transition:transform 1.1s cubic-bezier(.65,0,.35,1),opacity .4s ease;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.hfa-cursor.click{animation:hfaClick .35s ease}
+@keyframes hfaClick{50%{transform:var(--pos) scale(.82)}}
+
+/* entrance choreography */
+.hfa [data-in]{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.hfa [data-in="side"]{transform:translateX(-24px)}
+.hfa [data-in="top"]{transform:translateY(-16px)}
+.hfa.in [data-in]{opacity:1;transform:none}
+.hfa.out .hfa-stage{opacity:0;transition:opacity .6s ease}
+.hfa .hfa-stage{transition:opacity .6s ease}
+
+@media (prefers-reduced-motion: reduce){
+  .hfa *,.hfa *::before{transition:none!important;animation:none!important}
+}
+.hfa-sk{display:inline-block;border-radius:999px;vertical-align:middle;flex:none}
+.hfa-btn .hfa-sk{margin:0 2px}
