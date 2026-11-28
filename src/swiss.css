@@ -285,3 +285,26 @@ main { min-height: 50vh; }
 .page-in { animation: pageIn .5s var(--ease) both; }
 @keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .page-in { animation: none; } }
+
+/* ---------- case study motion ---------- */
+/* figures rise into place as they scroll in */
+.rv { transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.rv.rv-pre { opacity: 0; transform: translateY(36px); }
+.fig-pair > .rv:nth-child(2) { transition-delay: .15s; }
+
+/* animated covers on product case study pages */
+.cs-cover-s .anim-cover .hfa { left: 10%; width: 80%; top: 8%; }
+@media (max-width: 720px) { .cs-cover-s .anim-cover .hfa { left: 5%; width: 90%; top: 6%; } }
+
+/* long website pages scroll inside a frame */
+.prose .fig-media.autoscroll { max-height: none; overflow: hidden; display: flex; flex-direction: column; }
+.autoscroll .as-view { position: relative; overflow: hidden; background: #fff; height: 560px; }
+.as-phone { border: 8px solid #1E1E1E !important; border-radius: 34px !important; }
+.as-bar { display: flex; gap: 6px; padding: 10px 12px; background: var(--bg-2); border-bottom: 1px solid var(--line); flex: none; }
+.as-bar i { width: 9px; height: 9px; border-radius: 50%; background: #CFCFCB; }
+.autoscroll img { display: block; will-change: transform; animation: asScroll 20s ease-in-out infinite; animation-play-state: paused; }
+.autoscroll.as-play img { animation-play-state: running; }
+.autoscroll:hover img { animation-play-state: paused; }
+@keyframes asScroll { 0%, 10% { transform: translateY(0); } 45%, 55% { transform: translateY(var(--end, 0)); } 90%, 100% { transform: translateY(0); } }
+@media (max-width: 620px) { .autoscroll .as-view { height: 460px; } }
+@media (prefers-reduced-motion: reduce) { .rv.rv-pre { opacity: 1; transform: none; } .autoscroll img { animation: none; } }

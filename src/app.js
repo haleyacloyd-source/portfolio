@@ -105,8 +105,14 @@
     const card = (c, a, b, bar) => `<div style="--c:${c}"><div class="hd"><span class="av"></span><span style="flex:1;display:flex;flex-direction:column;gap:7px"><i style="width:${a};background:#D4D4D8"></i><i style="width:${b}"></i></span></div><i style="width:88%"></i><i style="width:72%"></i><small>Urgency</small><span class="bar"><span style="width:${bar}"></span></span></div>`;
     return `<div class="pers" aria-hidden="true">${card('#3366E0', '70%', '46%', '30%')}${card('#7E9EE8', '64%', '52%', '58%')}${card('#2BA59A', '74%', '40%', '88%')}</div>`;
   };
-  function mediaHTML(id, size = '') {
+  // Case study pages play an animated version of the cover for the product case studies.
+  const ANIM_COVER = new Set(['homefiniti', 'caps', 'pricing-tool', 'notification-panel', 'date-range-picker', 'personas-journey-maps']);
+  function mediaHTML(id, size = '', anim = false) {
     const [mode, src, bg] = THUMB[id];
+    if (anim && ANIM_COVER.has(id)) {
+      if (id === 'homefiniti') return `<div class="media ${size} hfa-wrap anim-cover" style="background:${bg}">${HFA_HTML}</div>`;
+      return `<div class="media ${size} va-wrap anim-cover" style="background:${bg}"><div class="va${VA_ENT.has(id) ? ' va-ent' : ' va-oneil'}" role="img" aria-label="Animated illustration of ${esc(byId[id].title)}"><div class="va-stage" aria-hidden="true">${VA[id]()}</div></div></div>`;
+    }
     const inner = mode === 'pers' ? persHTML() : `<img src="${IMG(src)}" alt="" loading="lazy">`;
     return `<div class="media ${size} ${mode === 'pers' ? '' : mode}" style="background:${bg}">${inner}</div>`;
   }
@@ -219,7 +225,7 @@
     <section class="wrap cs-top"><span class="crumb"><a href="#work">Work</a> / ${esc(catLabel(w))}</span>
       <h1>${esc(w.title)}</h1><p class="cs-kick">${w.kicker}</p>
       <dl class="cs-meta">${w.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-      <div class="cs-cover-s">${mediaHTML(w.id)}</div></section>
+      <div class="cs-cover-s">${mediaHTML(w.id, '', true)}</div></section>
     <div class="wrap cs-body2">
       <nav class="toc" aria-label="On this page"><span class="label">On this page</span><div id="toc"></div></nav>
       <article class="prose" id="prose">${w.body}</article>
@@ -241,7 +247,7 @@
         <h2>Overview</h2><p>I designed the conversation, the interface and every state, then built it on my own portfolio with the Claude API and a Netlify Function.</p>
         <h2>The problem</h2><p>Portfolios are long and recruiters are short on time. The questions they actually have, like what I did at Lowe’s or how I work with engineers, are spread across a resume and twelve case studies, and some aren’t written down anywhere.</p>
         <h2>Designing the conversation</h2><p>It should feel like asking me, not a search box. Answers are in first person, short, and in my voice, with my photo beside them. Suggested questions show what people can ask, so nobody faces a blank box, and answers link to the case study they came from.</p>
-        <h2>Notes written for the chat</h2><p>A resume can’t answer how I like to work or what I’m looking for next. So I wrote a separate set of notes just for the assistant: how I start projects, how I work with engineers, what I’m proud of and what I want in my next role. That’s what lets it answer like me.</p>
+        <h2>Notes written for the chat</h2><p>A resume can’t answer how I like to work or what I care about. So I wrote a separate set of notes just for the assistant: how I start projects, how I work with engineers, how I lead and what I’m proud of. That’s what lets it answer like me.</p>
         <h2>Guardrails</h2><ul class="rules">${rules.map(([a, b]) => `<li><b>${a}</b> ${b}</li>`).join('')}</ul>
         <h2>Every state, designed</h2><p>An AI feature has more states than a normal form. I designed each one, from thinking and streaming to the moments it can’t help.</p><div class="states-grid">${AI_STATES()}</div>
         <h2>How it works</h2><div class="diagram"><div><b>Your question</b><span>Typed in the chat on my site, or a suggested question</span></div><i>→</i><div><b>Netlify Function</b><span>Holds the API key, limits questions, adds my resume, case studies and notes</span></div><i>→</i><div><b>Claude</b><span>Answers as me, only from that material</span></div></div>
@@ -363,6 +369,39 @@
     $$('.hfk', main).forEach((el) => cleanup.push(mountHfk(el)));
     $$('.hft', main).forEach((el) => cleanup.push(mountHft(el)));
     $$('.va', main).forEach((el) => cleanup.push(mountVa(el)));
+
+    // case studies: figures rise into view as they scroll in
+    const figs = $$('.prose figure, .prose .demo-block', main);
+    if (figs.length && !reduce) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('rv-pre'); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      figs.forEach((el) => { if (el.getBoundingClientRect().top > innerHeight * 0.9) { el.classList.add('rv', 'rv-pre'); io.observe(el); } });
+      cleanup.push(() => io.disconnect());
+    }
+
+    // website case studies: long page designs scroll on their own inside a browser or phone frame
+    const tall = $$('.prose .fig-scroll .fig-media, .prose .fig-phone .fig-media', main);
+    if (tall.length && !reduce) {
+      const play = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('as-play', e.isIntersecting)), { threshold: 0.1 });
+      tall.forEach((m) => {
+        const img = m.querySelector('img');
+        m.classList.add('autoscroll', m.closest('.fig-phone') ? 'as-phone' : 'as-browser');
+        if (m.classList.contains('as-browser')) m.insertAdjacentHTML('afterbegin', '<div class="as-bar" aria-hidden="true"><i></i><i></i><i></i></div>');
+        img.insertAdjacentHTML('beforebegin', '<div class="as-view"></div>');
+        const view = m.querySelector('.as-view');
+        view.appendChild(img);
+        img.loading = 'eager';
+        const set = () => {
+          const d = Math.max(0, img.offsetHeight - view.clientHeight);
+          img.style.setProperty('--end', -d + 'px');
+          img.style.animationDuration = Math.max(10, (2 * d) / 90 / 0.8) + 's';
+        };
+        if (img.complete) set(); else img.addEventListener('load', set);
+        const ro = new ResizeObserver(set); ro.observe(view);
+        play.observe(m);
+        cleanup.push(() => ro.disconnect());
+      });
+      cleanup.push(() => play.disconnect());
+    }
 
     // demos
     if ($('#drp-demo')) mountDatePicker($('#drp-demo'));
