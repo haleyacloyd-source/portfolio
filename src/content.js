@@ -533,7 +533,7 @@ ${stats([['−18.48%', 'bounce rate'], ['+15.96%', 'page session duration'], ['+
 
 <h2>What I delivered</h2>
 <p>I delivered the final logo design as packaged design files, along with an updated brand style guide.</p>
-${fig('sterling-brand-kit.webp', 'The updated brand style guide: logo, wordmarks and type.', 'fig-tall')}
+${fig('sterling-brand-kit.webp', 'The updated brand style guide: logo, wordmarks and type.')}
 
 <h2>Outcome</h2>
 <p>The client was thrilled with the new logo and was excited to design new garment labels, tags, and marketing materials.</p>

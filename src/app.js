@@ -84,7 +84,7 @@
     scentbridge: ['m-shot', 'scentbridge-product.webp', '#E4ECEF'],
     mensuits: ['m-shot', 'mensuits-home.webp', '#EFE9E2'],
     ecomdash: ['m-top', 'thumbs/ecomdash.webp', '#E9EEF2'],
-    'sterling-sewn-logo': ['m-contain', 'thumbs/sterling-sewn-logo.webp', '#E9E4DE'],
+    'sterling-sewn-logo': ['m-fill', 'thumbs/sterling-sewn-logo.webp', '#E9E4DE'],
     'sterling-sewn-labels': ['m-fill', 'thumbs/sterling-sewn-labels.webp', '#2E2E2E'],
   };
   const SUB = {
@@ -106,9 +106,11 @@
     return `<div class="pers" aria-hidden="true">${card('#3366E0', '70%', '46%', '30%')}${card('#7E9EE8', '64%', '52%', '58%')}${card('#2BA59A', '74%', '40%', '88%')}</div>`;
   };
   // Case study pages play an animated version of the cover for the product case studies.
-  const ANIM_COVER = new Set(['homefiniti', 'caps', 'pricing-tool', 'notification-panel', 'date-range-picker', 'personas-journey-maps']);
+  const ANIM_COVER = new Set(['homefiniti', 'caps', 'pricing-tool', 'notification-panel', 'date-range-picker']);
+  const WEB_SCROLL = { scentbridge: ['scentbridge-business.webp', 'scentbridge.com'], mensuits: ['mensuits-home.webp', 'mensuits.com'], ecomdash: ['ecomdash-home-long.webp', 'ecomdash.com'] };
   function mediaHTML(id, size = '', anim = false) {
     const [mode, src, bg] = THUMB[id];
+    if (anim && WEB_SCROLL[id]) return `<div class="media ${size} web-anim" style="background:${bg}"><div class="wa-frame"><div class="as-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="wa-view"><img src="${IMG(WEB_SCROLL[id][0])}" alt="" loading="lazy"></div></div></div>`;
     if (anim && ANIM_COVER.has(id)) {
       if (id === 'homefiniti') return `<div class="media ${size} hfa-wrap anim-cover" style="background:${bg}">${HFA_HTML}</div>`;
       return `<div class="media ${size} va-wrap anim-cover" style="background:${bg}"><div class="va${VA_ENT.has(id) ? ' va-ent' : ' va-oneil'}" role="img" aria-label="Animated illustration of ${esc(byId[id].title)}"><div class="va-stage" aria-hidden="true">${VA[id]()}</div></div></div>`;
