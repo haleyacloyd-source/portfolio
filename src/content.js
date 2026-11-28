@@ -1,7 +1,8 @@
 /* All page copy lives here. Case study text comes from Haley_Cloyd_Case_Studies.docx;
    titles, dates and facts come from the 2026 resume. */
 
-const IMG = (n) => `assets/img/${n}`;
+// ASSET_V (added by build.py) holds a short fingerprint per image, so a changed image gets a new URL and browsers fetch it fresh.
+const IMG = (n) => `assets/img/${n}` + (typeof ASSET_V !== 'undefined' && ASSET_V[n] ? `?v=${ASSET_V[n]}` : '');
 
 /* figure helpers ------------------------------------------------------- */
 const fig = (src, cap, cls = '') =>

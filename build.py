@@ -15,7 +15,15 @@ js = ("const HFA_HTML = " + json.dumps((root / "src/hfa.html").read_text()).repl
       + (root / "src/hfk-hft.js").read_text() + "\n"
       + (root / "src/hfa.js").read_text() + "\n" + (root / "src/content.js").read_text() + "\n" + (root / "src/va.js").read_text()) + "\n" + (root / "src/chat.js").read_text() + "\n" + (root / "src/app.js").read_text()
 
+# fingerprint every image so updated files get new URLs (they're cached for a year)
+import hashlib, re
+asset_v = {str(f.relative_to(root / "assets/img")): hashlib.md5(f.read_bytes()).hexdigest()[:8]
+           for f in (root / "assets/img").rglob("*") if f.is_file()}
+js = "const ASSET_V = " + json.dumps(asset_v) + ";\n" + js
 page = shell.replace("/*CSS*/", css).replace("/*JS*/", js)
+# literal image paths in the page (chat photo, CSS backgrounds) get the same fingerprint
+page = re.sub(r"assets/img/([\w./-]+?\.(?:webp|png|svg|gif|jpe?g))(?![\w?])",
+              lambda m: m.group(0) + ("?v=" + asset_v[m.group(1)] if m.group(1) in asset_v else ""), page)
 head, body = page.split("<!--BODY-->")
 
 import shutil
