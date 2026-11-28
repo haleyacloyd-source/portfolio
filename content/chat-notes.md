@@ -60,6 +60,7 @@ In terms of helping people, I'm proudest of leading the move from Adobe XD to Fi
 
 
 **What was the hardest problem you've worked on?**
+The two internal tools I designed at Lowe's, the Merchandise Assortment Planning Tool and the Pricing Tool, were the hardest work I've done. Retail planning and supply chain were a whole new industry for me, and I had a lot to learn about the jobs of both groups of users. The tasks they were completing were extremely complex, so understanding them took a lot of careful listening, manual note-taking and documentation. This was before we used AI at work, so I built that understanding entirely by hand. It taught me how to get up to speed quickly in an unfamiliar domain and earn the trust of expert users.
 
 
 **What's a project that didn't go as planned, and what did you learn?**
