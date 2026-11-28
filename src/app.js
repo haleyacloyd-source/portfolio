@@ -130,7 +130,7 @@
     ['Limit reached', '<span style="color:var(--ink-2)">You’ve asked 20 questions today. Email me for the rest.</span>'],
     ['Error', '<span style="color:var(--ink-2)">Couldn’t connect. <u>Try again</u></span>'],
   ].map(([t, b]) => `<div class="st"><b>${t}</b>${b}</div>`).join('');
-  const aiCardHTML = () => `<a class="card" href="#ai-assistant" data-k="all product-design applications"><div class="media big ai-media"><div class="ai-flow"><span>Your question</span><i>↓</i><span>Netlify Function</span><i>↓</i><span>Claude, answering from my work</span></div><div class="ai-states">${AI_STATES()}</div></div><span class="cap"><b>Portfolio AI Assistant →<span class="tag-ai">NEW · AI</span></b><span>Designing and building the chat that answers questions about my work</span></span></a>`;
+  const aiCardHTML = () => `<a class="card" href="#ai-assistant" data-k="all product-design applications"><div class="media ai-media"><div class="ai-flow"><span>Your question</span><i>↓</i><span>Netlify Function</span><i>↓</i><span>Claude, answering from my work</span></div><div class="ai-states">${AI_STATES()}</div></div><span class="cap"><b>Portfolio AI Assistant →<span class="tag-ai">NEW · AI</span></b><span>Designing and building the chat that answers questions about my work</span></span></a>`;
 
   const SERVICES = [
     ['UX research & synthesis', 'Interviews, audits, personas and journey maps that turn into design decisions.', 'personas-journey-maps'],
@@ -145,7 +145,7 @@
     <div class="contact-side"><span>Based in Asheville, NC</span><a href="${CONTACT.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${MAILTO}">Email</a></div></div></section>`;
 
   function pageHome() {
-    const prod = ['pricing-tool', 'caps', 'figma-way-of-working', 'personas-journey-maps', 'notification-panel', 'date-range-picker', 'scentbridge', 'mensuits', 'sterling-sewn-logo', 'sterling-sewn-labels'];
+    const prod = ['pricing-tool', 'caps', 'figma-way-of-working', 'personas-journey-maps', 'notification-panel', 'date-range-picker', 'scentbridge', 'mensuits', 'sterling-sewn-logo', 'sterling-sewn-labels', 'ecomdash'];
     return `
     <section class="wrap s-hero">
       <div>
@@ -160,8 +160,7 @@
       <div class="s-head"><h2>Work</h2><div class="pills" role="group" aria-label="Filter work">${[['all', 'All'], ['product-design', 'Product design'], ['ux-research', 'Research'], ['other', 'Web &amp; brand']].map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div></div>
       <div class="s-work" id="work-grid">
         ${cardHTML('homefiniti', 'big')}
-        ${aiCardHTML()}
-        <div class="s-grid">${prod.map((id) => cardHTML(id)).join('')}</div>
+        <div class="s-grid">${aiCardHTML()}${prod.map((id) => cardHTML(id)).join('')}</div>
       </div>
     </section>
     <section class="wrap s-sec"><div class="s-head"><h2>Kind words</h2></div>
