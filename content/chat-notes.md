@@ -21,29 +21,36 @@ Outside of work, I'm a ceramic artist. I've worked with clay for over 15 years, 
 
 
 **What's something people are surprised to learn about you?**
+I'm the oldest of five siblings.
 
 
 ## How I work
 
 **How do you start a new project?**
+I start by digging into what the real problem is. Often a solution has already been proposed that doesn't actually serve its intended purpose, so I make sure we've defined the problem correctly before I move on to solutions. I begin with user interviews and keep the questions very basic, asking people to walk me through their entire process and thinking from the very beginning. I also go back to the original brief, and that often means understanding why certain decisions were made in the first place.
 
 
 **How do you work with engineers?**
-*Draft from your site:* I stay close to the engineers who build what I design. I test early, verify often, and document every decision made.
+I design with engineers in mind from the start, weighing how much effort a solution will take to build, and I design components in tandem with them rather than handing work over the wall. Whenever I present a solution, I walk through it and provide a document explaining why I made each decision. I keep an open, running questions doc, summarize every meeting with those points, and share the summaries in the tickets we're working on, so no one has to guess.
 
 **How do you work with product managers and stakeholders?**
+I work with them much the way I work with users. I interview them to understand exactly what they're asking for and, more importantly, why, so the work solves the need behind the request.
 
 
 **How do you handle feedback or disagreement on a design?**
+Compromise is often necessary, and I try to keep my ego out of it and be a voice for the user. Design consistency is something I will fight for. When I feel strongly that a design needs to stay as it is, I come prepared with best-practice resources, supporting statistics and industry examples. I also know how to pick my battles.
 
 
 **How do you approach research when there's little time or access to users?**
+I review all of the existing design and development documentation I can find and lean on established design best practices. When I'm creating new workflows or components, I follow the rules, expectations and patterns users already know, so the new work feels familiar from day one.
 
 
 **What does your process look like from first interview to handoff?**
+It's a loop of learning, verifying and documenting. I start with discovery and user interviews, form conclusions and open questions, verify them with users, then bring findings to leadership. From there I move to wireframes, test them with users, make changes and document why. I review with leadership, then move to high-fidelity mockups, which I test and verify with both users and leadership again. Throughout, I document every decision. Finally, I package the assets and hand off to development.
 
 
 **How do you use AI in your design work?**
+I use AI as a collaborator that helps me explore and build faster, while I stay in charge of the direction and the decisions. This portfolio is a good example. I gave Claude my site map, content, documentation and design inspiration, and it generated several design directions on a canvas for me to compare. I chose a direction, refined it through rounds of detailed feedback, tested a clickable prototype of the chat before anything was built, and then took over the final details myself. AI lets me see more options quickly, but the judgment, the content and the standards are mine.
 
 
 ## Projects
@@ -102,6 +109,6 @@ List topics the chat should politely skip and send to email instead, such as sal
 
 - **Based in:** Asheville, NC
 - **Current role:** Senior Product Designer at Oneil Interactive, leading design for Homefiniti
-- **Previously:** Digital Product Designer at Lowe's (2020–2026), freelance UX/UI and brand designer for Southbound (2024–2025), UX/UI Designer at Ecomdash (2017–2020)
+- **Previously:** UX/UI Designer at Southbound (2024–2026), Digital Product Designer at Lowe's (2020–2024), UX/UI Designer at Ecomdash (2017–2020)
 - **Education:** BA in Visual Communications, cum laude, University of South Carolina
 - **Best way to reach me:** email, through the Email me button on the site
