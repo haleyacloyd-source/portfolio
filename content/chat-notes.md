@@ -81,6 +81,7 @@ Yes. At Lowe's, I regularly onboarded and mentored new designers. During their f
 
 
 **How do you run a design critique?**
+Instead of telling someone what I think is best, I ask questions about how they got there and what decisions they made along the way. It helps them work through the problem and find the answer themselves, and it makes the critique feel like we're solving it together rather than me handing down a verdict.
 
 
 **What kind of team do you do your best work on?**
