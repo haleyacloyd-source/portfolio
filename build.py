@@ -28,5 +28,7 @@ doc = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
        + head + "</head>\n<body>\n" + body + "</body>\n</html>\n")
 (dist / "index.html").write_text(doc)
+# Cloudflare Pages (and Netlify) read this for cache headers
+(dist / "_headers").write_text("/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n")
 (root / "artifact.html").write_text(head + body)
 print("built dist/index.html and artifact.html")

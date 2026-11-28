@@ -1,7 +1,8 @@
 # Haley Cloyd · Portfolio
 
 A one-page static site (case studies, About, Resume) with an "Ask me about my work" AI chat.
-Hosted on Netlify. The chat runs in a Netlify Function that calls the Claude API.
+Hosted on Cloudflare Pages (free plan). The chat runs in a Pages Function (`functions/api/chat.js`) that calls the Claude API.
+The Netlify setup (`netlify.toml`, `netlify/functions/chat.mjs`) still works if you ever move back; both share `lib/chat-core.mjs`.
 
 ## How it fits together
 
@@ -11,7 +12,7 @@ Hosted on Netlify. The chat runs in a Netlify Function that calls the Claude API
 | Page templates and routing | `src/app.js` |
 | Styles | `src/tokens.css`, `src/swiss.css` (plus the shared `styles.css`, `va.css`, `hf*.css`) |
 | Chat in the browser | `src/chat.js` |
-| Chat on the server | `netlify/functions/chat.mjs` |
+| Chat on the server | `functions/api/chat.js` (Cloudflare), `netlify/functions/chat.mjs` (Netlify), rules in `lib/chat-core.mjs` |
 | What the chat can answer from | built into `netlify/functions/knowledge.mjs` from `src/content.js` and `content/chat-notes.md` |
 | Images | `assets/img/` |
 
@@ -45,3 +46,9 @@ Netlify runs it on every deploy (see `netlify.toml`).
 
 To preview locally, run `npm install` once, then `npm run build` and open `dist/index.html`.
 Opened as a file, the chat uses its pre-written answers.
+
+## Cloudflare Pages settings
+
+- Build command: `npm run build` · Build output directory: `dist`
+- Variables and Secrets: `ANTHROPIC_API_KEY` (encrypted). Optional: `CHAT_MODEL`, `CHAT_DAILY_LIMIT`, `CHAT_SITE_DAILY_LIMIT`.
+- Optional daily limits: create a KV namespace and bind it to the project as `CHAT_LIMITS`.
