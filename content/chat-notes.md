@@ -71,6 +71,7 @@ The Merchandise Assortment Planning Tool at Lowe's. When I joined, it was one of
 
 
 **What's the story behind the Figma migration you led?**
+The decision to move to Figma had already been made before I joined Oneil. The team was working in Adobe XD, and they hired a dedicated UX designer to lead the migration, which is part of why they brought me on. I took it beyond moving files from one tool to another: I designed how designers, account managers, project managers and developers would work together in Figma, documented the process, and trained more than 30 people on the new workflow.
 
 
 ## Leadership and teams
