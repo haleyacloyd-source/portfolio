@@ -88,29 +88,14 @@ Instead of telling someone what I think is best, I ask questions about how they 
 I do my best work on a team that trusts each other and doesn't micromanage. My ideal rhythm is to come together for updates, break apart to focus on the work, and know that teammates are available for a quick question in chat or a meeting when something needs a deeper discussion.
 
 
-## What I'm looking for
-
-**What kind of role are you looking for next?**
-
-
-**What kinds of products or industries interest you?**
-
-
-**Are you open to remote, hybrid or on-site work? Relocation?**
-
-
-**Are you open to freelance or contract work?**
-
-
-**When could you start?**
-
-
 ## Things the chat should not answer
 
 List topics the chat should politely skip and send to email instead, such as salary expectations, references or reasons for leaving past roles.
 
--
--
+- Job search questions: what role I want next, industries I'm targeting, availability or start dates, remote or relocation preferences, freelance or contract work
+- Salary, rates and compensation
+- References
+- Reasons for leaving past roles
 
 ## Quick facts
 
