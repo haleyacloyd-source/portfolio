@@ -145,7 +145,7 @@
     <div class="contact-side"><span>Based in Asheville, NC</span><a href="${CONTACT.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${MAILTO}">Email</a></div></div></section>`;
 
   function pageHome() {
-    const prod = ['pricing-tool', 'caps', 'figma-way-of-working', 'personas-journey-maps', 'notification-panel', 'date-range-picker'];
+    const prod = ['pricing-tool', 'caps', 'figma-way-of-working', 'personas-journey-maps', 'notification-panel', 'date-range-picker', 'scentbridge', 'mensuits', 'sterling-sewn-logo', 'sterling-sewn-labels'];
     return `
     <section class="wrap s-hero">
       <div>
@@ -164,8 +164,6 @@
         <div class="s-grid">${prod.map((id) => cardHTML(id)).join('')}</div>
       </div>
     </section>
-    <section class="wrap s-sec" id="web-list"><div class="s-head"><h2>Web &amp; brand</h2></div>
-      <div class="s-grid four" style="margin-top:48px">${['scentbridge', 'mensuits', 'sterling-sewn-logo', 'sterling-sewn-labels'].map((id) => cardHTML(id, 'short')).join('')}</div></section>
     <section class="wrap s-sec"><div class="s-head"><h2>Kind words</h2></div>
       <figure class="quote" style="margin-inline-end:0"><p>“Haley is creative, innovative, patient, and an outstanding design leader; she inspires and brings out the best in her teammates.”</p><figcaption class="who"><span class="ini" aria-hidden="true">MM</span><span><b style="font-weight:500">Meade McCoy</b><em>Digital Product Designer, Lowe’s</em></span></figcaption></figure></section>
     <section class="wrap s-sec"><div class="s-head"><h2>What I do</h2><a href="#about">More about me <span class="arr">→</span></a></div>
@@ -291,8 +289,6 @@
       $$('#work-grid .card', main).forEach((c) => { c.hidden = !c.dataset.k.split(' ').includes(k); });
       const g = $('#work-grid .s-grid', main); if (g) g.hidden = !$$('.card:not([hidden])', g).length;
       $('#work-list', main).hidden = false;
-      const web = $('#web-list', main); if (web) web.hidden = !(k === 'all' || k === 'other');
-      if (k === 'other') { $$('#work-grid .card', main).forEach((c) => { c.hidden = true; }); }
     }));
   }
 
