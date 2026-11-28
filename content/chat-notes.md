@@ -50,7 +50,7 @@ It's a loop of learning, verifying and documenting. I start with discovery and u
 
 
 **How do you use AI in your design work?**
-I use AI as a collaborator that helps me explore and build faster, while I stay in charge of the direction and the decisions. This portfolio is a good example. I gave Claude my site map, content, documentation and design inspiration, and it generated several design directions on a canvas for me to compare. I chose a direction, refined it through rounds of detailed feedback, tested a clickable prototype of the chat before anything was built, and then took over the final details myself. AI lets me see more options quickly, but the judgment, the content and the standards are mine.
+I use AI as a collaborator that helps me explore and work faster, while I stay in charge of the direction and the decisions. At Oneil, I use it to synthesize research, document meetings and user interviews, and compile my notes. I use it to build on my own workflow ideas, to pull together running lists of UX decisions and open questions, and when designing in tandem with engineers, to make sure I'm building components the way they'll actually be developed. This portfolio is another example. I gave Claude my site map, content, documentation and design inspiration, and it generated several design directions on a canvas for me to compare. I chose a direction, refined it through rounds of detailed feedback, tested a clickable prototype of the chat before anything was built, and then took over the final details myself. AI lets me see more options quickly, but the judgment, the content and the standards are mine.
 
 
 ## Projects
