@@ -185,7 +185,7 @@
     ['Design systems', ['Component libraries', 'Design tokens', 'Interaction patterns', 'Design specifications', 'Documentation', 'Design QA', 'Design handoff']],
     ['Process', ['Design sprints', 'Workshop facilitation', 'Lean UX', 'MVP definition', 'Wireframing', 'Prototyping', 'User flows', 'Agile', 'Cross-functional collaboration', 'Stakeholder communication', 'Product strategy', 'Mentoring', 'AI-assisted design']],
     ['Web', ['Web design', 'HTML & CSS', 'Content management systems']],
-    ['Tools', ['Figma', 'FigJam', 'Miro', 'Sketch', 'Adobe XD', 'Illustrator', 'Photoshop', 'InDesign', 'InVision', 'Abstract', 'UserTesting', 'Jira', 'Confluence', 'ClickUp', 'WordPress', 'Shopify', 'Squarespace', 'Git & GitHub', 'Hotjar', 'Claude Code']],
+    ['Tools', ['Figma', 'FigJam', 'Miro', 'Sketch', 'Adobe XD', 'Illustrator', 'Photoshop', 'InDesign', 'InVision', 'Abstract', 'UserTesting', 'Jira', 'Confluence', 'ClickUp', 'WordPress', 'Shopify', 'Squarespace', 'Git & GitHub', 'Netlify', 'Hotjar', 'Claude Code']],
     ['Certifications', ['Google Analytics', 'Claude Code']],
   ];
   const split = (title, inner, extra = '') => `<section class="wrap split"><div><h2>${title}</h2>${extra}</div><div>${inner}</div></section>`;
@@ -239,7 +239,7 @@
     return `
     <section class="wrap cs-top"><span class="crumb"><a href="#work">Work</a> / AI <span class="tag-ai" style="margin-left:6px">NEW · AI</span></span>
       <h1>Portfolio AI Assistant</h1><p class="cs-kick">Designing and building an AI version of me that answers questions about my work, so recruiters and hiring managers can ask me directly instead of reading every case study.</p>
-      <dl class="cs-meta">${[['Role', 'Designer and builder'], ['Tools', 'Claude API, Netlify Functions, Figma'], ['Timeline', '2026'], ['Status', 'In progress']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <dl class="cs-meta">${[['Role', 'Designer and builder'], ['Tools', 'Claude API, Netlify, GitHub, Figma'], ['Timeline', '2026'], ['Status', 'In progress']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <div class="cs-cover-s"><div class="ai-cover">${chatHTML('case')}</div></div></section>
     <div class="wrap cs-body2">
       <nav class="toc" aria-label="On this page"><span class="label">On this page</span><div id="toc"></div></nav>

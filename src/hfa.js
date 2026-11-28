@@ -43,18 +43,19 @@ function mountHfa(root) {
     moveCursor(1100, 820, false);
   };
   var run = function () {
-    clearAll(); reset();
-    later(200, function () { root.classList.add('in'); });
-    later(1100, countUp);
-    later(1500, function () { bars.forEach(function (b) { b.style.width = b.dataset.w + '%'; }); });
-    later(2600, function () { moveCursor(1361, 542, true); });
-    later(3700, function () { click(); item.classList.add('open'); });
-    later(5200, function () { moveCursor(1310, 811, true); });
-    later(6300, function () { click(); root.classList.add('toast'); moveCursor(1310, 811, false); });
-    later(8600, function () { root.classList.remove('toast'); cam.style.transform = 'translateY(-560px)'; });
-    later(11600, function () { cam.style.transform = 'translateY(0)'; });
-    later(14400, function () { root.classList.add('out'); });
-    later(15100, run);
+    clearAll();
+    root.classList.remove('toast', 'out'); item.classList.remove('open');
+    cam.style.transform = 'translateY(0)';
+    moveCursor(1100, 820, false);
+    later(300, function () { moveCursor(1361, 542, true); });
+    later(1300, function () { click(); item.classList.add('open'); });
+    later(2700, function () { moveCursor(1310, 811, true); });
+    later(3700, function () { click(); root.classList.add('toast'); moveCursor(1310, 811, false); });
+    later(6000, function () { root.classList.remove('toast'); cam.style.transform = 'translateY(-560px)'; });
+    later(9000, function () { cam.style.transform = 'translateY(0)'; });
+    later(10600, function () { moveCursor(1361, 542, true); });
+    later(11600, function () { click(); item.classList.remove('open'); moveCursor(1361, 542, false); });
+    later(12600, run);
   };
   // first frame is the finished dashboard, so a still capture never shows an empty screen
   finalState();

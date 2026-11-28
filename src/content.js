@@ -611,7 +611,7 @@ const RESUME = {
     ['Research', 'User Research, User Interviews, Stakeholder Interviews, Contextual Inquiry, Usability Testing, Heuristic Evaluation, UX Audits, Card Sorting, Tree Testing, Personas, Journey Mapping, Storyboarding, Affinity Mapping, Competitive Analysis, A/B Testing, Data-Informed Design'],
     ['Process', 'Design Sprints, Workshop Facilitation, Lean UX, MVP Definition, Wireframing, Prototyping, User Flows, Design Thinking, Agile Methodologies, Cross-Functional Collaboration, Stakeholder Communication, Product Strategy, Mentoring, AI-Assisted Design'],
     ['Web', 'Web Design, HTML & CSS, Content Management Systems (CMS)'],
-    ['Software', 'Figma, FigJam, Miro, Sketch, Adobe XD, Adobe Creative Suite (Illustrator, Photoshop, InDesign), InVision, Abstract, UserTesting, JIRA, Confluence, ClickUp, WordPress, Shopify, Squarespace, Git/GitHub, Hotjar'],
+    ['Software', 'Figma, FigJam, Miro, Sketch, Adobe XD, Adobe Creative Suite (Illustrator, Photoshop, InDesign), InVision, Abstract, UserTesting, JIRA, Confluence, ClickUp, WordPress, Shopify, Squarespace, Git/GitHub, Netlify, Hotjar'],
     ['Certifications', 'Google Analytics, Claude Code'],
   ],
 };
