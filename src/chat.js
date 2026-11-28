@@ -8,8 +8,8 @@
   const AVATAR = 'assets/img/haley-portrait-crop.webp';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const SUGGESTED = ['How do you start a new project?', 'What did you design at Lowe’s?', 'How do you work with engineers?', 'What are you most proud of?'];
-  const NOTE_KNOWN = "That’s not something I’ve written down yet, so I don’t want to guess. Email me and I’ll answer it myself.";
+  const SUGGESTED = ['What is your approach to starting a new project?', 'What did you design at Lowe’s?', 'How do you work with engineers?', 'What are you most proud of?'];
+  const NOTE_KNOWN = "Great question! That’s one I’d love to talk through with you on a phone call. Email me and we’ll find a time.";
 
   // ---------- pre-written answers (used until the live chat is connected) ----------
   const ANSWERS = {
@@ -24,9 +24,9 @@
     background: ['I have 9+ years designing software and websites. I started at Ecomdash managing the marketing site, which led to designing the product with its UX director. Then four years designing internal tools at Lowe’s, two years designing Shopify sites and brand work at Southbound, a marketing agency, and now I lead design for Homefiniti at Oneil Interactive.', ['resume']],
     web: ['Yes. At Southbound I designed and built Shopify sites for brands like MenSuits, ScentBridge, Giorgio Men’s Wear, WeddingSuits.com and Sticky Fingers. After the MenSuits redesign, online orders increased monthly revenue 71%.', ['mensuits', 'scentbridge']],
     education: ['I have a Bachelor of Arts in Visual Communications from the University of South Carolina, cum laude, 2015.', ['resume']],
-    contact: ['Email is best, and I’ll get back to you.', [], true],
+    contact: ['I’d love to hear from you! Email is the best way to reach me, and we can set up a call from there.', [], true],
     chat: ['It’s an AI version of me. When you ask something, a small server function sends your question to Claude along with my resume, my case studies and notes I wrote just for this, and Claude answers in my words. If the answer isn’t in that material, it says so instead of guessing.', ['ai-assistant']],
-    salary: ['That’s something I’d rather talk about directly. Email me and we can set up a time.', [], true],
+    salary: ['I’d love to talk about that with you directly, ideally on a quick phone call. Email me and we’ll set something up.', [], true],
     proud: ['In terms of helping people, I’m proudest of leading Oneil’s move from Adobe XD to Figma. I designed how designers, account managers, project managers and developers work together, wrote the guides, and trained 30+ people. In terms of what I’ve created, I’m proudest of Homefiniti, which I’m redesigning from the ground up so something complex finally feels simple.', ['figma-way-of-working', 'homefiniti']],
     hello: ['Hi! Ask me anything about my work: the products I’ve designed, how I work, or what I’m like on a team.', []],
   };
@@ -96,7 +96,10 @@
       if (action) { const b = document.createElement('button'); b.type = 'button'; b.textContent = action.label; b.addEventListener('click', () => { d.remove(); action.run(); }); d.appendChild(b); }
       log.appendChild(d); scroll();
     };
-    const limitMsg = () => state(`You’ve asked ${LIMIT} questions today, which is the daily limit. <a href="${MAILTO}">Email me →</a>`);
+    const hello = document.createElement('div'); hello.className = 'm-bot m-hello';
+    hello.innerHTML = `<img src="${AVATAR}" alt="Haley Cloyd"><div class="bub"><p>Hi, I’m Haley! Ask me anything about my work, or pick a question below.</p></div>`;
+    log.appendChild(hello);
+    const limitMsg = () => state(`You’ve asked ${LIMIT} questions today, so it sounds like we should talk! I’d love to continue this on a phone call. <a href="${MAILTO}">Email me →</a>`);
     function bot() {
       const row = document.createElement('div'); row.className = 'm-bot';
       row.innerHTML = `<img src="${AVATAR}" alt=""><div class="bub"><span class="dots" role="status" aria-label="Thinking"><i></i><i></i><i></i></span></div>`;

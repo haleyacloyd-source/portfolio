@@ -128,8 +128,8 @@
     ['Thinking', '<span class="dots3"><i></i><i style="opacity:.6"></i><i style="opacity:.3"></i></span>'],
     ['Streaming', '<span class="ln" style="width:92%"></span><span class="ln" style="width:80%"></span><span style="display:flex;gap:4px;align-items:center"><span class="ln" style="width:44%"></span><span style="width:6px;height:12px;background:var(--violet);border-radius:1px"></span></span>'],
     ['Sources', '<span><span class="chipv">Homefiniti</span><span class="chipv">Resume</span></span>'],
-    ['Doesn’t know', '<span>That’s not in my notes. <u>Email Haley →</u></span>'],
-    ['Limit reached', '<span style="color:var(--ink-2)">You’ve asked 20 questions today. Email me for the rest.</span>'],
+    ['Doesn’t know', '<span>I’d love to talk that through on a call. <u>Email me →</u></span>'],
+    ['Limit reached', '<span style="color:var(--ink-2)">Sounds like we should talk! Let’s continue on a call.</span>'],
     ['Error', '<span style="color:var(--ink-2)">Couldn’t connect. <u>Try again</u></span>'],
   ].map(([t, b]) => `<div class="st"><b>${t}</b>${b}</div>`).join('');
   const aiCardHTML = () => `<a class="card" href="#ai-assistant" data-k="all product-design applications"><div class="media ai-media"><div class="ai-flow"><span>Your question</span><i>↓</i><span>Netlify Function</span><i>↓</i><span>Claude, answering from my work</span></div><div class="ai-states">${AI_STATES()}</div></div><span class="cap"><b>Portfolio AI Assistant →<span class="tag-ai">NEW · AI</span></b><span>Designing and building the chat that answers questions about my work</span></span></a>`;
@@ -234,7 +234,7 @@
   }
 
   function pageAI() {
-    const rules = [['Answers only from my material.', 'My resume, published case studies and the notes I wrote for it are the only sources it can use.'], ['Says when it doesn’t know.', 'Instead of guessing, it points people to email me.'], ['Nothing confidential.', 'Only content that’s already public on this site goes in.'], ['Limits built in.', 'Short questions, a daily cap per visitor and a monthly spending limit.']];
+    const rules = [['Answers only from my material.', 'My resume, published case studies and the notes I wrote for it are the only sources it can use.'], ['Says when it doesn’t know.', 'Instead of guessing, it invites people to set up a call with me.'], ['Nothing confidential.', 'Only content that’s already public on this site goes in.'], ['Limits built in.', 'Short questions, a daily cap per visitor and a monthly spending limit.']];
     return `
     <section class="wrap cs-top"><span class="crumb"><a href="#work">Work</a> / AI <span class="tag-ai" style="margin-left:6px">NEW · AI</span></span>
       <h1>Portfolio AI Assistant</h1><p class="cs-kick">Designing and building an AI version of me that answers questions about my work, so recruiters and hiring managers can ask me directly instead of reading every case study.</p>
