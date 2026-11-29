@@ -58,7 +58,7 @@ const WORK = [
   body: `
 <h2>Overview</h2>
 <p>Homefiniti is Oneil Interactive’s proprietary SaaS platform for home builders. It runs hundreds of builder websites and sends their listings to Zillow, Realtor.com, Homes.com, and NewHomeSource. Builders use it to manage the communities, plans, and homes for sale on their sites, update website content, manage photos and files, and review leads. Oneil’s own staff use it to build and maintain content for clients.</p>
-<p>I lead end-to-end product design for Homefiniti, and I redesigned the entire application: its navigation and information architecture, the names of its pages and features, and a component-based interface that replaces its ten-year-old admin theme. The new designs are now being implemented. This case study walks through that work, using the navigation and overview page as the main examples.</p>
+<p>I lead end-to-end product design for Homefiniti, and I redesigned the entire application: its navigation and information architecture, the names of its pages and features, and a component-based interface that replaces its ten-year-old admin theme. Engineers are now building the new designs. This case study walks through that work, using the navigation and overview page as the main examples.</p>
 
 <h2>The challenge</h2>
 <p>The dashboard’s interface came from an admin theme bought about ten years ago, with custom styling added over time by developers. The left navigation held about 25 sections in a flat list, roughly in the order features were built. The overview page was a set of independent panels with no clear priority: large stat tiles, quality scores, red alerts, release notes, and a social group promotion.</p>
@@ -90,7 +90,7 @@ const WORK = [
 </div>
 <p><strong>Put the tools staff and clients ask for in the top bar.</strong> The top bar holds the client and market switcher, a Preview Website button, Reset Site Cache, notifications, help, and the profile menu. Support and the user guide moved under help, where people look for them. I also added a view-as-client toggle for super admins, so staff can show clients exactly what they’ll see.</p>
 <p><strong>Turn alerts into action items.</strong> The Quality Alerts panel became Content Action Items. Each item names the actual problem and how many records it affects, then explains what it means and how to fix it, with buttons that go as close to the fix as possible. Items are tagged by priority, can be expanded or collapsed, and can be cleared and reviewed later, because a builder who chooses not to send listings to a feed doesn’t need a permanent alarm.</p>
-<p><strong>Explain every number or remove it.</strong> I renamed Content Quality to Content Readiness, because the score measures whether content is there, not how good it is. Info icons explain each term. Marketing stats were reorganized into visitors, leads, and conversions split into contact forms and tours, and the confusing Emails Sent stat came off the page.</p>
+<p><strong>Explain every number or remove it.</strong> I renamed Content Quality to Content Readiness, because the score measures whether content is there, not how good it is. Info icons explain each term. I reorganized marketing stats into visitors, leads, and conversions split into contact forms and tours, and took the confusing Emails Sent stat off the page.</p>
 ${fig('homefiniti-report.webp', 'The marketing report with sample data: visitors, leads, and conversions split into contact forms and tours. Each number shows its change for the chosen date range.')}
 <p><strong>Give color a consistent meaning.</strong> Status colors now signal only good, warning, and critical, and the old orange tiles are gone. The brand orange is reserved for brand moments, and primary actions use blue.</p>
 <p><strong>Replace stacking pop-ups with toasts.</strong> Confirmation messages used to stack on the page and had to be closed one at a time. Now they appear in a consistent spot, close on their own when they’re only informational, and stay in the notifications menu. Errors and warnings stay until dismissed, and errors are announced right away to screen readers.</p>
@@ -105,7 +105,7 @@ ${animFig(HFT_HTML, 'Toasts with sample copy. Success and Info close on their ow
 <p>Several findings would need development or back-end work, so I recorded them for a scope decision instead of designing around them: breaking conversions out by type, keeping more than one year of analytics, reworking how scores are weighted, notifications that are per user, and remembering each user’s filters and sort order.</p>
 
 <h2>Outcome</h2>
-<p>The redesigned application is now being implemented. I took it from discovery through wireframes, which the product lead and leadership reviewed, to high-fidelity designs and a component library that the developers are building from.</p>
+<p>Engineers are now building the redesigned application. I took it from discovery through wireframes, which the product lead and leadership reviewed, to high-fidelity designs and a component library that the developers are building from.</p>
 
 <h2>Reflections</h2>
 <p>A lot of Homefiniti’s confusion came down to naming. Renaming three pages and defining what a “conversion” means did more for clarity than any layout change. Talking to the developers early mattered too: once I knew how each stat and score was calculated, I could explain it on the page instead of asking users to trust it. And because the component library matches how the developers already write code, new pages stay consistent even when I’m not in the room.</p>
@@ -148,7 +148,7 @@ ${animFig(HFT_HTML, 'Toasts with sample copy. Success and Info close on their ow
 ${figPair(fig('caps-affinity-map.webp', 'Affinity map of pain points, opportunities and open questions.'), fig('caps-user-flow.webp', 'Current-state user flow used to align stakeholders on the problem.'))}
 
 <h2>Design</h2>
-<p>With the pain points mapped, my architect and I held whiteboarding sessions, then worked through ideas with product managers and users. We looked at how similar problems were handled in other merchandising tools internally, and at competitors externally. Two design moves came out of that work, with a third in support.</p>
+<p>With the pain points mapped, my architect and I held whiteboarding sessions, then worked through ideas with product managers and users. We studied how other internal merchandising tools and outside competitors solved similar problems. Two design moves came out of that work, with a third in support.</p>
 <p><strong>Workbooks as the organizing unit.</strong> I reorganized planners’ projects into workbooks, each holding the many versions of plans a planner creates. Instead of scattered, loosely related versions, planners got one place per body of work and a clear way to see how their options related.</p>
 <p><strong>End-to-end workflows with dedicated pages.</strong> I designed each stage of the process, from building variations to committing to a final plan and publishing it, as its own page. Planners always knew where they were in the process and what came next.</p>
 <p><strong>Data tables built for planning work.</strong> Planners work with large volumes of store and product data, so I designed complex data tables to support dense, detailed analysis without losing the thread of the decision.</p>
@@ -202,7 +202,7 @@ ${figPair(fig('caps-affinity-map.webp', 'Affinity map of pain points, opportunit
 <p>The workflows relied on data tables built for scanning and acting on large lists, and a <a href="#date-range-picker">date range picker with presets</a>, which has its own case study. Every Lowe’s internal product started from the enterprise UI library maintained by the Design Council, where I represented the merchandising product designers. When the Pricing tool needed something the library didn’t cover, I designed a custom component that followed the library’s rules and documented it in a specification library so engineers built it consistently.</p>
 
 <h2>Outcome</h2>
-<p>The workflows, notification system, and components were handed off to engineering and extended over later phases, including a Canada variant. I can’t share the final screens because the product is proprietary.</p>
+<p>I handed off the workflows, notification system, and components to engineering, then extended them over later phases, including a Canada variant. I can’t share the final screens because the product is proprietary.</p>
 
 <h2>Reflections</h2>
 <p>In a workflow tool, the success state is one screen. The rejected, held, and failed states are most of the product, and they’re where analysts decide whether to trust it. Staying on the Pricing tool for two years let me see which patterns held up and fix the ones that didn’t, release after release. Writing specs for every component was a big part of that, because it kept engineering building the same thing the same way as the product grew.</p>
@@ -254,7 +254,7 @@ ${figPair(fig('caps-affinity-map.webp', 'Affinity map of pain points, opportunit
 <p>I explored several layouts and notification styles before settling on the final designs, then built clickable prototypes: a general prototype for opening and reading notifications, and a separate one for the calls to action. I tested the panel and its actions with analysts before handoff.</p>
 
 <h2>Outcome</h2>
-<p>The notification panel and file-processing workflow were handed off to engineering and extended over later phases, including a Canada variant. I can’t share the final screens because the product is proprietary.</p>
+<p>I handed off the notification panel and file-processing workflow to engineering, then extended them over later phases, including a Canada variant. I can’t share the final screens because the product is proprietary.</p>
 
 <h2>Reflections</h2>
 <p>The shift that made this work was treating each notification as a state rather than a message: processing, complete, or failed, each with its own wording, progress, and next step. I also designed for a full panel and an empty one, not just the first notification. Testing the action buttons with analysts showed whether the panel actually brought them back to the next step.</p>
@@ -300,7 +300,7 @@ ${figPair(fig('caps-affinity-map.webp', 'Affinity map of pain points, opportunit
 <p>I documented the component in a specification library: the sizes, borders, text styles, and colors for each kind of date cell, including the current date, default dates, and selected dates, plus the behavior of each state. This is how engineers built the same picker everywhere it appeared.</p>
 
 <h2>Outcome</h2>
-<p>The date range picker was handed off to engineering with full specifications and used in the Pricing tool. I can’t share the final screens because the product is proprietary.</p>
+<p>I handed off the date range picker to engineering with full specifications, and engineers built it into the Pricing tool. I can’t share the final screens because the product is proprietary.</p>
 
 <h2>Reflections</h2>
 <p>Most of the work on this component was small decisions, like which day a week starts on and when Custom turns on. Each one, left for engineering to guess, would have become a bug or an inconsistency. That’s why I documented every state.</p>
@@ -387,7 +387,7 @@ ${figPair(fig('caps-affinity-map.webp', 'Affinity map of pain points, opportunit
   ],
   body: `
 <h2>Overview</h2>
-<p>I was hired to move Oneil Interactive from Adobe XD to Figma. The tool switch was the smaller part of the job. I researched best practices, learned how each role worked, and designed a single way of working that fit the company and followed industry standards. I made the decisions and wrote the guide that made them usable.</p>
+<p>Oneil Interactive hired me to move the company from Adobe XD to Figma. The tool switch was the smaller part of the job. I researched best practices, learned how each role worked, and designed a single way of working that fit the company and followed industry standards. I made the decisions and wrote the guide that made them usable.</p>
 ${stats([['30+', 'people trained across roles'], ['22', 'steps, each with a clear owner'], ['4', 'phases from design to handoff']])}
 
 <h2>The challenge</h2>
@@ -449,7 +449,7 @@ ${fig('scentbridge-product.webp', 'Product detail page for a fragrance cartridge
 ${figPair(fig('scentbridge-business.webp', 'Business solutions page.', 'fig-scroll'), fig('scentbridge-tech.webp', 'Technology page.', 'fig-scroll'))}
 
 <h2>Outcome</h2>
-<p>The new ScentBridge website was implemented successfully. Both ecommerce sales conversions and marketing conversions increased.</p>
+<p>We launched the new ScentBridge website, and it increased both ecommerce sales conversions and marketing conversions.</p>
 ${fig('scentbridge-cart.webp', 'The cart drawer, part of the redesigned ordering workflow.', 'fig-wide')}
 `},
 
@@ -478,7 +478,7 @@ ${fig('mensuits-cart-desktop.webp', 'The cart on desktop.', 'fig-wide')}
 ${figPair(fig('mensuits-filter-mobile.webp', 'Filtering on mobile.', 'fig-phone'), fig('mensuits-cart-mobile.webp', 'The cart on mobile.', 'fig-phone'))}
 
 <h2>Outcome</h2>
-<p>The new website was implemented successfully and products launched successfully. Online orders increased monthly revenue by 71%.</p>
+<p>We launched the new website and its products, and online orders grew monthly revenue by 71%.</p>
 ${figPair(fig('mensuits-photoshoot.webp', 'From the product launch photoshoot.'), fig('mensuits-portrait.webp', 'Launch photography.'))}
 `},
 
@@ -504,7 +504,7 @@ ${fig('ecomdash-record.gif', 'The redesigned homepage.', 'fig-wide')}
 ${figPair(fig('ecomdash-wireframe.webp', 'Wireframe used for testing.', 'fig-scroll'), fig('ecomdash-home-long.webp', 'High-fidelity homepage.', 'fig-scroll'))}
 
 <h2>Outcome</h2>
-<p>The new website was implemented successfully. Year over year:</p>
+<p>We launched the new website. Year over year, it delivered:</p>
 ${stats([['−18.48%', 'bounce rate'], ['+15.96%', 'page session duration'], ['+7.94%', 'traffic'], ['+3.98%', 'organic new-user conversion rate']])}
 `},
 
@@ -559,38 +559,38 @@ ${fig('sterling-brand-kit.webp', 'The updated brand style guide: logo, wordmarks
 ${fig('sterling-tag-collage.webp', 'Woven labels and trims for The Heritage Collection, in every size and format.', 'fig-wide')}
 
 <h2>The challenge</h2>
-<p>The labels and trims were needed in various sizes and formats, so the designs had to work across all of them while staying consistent with the brand.</p>
+<p>The collection needed labels and trims in many sizes and formats, so I designed a system that worked across all of them and stayed consistent with the brand.</p>
 
 <h2>What I delivered</h2>
 <p>I delivered print-ready, packaged design files.</p>
 
 <h2>Outcome</h2>
-<p>The client was pleased with the garment tags. They were manufactured and sold with The Heritage Collection.</p>
+<p>The client was pleased with the garment tags. Sterling Sewn manufactured them and sold them with The Heritage Collection.</p>
 ${figPair(fig('sterling-label-in-suit.webp', 'The finished label, sewn into a Heritage Collection jacket.'), fig('mensuits-detail.webp', 'The Heritage Collection.'))}
 `},
 ];
 
 /* resume --------------------------------------------------------------- */
 const RESUME = {
-  summary: 'Senior Product Designer with 9+ years of experience leading end-to-end design for B2B SaaS platforms and enterprise applications. Designed internal tools used by thousands of employees at a Fortune 50 retailer and now leads the design of Homefiniti, the SaaS platform behind hundreds of home builder websites and their listings on Zillow and Realtor.com. Pairs user research and usability testing with close engineering partnership, using Claude Code to build Figma component libraries that mirror production code so designs ship as intended.',
+  summary: 'Senior Product Designer with 9+ years of experience leading end-to-end design for B2B SaaS platforms and enterprise applications. Designed internal tools that thousands of employees at a Fortune 50 retailer use daily, and now leads the design of Homefiniti, the SaaS platform behind hundreds of home builder websites and their listings on Zillow and Realtor.com. Pairs user research and usability testing with close engineering partnership, using Claude Code to build Figma component libraries that mirror production code so designs ship as intended.',
   jobs: [
     { co: 'Oneil Interactive', where: 'Baltimore, MD', role: 'Senior Product Designer', dates: '03/2026 – Present', points: [
-      'Lead end-to-end product design for Homefiniti, Oneil Interactive’s B2B SaaS platform behind hundreds of home builder websites, owning its UX strategy and helping prioritize the roadmap with product and engineering partners',
-      'Redesign and optimize the entire Homefiniti application, replacing a legacy admin theme with a modern, component-based UI and restructuring its information architecture, navigation, and terminology, with the new designs now in implementation',
+      'Lead end-to-end product design for Homefiniti, Oneil Interactive’s B2B SaaS platform behind hundreds of home builder websites, owning its UX strategy and shaping roadmap priorities with product and engineering partners',
+      'Redesign and optimize the entire Homefiniti application, replacing a legacy admin theme with a modern, component-based UI and restructuring its information architecture, navigation, and terminology; engineers now build from these designs',
       'Conduct stakeholder and user interviews, UX audits, and industry research, synthesizing findings into personas, journey maps, user flows, and design decisions',
-      'Build a Figma component library and design tokens mapped to developers’ CSS, keeping components and interaction patterns in sync between Figma and code, with AI-assisted component creation in Claude Code',
+      'Build a Figma component library and map its design tokens to developers’ CSS, keeping components and interaction patterns in sync between Figma and code, and generate components with Claude Code',
       'Design, prototype, and usability-test high-fidelity interfaces in Figma, presenting design rationale to stakeholders and partnering with engineering through Agile sprints, handoff, and design QA',
-      'Lead company-wide migration from Adobe XD to Figma, training 30+ people and creating the workflow, templates, and documentation with role-specific instructions now used by the entire team',
-      'Create buyer personas and journey maps, validated with leadership, used by sales in client kickoffs and by designers to guide UX decisions',
+      'Lead company-wide migration from Adobe XD to Figma, training 30+ people and creating the workflow, templates, and role-specific documentation the entire team now uses',
+      'Create buyer personas and journey maps, validate them with leadership, and equip sales to use them in client kickoffs and designers to guide UX decisions',
     ]},
     { co: 'Southbound Digital Marketing & Branding Solutions', where: 'Columbia, SC', role: 'UX/UI Designer', dates: '04/2024 – 03/2026', points: [
       'Designed and built Shopify ecommerce websites for a range of client brands, including MenSuits, ScentBridge, Giorgio Men’s Wear, WeddingSuits.com, and Sticky Fingers',
       'Designed digital assets for client websites in Adobe Creative Suite, from page graphics and product imagery to brand elements',
-      'Redesigned ecommerce experiences on desktop and mobile, including carts and product filtering; online orders increased MenSuits’ monthly revenue 71%',
+      'Redesigned ecommerce experiences on desktop and mobile, including carts and product filtering, helping grow MenSuits’ monthly online revenue 71%',
       'Created logos and brand style guides, including a new identity for luxury menswear brand Sterling Sewn',
     ]},
     { co: 'Lowe’s Companies, Inc.', where: 'Charlotte, NC', role: 'Digital Product Designer', dates: '04/2020 – 03/2024', points: [
-      'Sole design owner for two internal merchandising applications used by thousands of employees, the Cluster and Assortment Planning Tool and the Pricing Tool, two years each',
+      'Owned design as the sole designer for two internal merchandising applications that thousands of employees relied on, the Cluster and Assortment Planning Tool and the Pricing Tool, two years each',
       'Carried each product’s design decisions through multiple releases and handoffs, including the Pricing Tool’s expansion to Canada',
       'Designed and shipped complex workflows, data tables, and notification features across multiple releases, taking work from wireframes and prototypes through engineering handoff',
       'Conducted one-on-one user interviews and discovery research, synthesizing findings into personas, affinity maps, swim lanes, and current-state user flows',
@@ -601,7 +601,7 @@ const RESUME = {
     { co: 'Ecomdash', where: 'Charlotte, NC', role: 'UX/UI Designer', dates: '05/2017 – 04/2020', points: [
       'Led end-to-end design and front-end development of the company’s WordPress marketing website, from wireframes and high-fidelity mockups in Adobe XD through HTML and CSS to launch',
       'Redesigned the site based on A/B test results from Google Optimize and behavior data from Google Analytics and Hotjar, reducing bounce rate 18%, increasing session duration 16%, and growing traffic 8% year over year',
-      'While managing the marketing website, began collaborating with the product UX Director in Figma on a design system and component specifications, my move from designing websites to designing software',
+      'Partnered with the product UX Director in Figma on a design system and component specs, making the move from marketing websites to software design',
       'Led UI design improvements for the Ecomdash product, presenting recommendations to development teams to inform the product roadmap',
     ]},
   ],

@@ -175,7 +175,7 @@
   const JOBS = [
     ['Senior Product Designer', 'Oneil Interactive', 'Mar 2026 – Now', 'Lead design for Homefiniti, the SaaS platform behind hundreds of home builder websites.'],
     ['UX/UI Designer', 'Southbound Digital Marketing & Branding Solutions', 'Apr 2024 – Mar 2026', 'Designed and built Shopify sites for client brands like MenSuits, ScentBridge, Giorgio Men’s Wear, WeddingSuits.com and Sticky Fingers, plus digital assets in Adobe Creative Suite.'],
-    ['Digital Product Designer', 'Lowe’s', 'Apr 2020 – Mar 2024', 'Sole design owner for two internal merchandising tools used by thousands of employees, two years each.'],
+    ['Digital Product Designer', 'Lowe’s', 'Apr 2020 – Mar 2024', 'Owned design as the sole designer for two internal merchandising tools that thousands of employees relied on, two years each.'],
     ['UX/UI Designer', 'Ecomdash', 'May 2017 – Apr 2020', 'Managed the marketing website, then started designing the product with its UX director in Figma. That’s how I moved from websites to software.'],
   ];
   const ABOUT_SKILLS = [
