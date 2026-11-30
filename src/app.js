@@ -153,7 +153,7 @@
       <div>
         <h1>Haley Cloyd,<br>Senior product designer for enterprise software &amp; SaaS</h1>
         <div class="s-intro"><p>Product designer with 9+ years of experience. I designed internal tools used by thousands of employees at <b>Lowe’s</b>, and now I lead design for <b>Homefiniti</b> at Oneil Interactive.</p>
-        <p>I design <b>complex workflows</b>, <b>design systems</b> and <b>research-led</b> interfaces for data-heavy software.</p></div>
+        <p>I design <b>complex workflows</b>, <b>design systems</b> and <b>research-led</b>, <b>data-dense interfaces</b> for enterprise software and analytics products.</p></div>
         <div class="s-actions"><a class="btn btn-solid" href="${MAILTO}">Email me</a><a class="btn btn-ghost" href="#about">About me <span class="arr">→</span></a></div>
       </div>
       ${chatHTML('home')}
