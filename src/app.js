@@ -151,7 +151,7 @@
     return `
     <section class="wrap s-hero">
       <div>
-        <h1>Haley Cloyd,<br>Senior product designer for enterprise &amp; SaaS tools</h1>
+        <h1>Haley Cloyd,<br>Senior product designer for enterprise software &amp; SaaS</h1>
         <div class="s-intro"><p>Product designer with 9+ years of experience. I designed internal tools used by thousands of employees at <b>Lowe’s</b>, and now I lead design for <b>Homefiniti</b> at Oneil Interactive.</p>
         <p>I design <b>complex workflows</b>, <b>design systems</b> and <b>research-led</b> interfaces for data-heavy software.</p></div>
         <div class="s-actions"><a class="btn btn-solid" href="${MAILTO}">Email me</a><a class="btn btn-ghost" href="#about">About me <span class="arr">→</span></a></div>
@@ -192,7 +192,7 @@
     return `
     <section class="wrap ab-hero">
       <div class="ab-txt"><h1>Hi, I’m Haley. I design the tools people rely on to get their work done.</h1>
-        <p>For more than nine years I’ve designed B2B SaaS products and enterprise apps. At Lowe’s, I designed internal tools that thousands of employees use every day. Now I lead design for Homefiniti, the platform behind hundreds of home builder websites and the listings they send to Zillow and Realtor.com.</p>
+        <p>For more than nine years I’ve designed enterprise software and B2B SaaS products. At Lowe’s, I designed internal tools that thousands of employees use every day. Now I lead design for Homefiniti, the platform behind hundreds of home builder websites and the listings they send to Zillow and Realtor.com.</p>
         <p>My favorite way to work is by staying close to the people who use what I design and the engineers who build it. I test early, verify often, and document every decision made.</p>
         <div class="s-actions" style="margin-top:0"><a class="btn btn-solid" href="${MAILTO}">Email me</a><a class="btn btn-ghost" href="#resume">View full resume <span class="arr">→</span></a></div></div>
       <img src="${IMG('haley-portrait-crop.webp')}" alt="Haley Cloyd">

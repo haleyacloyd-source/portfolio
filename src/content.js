@@ -572,7 +572,7 @@ ${figPair(fig('sterling-label-in-suit.webp', 'The finished label, sewn into a He
 
 /* resume --------------------------------------------------------------- */
 const RESUME = {
-  summary: 'Senior Product Designer with 9+ years of experience leading end-to-end design for B2B SaaS platforms and enterprise applications. Designed internal tools used by thousands of employees at a Fortune 50 retailer and now leads the design of Homefiniti, the SaaS platform behind hundreds of home builder websites and their listings on Zillow and Realtor.com. Pairs user research and usability testing with close engineering partnership, using Claude Code to build Figma component libraries that mirror production code so designs ship as intended.',
+  summary: 'Senior Product Designer with 9+ years of experience leading end-to-end design for enterprise software and B2B SaaS platforms. Designed internal tools used by thousands of employees at a Fortune 50 retailer and now leads the design of Homefiniti, the SaaS platform behind hundreds of home builder websites and their listings on Zillow and Realtor.com. Pairs user research and usability testing with close engineering partnership, using Claude Code to build Figma component libraries that mirror production code so designs ship as intended.',
   jobs: [
     { co: 'Oneil Interactive', where: 'Baltimore, MD', role: 'Senior Product Designer', dates: '03/2026 – Present', points: [
       'Lead end-to-end product design for Homefiniti, Oneil Interactive’s B2B SaaS platform behind hundreds of home builder websites, owning its UX strategy and helping prioritize the roadmap with product and engineering partners',
@@ -590,7 +590,7 @@ const RESUME = {
       'Created logos and brand style guides, including a new identity for luxury menswear brand Sterling Sewn',
     ]},
     { co: 'Lowe’s Companies, Inc.', where: 'Charlotte, NC', role: 'Digital Product Designer', dates: '04/2020 – 03/2024', points: [
-      'Sole design owner for two internal merchandising applications used by thousands of employees, the Cluster and Assortment Planning Tool and the Pricing Tool, two years each',
+      'Sole design owner for two internal enterprise software applications for merchandising, used by thousands of employees: the Cluster and Assortment Planning Tool and the Pricing Tool, two years each',
       'Carried each product’s design decisions through multiple releases and handoffs, including the Pricing Tool’s expansion to Canada',
       'Designed and shipped complex workflows, data tables, and notification features across multiple releases, taking work from wireframes and prototypes through engineering handoff',
       'Conducted one-on-one user interviews and discovery research, synthesizing findings into personas, affinity maps, swim lanes, and current-state user flows',
@@ -607,7 +607,7 @@ const RESUME = {
   ],
   education: { school: 'University of South Carolina', where: 'Columbia, SC', degree: 'Bachelor of Arts in Visual Communications, <em>cum laude</em>', year: '2015' },
   skills: [
-    ['Design', 'Product Design, User-Centered Design (UCD), User Experience (UX) Design, User Interface (UI) Design, Interaction Design, Visual Design, Information Architecture, Responsive Design, Native Mobile App Design, Dashboard Design, Data Tables, Data Visualization, Form Design, Complex Workflows, Error States & Edge Cases, Microinteractions & UI Animation, Iconography & Illustration, Content Design & UX Writing, Accessibility (WCAG 2.2)'],
+    ['Design', 'Product Design, Enterprise Software Design, B2B SaaS Design, User-Centered Design (UCD), User Experience (UX) Design, User Interface (UI) Design, Interaction Design, Visual Design, Information Architecture, Responsive Design, Native Mobile App Design, Dashboard Design, Data Tables, Data Visualization, Form Design, Complex Workflows, Error States & Edge Cases, Microinteractions & UI Animation, Iconography & Illustration, Content Design & UX Writing, Accessibility (WCAG 2.2)'],
     ['Design Systems', 'Component Libraries, Design Tokens, Interaction Patterns, Design Specifications, Design Documentation, Design QA, Design Handoff'],
     ['Research', 'User Research, User Interviews, Stakeholder Interviews, Contextual Inquiry, Usability Testing, Heuristic Evaluation, UX Audits, Card Sorting, Tree Testing, Personas, Journey Mapping, Storyboarding, Affinity Mapping, Competitive Analysis, A/B Testing, Data-Informed Design'],
     ['Process', 'Design Sprints, Workshop Facilitation, Lean UX, MVP Definition, Wireframing, Prototyping, User Flows, Design Thinking, Agile Methodologies, Cross-Functional Collaboration, Stakeholder Communication, Product Strategy, Mentoring, AI-Assisted Design'],
