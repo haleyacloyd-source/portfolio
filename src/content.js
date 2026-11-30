@@ -572,7 +572,7 @@ ${figPair(fig('sterling-label-in-suit.webp', 'The finished label, sewn into a He
 
 /* resume --------------------------------------------------------------- */
 const RESUME = {
-  summary: 'Senior Product Designer with 9+ years of experience leading end-to-end design for B2B SaaS platforms and enterprise applications. Designed internal tools that thousands of employees at a Fortune 50 retailer use daily, and now leads the design of Homefiniti, the SaaS platform behind hundreds of home builder websites and their listings on Zillow and Realtor.com. Pairs user research and usability testing with close engineering partnership, using Claude Code to build Figma component libraries that mirror production code so designs ship as intended.',
+  summary: 'Senior Product Designer with 9+ years of experience designing B2B SaaS platforms and enterprise applications. Currently leads design for Homefiniti, the SaaS platform behind hundreds of home builder websites and their Zillow and Realtor.com listings, after designing internal tools that thousands of employees at a Fortune 50 retailer use every day. Grounds complex workflow design in user research, journey mapping, and usability testing, and partners closely with product and engineering, using Claude Code to build Figma component libraries that mirror production code so designs ship as intended.',
   jobs: [
     { co: 'Oneil Interactive', where: 'Baltimore, MD', role: 'Senior Product Designer', dates: '03/2026 – Present', points: [
       'Lead end-to-end product design for Homefiniti, Oneil Interactive’s B2B SaaS platform behind hundreds of home builder websites, owning its UX strategy and shaping roadmap priorities with product and engineering partners',
