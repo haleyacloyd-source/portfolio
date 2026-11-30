@@ -179,12 +179,12 @@
     ['UX/UI Designer', 'Ecomdash', 'May 2017 – Apr 2020', 'Managed the marketing website, then started designing the product with its UX director in Figma. That’s how I moved from websites to software.'],
   ];
   const ABOUT_SKILLS = [
-    ['Design', ['Product design', 'UX design', 'UI design', 'Interaction design', 'Visual design', 'Brand design', 'Ecommerce design', 'UX best practices', 'Information architecture', 'Complex workflows', 'Error states & edge cases', 'Enterprise software', 'Data-dense interfaces', 'Analytics products', 'Dashboards', 'Data tables', 'Data visualization', 'Form design', 'Responsive design', 'Native mobile apps', 'Microinteractions & UI animation', 'Iconography & illustration', 'Content design & UX writing', 'Accessibility (WCAG 2.2)']],
+    ['Design', ['Product design', 'UX design', 'UI design', 'Interaction design', 'Visual design', 'Brand design', 'Ecommerce design', 'UX best practices', 'Information architecture', 'Complex workflows', 'Error states & edge cases', 'Enterprise software', 'Data-dense interfaces', 'Analytics products', 'Dashboards', 'Data tables', 'Data visualization', 'Form design', 'Responsive design', 'Native mobile apps', 'Microinteractions & UI animation', 'Motion design', 'Iconography & illustration', 'Content design & UX writing', 'Accessibility (WCAG 2.2)']],
     ['Research', ['User interviews', 'Stakeholder interviews', 'Contextual inquiry', 'Usability testing', 'Heuristic evaluation', 'UX audits', 'Card sorting', 'Tree testing', 'Personas', 'Journey mapping', 'Affinity mapping', 'Storyboarding', 'Competitive analysis', 'A/B testing', 'Data-informed design']],
     ['Design systems', ['Component libraries', 'Design tokens', 'Interaction patterns', 'Design specifications', 'Documentation', 'Design QA', 'Design handoff']],
     ['Process', ['Design sprints', 'Workshop facilitation', 'Lean UX', 'MVP definition', 'Wireframing', 'Prototyping', 'User flows', 'Agile', 'Cross-functional collaboration', 'Stakeholder communication', 'Product strategy', 'Mentoring', 'AI-assisted design']],
     ['Web', ['Web design', 'HTML & CSS', 'Content management systems']],
-    ['Tools', ['Figma', 'FigJam', 'Miro', 'Sketch', 'Adobe XD', 'Illustrator', 'Photoshop', 'InDesign', 'InVision', 'Abstract', 'UserTesting', 'Jira', 'Confluence', 'ClickUp', 'WordPress', 'Shopify', 'Squarespace', 'Git & GitHub', 'Netlify', 'Hotjar', 'Claude Code']],
+    ['Tools', ['Figma', 'FigJam', 'Miro', 'Sketch', 'Adobe XD', 'Illustrator', 'Photoshop', 'InDesign', 'InVision', 'Abstract', 'UserTesting', 'Jira', 'Confluence', 'ClickUp', 'WordPress', 'Shopify', 'Squarespace', 'Git & GitHub', 'Netlify', 'Hotjar', 'AI design tools', 'Claude', 'Claude Code']],
     ['Certifications', ['Google Analytics', 'Claude Code']],
   ];
   const split = (title, inner, extra = '') => `<section class="wrap split"><div><h2>${title}</h2>${extra}</div><div>${inner}</div></section>`;

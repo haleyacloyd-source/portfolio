@@ -607,12 +607,12 @@ const RESUME = {
   ],
   education: { school: 'University of South Carolina', where: 'Columbia, SC', degree: 'Bachelor of Arts in Visual Communications, <em>cum laude</em>', year: '2015' },
   skills: [
-    ['Design', 'Product Design, User-Centered Design (UCD), User Experience (UX) Design, User Interface (UI) Design, Interaction Design, Visual Design, Brand Design, Ecommerce Design, UX Best Practices, Information Architecture, Responsive Design, Native Mobile App Design, Enterprise Software Design, Data-Dense Interface Design, Analytics Products, Dashboard Design, Data Tables, Data Visualization, Form Design, Complex Workflows, Error States & Edge Cases, Microinteractions & UI Animation, Iconography & Illustration, Content Design & UX Writing, Accessibility (WCAG 2.2)'],
+    ['Design', 'Product Design, User-Centered Design (UCD), User Experience (UX) Design, User Interface (UI) Design, Interaction Design, Visual Design, Brand Design, Ecommerce Design, UX Best Practices, Information Architecture, Responsive Design, Native Mobile App Design, Enterprise Software Design, Data-Dense Interface Design, Analytics Products, Dashboard Design, Data Tables, Data Visualization, Form Design, Complex Workflows, Error States & Edge Cases, Microinteractions & UI Animation, Motion Design, Iconography & Illustration, Content Design & UX Writing, Accessibility (WCAG 2.2)'],
     ['Design Systems', 'Component Libraries, Design Tokens, Interaction Patterns, Design Specifications, Design Documentation, Design QA, Design Handoff'],
     ['Research', 'User Research, User Interviews, Stakeholder Interviews, Contextual Inquiry, Usability Testing, Heuristic Evaluation, UX Audits, Card Sorting, Tree Testing, Personas, Journey Mapping, Storyboarding, Affinity Mapping, Competitive Analysis, A/B Testing, Data-Informed Design'],
     ['Process', 'Design Sprints, Workshop Facilitation, Lean UX, MVP Definition, Wireframing, Prototyping, User Flows, Design Thinking, Agile Methodologies, Cross-Functional Collaboration, Stakeholder Communication, Product Strategy, Mentoring, AI-Assisted Design'],
     ['Web', 'Web Design, HTML & CSS, Content Management Systems (CMS)'],
-    ['Software', 'Figma, FigJam, Miro, Sketch, Adobe XD, Adobe Creative Suite (Illustrator, Photoshop, InDesign), InVision, Abstract, UserTesting, JIRA, Confluence, ClickUp, WordPress, Shopify, Squarespace, Git/GitHub, Netlify, Hotjar'],
+    ['Software', 'Figma, FigJam, Miro, Sketch, Adobe XD, Adobe Creative Suite (Illustrator, Photoshop, InDesign), InVision, Abstract, UserTesting, JIRA, Confluence, ClickUp, WordPress, Shopify, Squarespace, Git/GitHub, Netlify, Hotjar, AI Design Tools (Claude, Claude Code)'],
     ['Certifications', 'Google Analytics, Claude Code'],
   ],
 };
