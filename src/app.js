@@ -180,7 +180,7 @@
   ];
   const ABOUT_SKILLS = [
     ['Leadership & strategy', ['End-to-end design ownership', 'Product strategy', 'UX strategy', 'Roadmap prioritization', 'Design leadership', 'Cross-functional leadership', 'Stakeholder alignment', 'Workshop facilitation', 'Design critique', 'Mentoring & onboarding', 'Team training & change management', 'Design operations & workflow']],
-    ['Product design', ['B2B SaaS', 'Enterprise software', 'Complex workflows', 'Data-dense interfaces', 'Analytics products & dashboards', 'Data visualization', 'Information architecture', 'Interaction design', 'Error states & edge cases', 'Ecommerce design', 'Mobile & responsive design', 'Accessibility (WCAG 2.2)', 'Content design & UX writing', 'Visual & brand design', 'Motion design']],
+    ['Product design', ['B2B SaaS', 'Enterprise software', 'Complex workflows', 'Data-dense interfaces', 'Analytics products & dashboards', 'Data visualization', 'Information architecture', 'Interaction design', 'Error states & edge cases', 'Ecommerce design', 'Mobile & web design', 'Responsive design', 'Accessibility (WCAG 2.2)', 'Content design & UX writing', 'Visual & brand design', 'Motion design']],
     ['AI', ['AI & LLM product design', 'Generative AI', 'AI-assisted design', 'AI prototyping with Claude Code']],
     ['Research', ['Research planning', 'User & stakeholder interviews', 'Contextual inquiry', 'Usability testing', 'UX audits', 'Journey mapping', 'Personas', 'Competitive analysis', 'A/B testing', 'Data-informed design']],
     ['Design systems', ['Enterprise design systems', 'Component libraries', 'Design tokens', 'Design-to-code parity', 'Documentation & governance', 'Design QA', 'Specifications & handoff']],
