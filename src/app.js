@@ -261,8 +261,24 @@
   /* ---------- router ---------- */
   let cleanup = [];
   const LEGACY = new Set(['portfolio', 'product-design', 'web-design', 'branding', 'applications', 'component-design', 'ux-research', 'contact']);
+  // Pages have real addresses (/homefiniti, /about) so analytics and search engines see each one.
+  // Old #links (#homefiniti) still work: they're converted to the real address.
+  const ROUTES = new Set(['home', 'main', 'work', 'about', 'resume', 'ai-assistant', ...LEGACY, ...WORK.map((w) => w.id)]);
+  const pathFor = (id) => (id === 'home' ? '/' : '/' + id);
+  const routeOf = (href) => {
+    if (!href) return null;
+    if (href.startsWith('#')) { const id = href.slice(1) || 'home'; return ROUTES.has(id) ? id : null; }
+    try { const u = new URL(href, location.href); if (u.origin !== location.origin) return null; const id = u.pathname.replace(/^\/|\/$/g, '') || 'home'; return ROUTES.has(id) ? id : null; } catch (e) { return null; }
+  };
+  const linkify = (root) => root.querySelectorAll('a[href^="#"]').forEach((a) => { const id = routeOf(a.getAttribute('href')); if (id) a.setAttribute('href', pathFor(id)); });
+  function go(id) { if (location.pathname !== pathFor(id) || location.hash) history.pushState(null, '', pathFor(id)); route(); }
+  function currentId() {
+    const h = location.hash.slice(1);
+    if (h && ROUTES.has(h)) { history.replaceState(null, '', pathFor(h)); return h; }
+    return location.pathname.replace(/^\/|\/$/g, '') || 'home';
+  }
   function route() {
-    const id = (location.hash || '#home').slice(1) || 'home';
+    const id = currentId();
     let html, title = '', nav = '', scrollTo = null;
     if (id === 'home' || id === 'main') { html = pageHome(); nav = 'home'; }
     else if (id === 'work' || LEGACY.has(id)) { html = pageHome(); nav = 'work'; scrollTo = '#work-list'; }
@@ -270,10 +286,10 @@
     else if (id === 'resume') { html = pageResume(); nav = 'about'; title = 'Resume'; }
     else if (id === 'ai-assistant') { html = pageAI(); nav = 'work'; title = 'Portfolio AI Assistant'; }
     else if (byId[id]) { html = pageCase(byId[id]); nav = 'work'; title = byId[id].title; }
-    else if (document.getElementById(id)) { return; }
     else { html = pageHome(); nav = 'home'; }
     cleanup.forEach((f) => f()); cleanup = [];
     main.innerHTML = html;
+    linkify(document);
     main.classList.remove('page-in'); void main.offsetWidth; main.classList.add('page-in');
     document.title = title ? `${title} · Haley Cloyd` : 'Haley Cloyd · Senior Product Designer';
     $$('[data-nav]').forEach((a) => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -562,6 +578,15 @@
   nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
   const mb = $('#menu-btn'), menu = $('#s-menu');
   mb.addEventListener('click', () => { const open = !menu.classList.contains('open'); menu.classList.toggle('open', open); mb.setAttribute('aria-expanded', String(open)); });
-  addEventListener('hashchange', route);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+    const id = routeOf(a.getAttribute('href'));
+    if (!id) return;
+    e.preventDefault();
+    go(id);
+  });
+  addEventListener('popstate', route);
+  addEventListener('hashchange', () => { if (ROUTES.has(location.hash.slice(1))) route(); });
   route();
 })();

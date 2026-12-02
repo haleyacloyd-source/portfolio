@@ -36,6 +36,14 @@ doc = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
        + head + "</head>\n<body>\n" + body + "</body>\n</html>\n")
 (dist / "index.html").write_text(doc)
+# search engines: robots.txt and a sitemap of every page
+import datetime
+ids = re.findall(r"^  id: '([a-z0-9-]+)', cat:", (root / "src/content.js").read_text(), re.M)
+pages = ["", "about", "resume", "ai-assistant"] + ids
+today = datetime.date.today().isoformat()
+(dist / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>https://haleycloyd.com/{p}</loc><lastmod>{today}</lastmod></url>\n" for p in pages) + "</urlset>\n")
+(dist / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://haleycloyd.com/sitemap.xml\n")
 # Cloudflare Pages (and Netlify) read this for cache headers
 (dist / "_headers").write_text("/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n")
 (root / "artifact.html").write_text(head + body)
