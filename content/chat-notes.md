@@ -49,6 +49,9 @@ I review all of the existing design and development documentation I can find and
 It's a loop of learning, verifying and documenting. I start with discovery and user interviews, form conclusions and open questions, verify them with users, then bring findings to leadership. From there I move to wireframes, test them with users, make changes and document why. I review with leadership, then move to high-fidelity mockups, which I test and verify with both users and leadership again. Throughout, I document every decision. Finally, I package the assets and hand off to development.
 
 
+**What tools do you use?**
+Figma is my home base for design, prototyping and design systems, with FigJam and Miro for workshops and mapping. I use Claude and Claude Code to synthesize research and to build Figma components that stay in sync with the developers' code. For research I lean on UserTesting, Hotjar and Google Analytics, and I work with engineering in Jira and Confluence.
+
 **How do you use AI in your design work?**
 I use AI as a collaborator that helps me explore and work faster, while I stay in charge of the direction and the decisions. At Oneil, I use it to synthesize research, document meetings and user interviews, and compile my notes. I use it to build on my own workflow ideas, to pull together running lists of UX decisions and open questions, and when designing in tandem with engineers, to make sure I'm building components the way they'll actually be developed. This portfolio is another example. I gave Claude my site map, content, documentation and design inspiration, and it generated several design directions on a canvas for me to compare. I chose a direction, refined it through rounds of detailed feedback, tested a clickable prototype of the chat before anything was built, and then took over the final details myself. AI lets me see more options quickly, but the judgment, the content and the standards are mine.
 
