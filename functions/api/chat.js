@@ -8,12 +8,18 @@ import { RULES, MAX_QUESTION, REFUSAL_TEXT, BUSY_TEXT, supportsFallbacks, cleanM
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
+// The visitor's IP is never stored: only a short one-way hash of it, used to count questions per day.
+async function visitorId(ip) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('hc-chat:' + ip));
+  return [...new Uint8Array(buf)].slice(0, 8).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 async function overLimit(env, ip) {
   const kv = env.CHAT_LIMITS;
   if (!kv) return false;
   try {
     const day = new Date().toISOString().slice(0, 10);
-    const keys = [`${day}/ip/${ip}`, `${day}/site`];
+    const keys = [`limit/${day}/v/${await visitorId(ip)}`, `limit/${day}/site`];
     const [mine, site] = await Promise.all(keys.map(async (k) => Number((await kv.get(k)) || 0)));
     if (mine >= Number(env.CHAT_DAILY_LIMIT || 20) || site >= Number(env.CHAT_SITE_DAILY_LIMIT || 600)) return true;
     await Promise.all(keys.map((k, i) => kv.put(k, String((i ? site : mine) + 1), { expirationTtl: 172800 })));
@@ -23,7 +29,7 @@ async function overLimit(env, ip) {
   return false;
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.ANTHROPIC_API_KEY) return json(503, { fallback: true });
   let payload;
   try { payload = await request.json(); } catch (e) { return json(400, { error: 'Send JSON.' }); }
@@ -54,7 +60,7 @@ export async function onRequestPost({ request, env }) {
 
   // Turn the API's server-sent events into plain streamed text.
   const enc = new TextEncoder(), dec = new TextDecoder();
-  let buf = '', stop = null;
+  let buf = '', stop = null, answer = '';
   const out = upstream.body.pipeThrough(new TransformStream({
     transform(chunk, controller) {
       buf += dec.decode(chunk, { stream: true });
@@ -64,12 +70,23 @@ export async function onRequestPost({ request, env }) {
         const data = block.split('\n').filter((l) => l.startsWith('data:')).map((l) => l.slice(5).trim()).join('');
         if (!data) continue;
         let ev; try { ev = JSON.parse(data); } catch (e) { continue; }
-        if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta') controller.enqueue(enc.encode(ev.delta.text));
+        if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta') { answer += ev.delta.text; controller.enqueue(enc.encode(ev.delta.text)); }
         else if (ev.type === 'message_delta' && ev.delta && ev.delta.stop_reason) stop = ev.delta.stop_reason;
         else if (ev.type === 'error') console.error('Claude stream error', JSON.stringify(ev.error));
       }
     },
-    flush(controller) { if (stop === 'refusal') controller.enqueue(enc.encode(REFUSAL_TEXT)); },
+    flush(controller) {
+      if (stop === 'refusal') controller.enqueue(enc.encode(REFUSAL_TEXT));
+      // Save the question for Haley to review: question, time, linked case studies, and whether it sent people to email.
+      // Nothing about the visitor is stored. Entries delete themselves after 90 days.
+      if (env.CHAT_LIMITS) {
+        const at = new Date().toISOString();
+        const m = answer.match(/\[\[refs?:([^\]]*)\]\]/i);
+        const entry = { question: messages[messages.length - 1].content, at, refs: m ? m[1].split(',').map((x) => x.trim()).filter(Boolean) : [], sentToEmail: /email me/i.test(answer) || stop === 'refusal' };
+        const save = env.CHAT_LIMITS.put(`question/${at}`, JSON.stringify(entry), { expirationTtl: 60 * 60 * 24 * 90 }).catch(() => {});
+        if (waitUntil) waitUntil(save);
+      }
+    },
   }));
   return new Response(out, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
 }

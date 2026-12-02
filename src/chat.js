@@ -84,7 +84,7 @@
         <input id="cq-${root.dataset.chat}" type="text" placeholder="Ask me anything about my work…" maxlength="400">
         <span class="c-count" aria-live="polite"></span>
         <button class="c-send" type="submit" aria-label="Send question"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
-      <span class="c-fine">An AI version of me, answering from my resume, case studies and notes I wrote just for this. <a href="#ai-assistant">How I built it →</a></span></div>`;
+      <span class="c-fine">An AI version of me, answering from my resume, case studies and notes I wrote just for this. Questions are saved anonymously so I can improve its answers. <a href="#ai-assistant">How I built it →</a></span></div>`;
     const log = root.querySelector('.chat-log'), input = root.querySelector('input'), send = root.querySelector('.c-send'), count = root.querySelector('.c-count');
     const history = [];
     let busy = false, ctrl = null;

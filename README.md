@@ -51,4 +51,4 @@ Opened as a file, the chat uses its pre-written answers.
 
 - Build command: `npm run build` · Build output directory: `dist`
 - Variables and Secrets: `ANTHROPIC_API_KEY` (encrypted). Optional: `CHAT_MODEL`, `CHAT_DAILY_LIMIT`, `CHAT_SITE_DAILY_LIMIT`.
-- Optional daily limits: create a KV namespace and bind it to the project as `CHAT_LIMITS`.
+- KV namespace bound as `CHAT_LIMITS` (set up): turns on the daily limits and saves each question as `question/<time>` (question, linked case studies, whether it sent people to email; no visitor data; deleted after 90 days). Browse them in Storage & databases → KV → chat-limits.
