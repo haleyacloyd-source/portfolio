@@ -3,7 +3,7 @@
    saving chat questions (the chat still answers). ?me=off clears it. The flag lives in localStorage. */
 (function () {
   const KEY = 'hc-me';
-  const TOKEN = '25f0ffd0687b45f396d7d6ac9f3b5ce1'; // Web Analytics site 1d432f576e0846db9207ad6a9ad9c5f1
+  const TOKEN = '58231005943d44bd8eb31171bc893d5e'; // Web Analytics site 82b66a99a17842d9acc98a208b7ce1e0 (manual setup)
   const get = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
   const set = (on) => { try { on ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {} };
 

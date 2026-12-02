@@ -28,7 +28,7 @@ chat's material. Cloudflare Pages runs it on every push to `main`.
 - KV namespace `chat-limtis` bound as `CHAT_LIMITS`: turns on the daily limits and saves each question as
   `question/<time>` (the question, linked case studies, whether it sent people to email; no visitor data;
   deleted after 90 days). Browse them in Storage & databases → KV.
-- Web Analytics: the beacon is loaded by `src/analytics.js` (site `1d432f576e0846db9207ad6a9ad9c5f1`),
+- Web Analytics: the beacon is loaded by `src/analytics.js` (site `82b66a99a17842d9acc98a208b7ce1e0`, manual setup),
   not injected automatically. It follows page changes, so each case study is counted on its own path.
 
 ## Excluding your own visits
