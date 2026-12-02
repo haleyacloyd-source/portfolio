@@ -1,9 +1,9 @@
 // Cloudflare Pages version of the "Ask me about my work" chat: POST /api/chat with { messages }.
-// Same behavior as netlify/functions/chat.mjs. Needs ANTHROPIC_API_KEY as an encrypted variable in
+// Needs ANTHROPIC_API_KEY as an encrypted variable in
 // Cloudflare (Pages project > Settings > Variables and Secrets). Without it, this returns 503 and the
 // site falls back to its pre-written answers. Daily limits use a KV namespace bound as CHAT_LIMITS if
 // one is set up; without it, the Anthropic spend limit is the backstop.
-import { KNOWLEDGE } from '../../netlify/functions/knowledge.mjs';
+import { KNOWLEDGE } from '../../lib/knowledge.mjs';
 import { RULES, MAX_QUESTION, REFUSAL_TEXT, BUSY_TEXT, supportsFallbacks, cleanMessages } from '../../lib/chat-core.mjs';
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
@@ -78,8 +78,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
     flush(controller) {
       if (stop === 'refusal') controller.enqueue(enc.encode(REFUSAL_TEXT));
       // Save the question for Haley to review: question, time, linked case studies, and whether it sent people to email.
-      // Nothing about the visitor is stored. Entries delete themselves after 90 days.
-      if (env.CHAT_LIMITS) {
+      // Nothing about the visitor is stored. Entries delete themselves after 90 days. Haley's own browser (?me) is skipped.
+      if (env.CHAT_LIMITS && !(payload && payload.me)) {
         const at = new Date().toISOString();
         const m = answer.match(/\[\[refs?:([^\]]*)\]\]/i);
         const entry = { question: messages[messages.length - 1].content, at, refs: m ? m[1].split(',').map((x) => x.trim()).filter(Boolean) : [], sentToEmail: /email me/i.test(answer) || stop === 'refusal' };

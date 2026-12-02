@@ -1,4 +1,4 @@
-/* "Ask me about my work" chat. Talks to the Netlify function at /api/chat and streams the reply.
+/* "Ask me about my work" chat. Talks to the Cloudflare Pages function at /api/chat and streams the reply.
    If the function isn't available (no API key yet, or opened as a local file), it answers from the
    pre-written answers below so the chat always works. */
 (function () {
@@ -126,7 +126,7 @@
     }
     async function live(bub, question) {
       ctrl = new AbortController();
-      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-HISTORY * 2).concat([{ role: 'user', content: question }]) }), signal: ctrl.signal });
+      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ me: !!window.HC_IS_ME, messages: history.slice(-HISTORY * 2).concat([{ role: 'user', content: question }]) }), signal: ctrl.signal });
       if (res.status === 404 || res.status === 503) { const e = new Error('unavailable'); e.fallback = true; throw e; }
       if (res.status === 429) { const e = new Error('limit'); e.limit = true; throw e; }
       if (!res.ok || !res.body) throw new Error('bad status ' + res.status);

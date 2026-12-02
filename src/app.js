@@ -132,7 +132,7 @@
     ['Limit reached', '<span style="color:var(--ink-2)">Sounds like we should talk! Let’s continue on a call.</span>'],
     ['Error', '<span style="color:var(--ink-2)">Couldn’t connect. <u>Try again</u></span>'],
   ].map(([t, b]) => `<div class="st"><b>${t}</b>${b}</div>`).join('');
-  const aiCardHTML = () => `<a class="card" href="#ai-assistant" data-k="all product-design applications"><div class="media ai-media"><div class="ai-flow"><span>Your question</span><i>↓</i><span>Netlify Function</span><i>↓</i><span>Claude, answering from my work</span></div><div class="ai-states">${AI_STATES()}</div></div><span class="cap"><b>Portfolio AI Assistant →<span class="tag-ai">NEW · AI</span></b><span>Designing and building the chat that answers questions about my work</span></span></a>`;
+  const aiCardHTML = () => `<a class="card" href="#ai-assistant" data-k="all product-design applications"><div class="media ai-media"><div class="ai-flow"><span>Your question</span><i>↓</i><span>Cloudflare Function</span><i>↓</i><span>Claude, answering from my work</span></div><div class="ai-states">${AI_STATES()}</div></div><span class="cap"><b>Portfolio AI Assistant →<span class="tag-ai">NEW · AI</span></b><span>Designing and building the chat that answers questions about my work</span></span></a>`;
 
   const SERVICES = [
     ['UX research & synthesis', 'Interviews, audits, personas and journey maps that turn into design decisions.', 'personas-journey-maps'],
@@ -238,18 +238,18 @@
     return `
     <section class="wrap cs-top"><span class="crumb"><a href="#work">Work</a> / AI <span class="tag-ai" style="margin-left:6px">NEW · AI</span></span>
       <h1>Portfolio AI Assistant</h1><p class="cs-kick">Designing and building an AI version of me that answers questions about my work, so recruiters and hiring managers can ask me directly instead of reading every case study.</p>
-      <dl class="cs-meta">${[['Role', 'Designer and builder'], ['Tools', 'Claude API, Netlify, GitHub, Figma'], ['Timeline', '2026'], ['Status', 'In progress']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <dl class="cs-meta">${[['Role', 'Designer and builder'], ['Tools', 'Claude API, Cloudflare, GitHub, Figma'], ['Timeline', '2026'], ['Status', 'In progress']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <div class="cs-cover-s"><div class="ai-cover">${chatHTML('case')}</div></div></section>
     <div class="wrap cs-body2">
       <nav class="toc" aria-label="On this page"><span class="label">On this page</span><div id="toc"></div></nav>
       <article class="prose" id="prose">
-        <h2>Overview</h2><p>I designed the conversation, the interface and every state, then built it on my own portfolio with the Claude API and a Netlify Function.</p>
+        <h2>Overview</h2><p>I designed the conversation, the interface and every state, then built it on my own portfolio with the Claude API and a Cloudflare Pages Function.</p>
         <h2>The problem</h2><p>Portfolios are long and recruiters are short on time. The questions they actually have, like what I did at Lowe’s or how I work with engineers, are spread across a resume and twelve case studies, and some aren’t written down anywhere.</p>
         <h2>Designing the conversation</h2><p>It should feel like asking me, not a search box. Answers are in first person, short, and in my voice, with my photo beside them. Suggested questions show what people can ask, so nobody faces a blank box, and answers link to the case study they came from.</p>
         <h2>Notes written for the chat</h2><p>A resume can’t answer how I like to work or what I care about. So I wrote a separate set of notes just for the assistant: how I start projects, how I work with engineers, how I lead and what I’m proud of. That’s what lets it answer like me.</p>
         <h2>Guardrails</h2><ul class="rules">${rules.map(([a, b]) => `<li><b>${a}</b> ${b}</li>`).join('')}</ul>
         <h2>Every state, designed</h2><p>An AI feature has more states than a normal form. I designed each one, from thinking and streaming to the moments it can’t help.</p><div class="states-grid">${AI_STATES()}</div>
-        <h2>How it works</h2><div class="diagram"><div><b>Your question</b><span>Typed in the chat on my site, or a suggested question</span></div><i>→</i><div><b>Netlify Function</b><span>Holds the API key, limits questions, adds my resume, case studies and notes</span></div><i>→</i><div><b>Claude</b><span>Answers as me, only from that material</span></div></div>
+        <h2>How it works</h2><div class="diagram"><div><b>Your question</b><span>Typed in the chat on my site, or a suggested question</span></div><i>→</i><div><b>Cloudflare Function</b><span>Holds the API key, limits questions, adds my resume, case studies and notes</span></div><i>→</i><div><b>Claude</b><span>Answers as me, only from that material</span></div></div>
         <h2>Prototype first</h2><p>Before connecting a model, I built a clickable prototype with pre-written answers to test the tone, the suggested questions and every state for free.</p>
         <h2>Results</h2><div class="todo">To write after launch: what people ask most, what changed after testing, and what I learned designing for AI.</div>
       </article>

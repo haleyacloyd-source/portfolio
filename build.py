@@ -9,7 +9,7 @@ import json
 root = Path(__file__).parent
 shell = (root / "src/shell.html").read_text()
 css = (root / "src/tokens.css").read_text() + (root / "src/styles.css").read_text() + "\n" + (root / "src/hfa.css").read_text() + "\n" + (root / "src/hfk.css").read_text() + "\n" + (root / "src/hft.css").read_text() + "\n" + (root / "src/va.css").read_text() + "\n" + (root / "src/swiss.css").read_text()
-js = ("const HFA_HTML = " + json.dumps((root / "src/hfa.html").read_text()).replace("</", "<\\/") + ";\n"
+js = ((root / "src/analytics.js").read_text() + "\n" + "const HFA_HTML = " + json.dumps((root / "src/hfa.html").read_text()).replace("</", "<\\/") + ";\n"
       + "const HFK_HTML = " + json.dumps((root / "src/hfk.html").read_text()).replace("</", "<\\/") + ";\n"
       + "const HFT_HTML = " + json.dumps((root / "src/hft.html").read_text()).replace("</", "<\\/") + ";\n"
       + (root / "src/hfk-hft.js").read_text() + "\n"
@@ -44,7 +44,7 @@ today = datetime.date.today().isoformat()
 (dist / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>https://haleycloyd.com/{p}</loc><lastmod>{today}</lastmod></url>\n" for p in pages) + "</urlset>\n")
 (dist / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://haleycloyd.com/sitemap.xml\n")
-# Cloudflare Pages (and Netlify) read this for cache headers
+# Cloudflare Pages reads this for cache headers
 (dist / "_headers").write_text("/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n")
 (root / "artifact.html").write_text(head + body)
 print("built dist/index.html and artifact.html")
