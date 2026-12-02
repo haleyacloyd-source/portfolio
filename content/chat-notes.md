@@ -56,7 +56,7 @@ I use AI as a collaborator that helps me explore and work faster, while I stay i
 ## Projects
 
 **What are you most proud of?**
-In terms of helping people, I'm proudest of leading the move from Adobe XD to Figma at Oneil. It was more than a tool switch. I designed how designers, account managers, project managers and developers work together, wrote the guides, and trained more than 30 people on the new workflow. Seeing a whole agency's jobs get easier and clearer because of a process I designed meant a lot to me. In terms of what I've created, I'm proudest of my work on Homefiniti, the platform behind more than 100 home builder websites. I'm redesigning it from the ground up, from the navigation and terminology to a new component-based interface, so that something complex finally feels simple for the people who use it every day.
+In terms of helping people, I'm proudest of leading the move from Adobe XD to Figma at Oneil. It was more than a tool switch. I designed how designers, account managers, project managers and developers work together, wrote the guides, and trained 30+ people on the new workflow. Seeing a whole agency's jobs get easier and clearer because of a process I designed meant a lot to me. In terms of what I've created, I'm proudest of my work on Homefiniti, the platform behind more than 100 home builder websites. I'm redesigning it from the ground up, from the navigation and terminology to a new component-based interface, so that something complex finally feels simple for the people who use it every day.
 
 
 **What was the hardest problem you've worked on?**
@@ -71,7 +71,7 @@ The Cluster and Assortment Planning Tool at Lowe's. When I joined, it was one of
 
 
 **What's the story behind the Figma migration you led?**
-The decision to move to Figma had already been made before I joined Oneil. The team was working in Adobe XD, and they hired a dedicated UX designer to lead the migration, which is part of why they brought me on. I took it beyond moving files from one tool to another: I designed how designers, account managers, project managers and developers would work together in Figma, documented the process, and trained more than 30 people on the new workflow.
+The decision to move to Figma had already been made before I joined Oneil. The team was working in Adobe XD, and they hired a dedicated UX designer to lead the migration, which is part of why they brought me on. I took it beyond moving files from one tool to another: I designed how designers, account managers, project managers and developers would work together in Figma, documented the process, and trained 30+ people on the new workflow.
 
 
 ## Leadership and teams
