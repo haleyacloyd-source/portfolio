@@ -120,7 +120,7 @@
     return `<div class="media ${size} ${mode === 'pers' ? '' : mode}" style="background:${bg}">${inner}</div>`;
   }
   const titleOf = (w) => w.title;
-  const cardHTML = (id, size = '', tag = '') => { const w = byId[id]; return `<a class="card" href="#${id}" data-k="${keysFor(w)}">${mediaHTML(id, size, true)}<span class="cap"><b>${esc(titleOf(w))} →${tag}</b><span>${SUB[id] || w.kicker}</span></span></a>`; };
+  const cardHTML = (id, size = '', tag = '', cls = '') => { const w = byId[id]; return `<a class="card${cls ? ' ' + cls : ''}" href="#${id}" data-k="${keysFor(w)}">${mediaHTML(id, size, true)}<span class="cap"><b>${esc(titleOf(w))} →${tag}</b><span>${SUB[id] || w.kicker}</span></span></a>`; };
 
   const SPARK = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="currentColor"/></svg>';
   const chatHTML = (key) => `<div><h2 class="chat-h">Ask me about my work <span class="ai-pill">${SPARK} AI</span></h2><div class="chat-mount" data-chat="${key}"></div></div>`;
@@ -148,7 +148,8 @@
     <div class="contact-side"><span>Based in Asheville, NC</span><a href="${CONTACT.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${MAILTO}">Email</a></div></div></section>`;
 
   function pageHome() {
-    const prod = ['pricing-tool', 'caps', 'figma-way-of-working', 'personas-journey-maps', 'notification-panel', 'date-range-picker', 'hhhunt', 'scentbridge', 'mensuits', 'sterling-sewn-logo', 'sterling-sewn-labels'];
+    // bento order: large tiles (2x2) alternate sides, product and web/brand interleaved; 'ai' is the AI assistant card
+    const BENTO = [['hhhunt', 1], ['ai'], ['sterling-sewn-logo'], ['notification-panel'], ['mensuits'], ['personas-journey-maps'], ['scentbridge'], ['caps', 1], ['date-range-picker'], ['pricing-tool', 1], ['sterling-sewn-labels'], ['figma-way-of-working']];
     return `
     <section class="wrap s-hero">
       <div>
@@ -163,7 +164,7 @@
       <div class="s-head"><h2>Work</h2><div class="pills" role="group" aria-label="Filter work">${[['all', 'All'], ['product-design', 'Product design'], ['ux-research', 'Research'], ['other', 'Web &amp; brand']].map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div></div>
       <div class="s-work" id="work-grid">
         ${cardHTML('homefiniti', 'big')}
-        <div class="s-grid">${aiCardHTML()}${prod.map((id) => cardHTML(id)).join('')}</div>
+        <div class="s-grid bento">${BENTO.map(([id, lg]) => (id === 'ai' ? aiCardHTML() : cardHTML(id, '', '', lg ? 'lg' : ''))).join('')}</div>
       </div>
     </section>
     <section class="wrap s-sec"><div class="s-head"><h2>Testimonials</h2></div>
