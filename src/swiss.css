@@ -178,7 +178,7 @@ section.stats { border-block: 0; }
 .tags span { background: var(--bg-2); padding: 7px 12px; border-radius: 999px; font-size: 14px; }
 .sw-tags { gap: 8px; }
 .tags .sw { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px; }
-.sw img { width: 20px; height: 20px; flex: none; }
+.sw img { width: 20px; height: 20px; flex: none; object-fit: contain; }
 .sw i { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 5px; font: 600 10px/1 var(--f-sans); font-style: normal; flex: none; }
 @media (max-width: 760px) { .skrow { grid-template-columns: 1fr; gap: 12px; } }
 
