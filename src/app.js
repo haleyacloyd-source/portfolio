@@ -148,8 +148,8 @@
     <div class="contact-side"><span>Based in Asheville, NC</span><a href="${CONTACT.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${MAILTO}">Email</a></div></div></section>`;
 
   function pageHome() {
-    // bento order: large tiles (2x2) alternate sides, product and web/brand interleaved; 'ai' is the AI assistant card
-    const BENTO = [['hhhunt', 1], ['ai'], ['sterling-sewn-logo'], ['notification-panel'], ['mensuits'], ['personas-journey-maps'], ['scentbridge'], ['caps', 1], ['date-range-picker'], ['pricing-tool', 1], ['sterling-sewn-labels'], ['figma-way-of-working']];
+    // bento order (3 columns): lg = 2x2, tall = 1x2; product and web/brand interleaved; 'ai' is the AI assistant card
+    const BENTO = [['homefiniti', 'lg'], ['hhhunt', 'tall'], ['ai'], ['sterling-sewn-logo'], ['personas-journey-maps'], ['scentbridge', 'tall'], ['caps', 'lg'], ['pricing-tool', 'lg'], ['mensuits'], ['notification-panel'], ['sterling-sewn-labels'], ['figma-way-of-working'], ['date-range-picker']];
     return `
     <section class="wrap s-hero">
       <div>
@@ -163,8 +163,7 @@
     <section class="wrap s-sec" id="work-list">
       <div class="s-head"><h2>Work</h2><div class="pills" role="group" aria-label="Filter work">${[['all', 'All'], ['product-design', 'Product design'], ['ux-research', 'Research'], ['other', 'Web &amp; brand']].map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div></div>
       <div class="s-work" id="work-grid">
-        ${cardHTML('homefiniti', 'big')}
-        <div class="s-grid bento">${BENTO.map(([id, lg]) => (id === 'ai' ? aiCardHTML() : cardHTML(id, '', '', lg ? 'lg' : ''))).join('')}</div>
+        <div class="s-grid bento">${BENTO.map(([id, k]) => (id === 'ai' ? aiCardHTML() : cardHTML(id, '', '', k || ''))).join('')}</div>
       </div>
     </section>
     <section class="wrap s-sec"><div class="s-head"><h2>Testimonials</h2></div>
