@@ -191,12 +191,12 @@
   const SW_MARK = (name, mark, bg, fg) => ({ name, mark, bg, fg });
   const SOFTWARE = [
     ['Design', [SW_LOGO('Figma & FigJam', 'figma'), SW_LOGO('Sketch', 'sketch'), SW_MARK('Adobe XD', 'Xd', '#470137', '#FF61F6'), SW_MARK('InVision', 'in', '#FF3366', '#FFFFFF'), SW_MARK('Photoshop', 'Ps', '#001E36', '#31A8FF'), SW_MARK('Illustrator', 'Ai', '#330000', '#FF9A00'), SW_MARK('InDesign', 'Id', '#49021F', '#FF3366')]],
-    ['AI', [SW_LOGO('Claude & Claude Code', 'claude')]],
-    ['Build & ship', [SW_LOGO('HTML', 'html5'), SW_LOGO('CSS', 'css'), SW_LOGO('GitHub', 'github'), SW_LOGO('Cloudflare', 'cloudflare'), SW_LOGO('Netlify', 'netlify'), SW_LOGO('Shopify', 'shopify'), SW_LOGO('WordPress', 'wordpress')]],
+    ['AI', [SW_LOGO('Claude & Claude Code', 'claude'), SW_LOGO('Figma Make', 'figma'), SW_MARK('ChatGPT', 'GPT', '#111111', '#FFFFFF')]],
+    ['Build & ship', [SW_LOGO('HTML', 'html5'), SW_LOGO('CSS', 'css'), SW_LOGO('GitHub', 'github'), SW_LOGO('Cloudflare', 'cloudflare'), SW_LOGO('Netlify', 'netlify'), SW_LOGO('Shopify', 'shopify'), SW_LOGO('WordPress', 'wordpress'), SW_LOGO('Squarespace', 'squarespace')]],
     ['Research', [SW_LOGO('Miro', 'miro'), SW_MARK('UserTesting', 'UT', '#111111', '#FFFFFF'), SW_LOGO('Hotjar', 'hotjar'), SW_LOGO('Google Analytics', 'googleanalytics')]],
     ['Collaboration', [SW_LOGO('Jira', 'jira'), SW_LOGO('Confluence', 'confluence'), SW_LOGO('ClickUp', 'clickup')]],
   ];
-  const swChip = (t) => `<span class="sw">${t.file ? `<img src="${IMG('tools/' + t.file + '.svg')}" alt="" width="20" height="20">` : `<i aria-hidden="true" style="background:${t.bg};color:${t.fg}">${t.mark}</i>`}${esc(t.name)}</span>`;
+  const swChip = (t) => `<span class="sw">${t.file ? `<img src="${IMG('tools/' + t.file + '.svg')}" alt="" width="20" height="20">` : `<i aria-hidden="true" style="background:${t.bg};color:${t.fg}${t.mark.length > 2 ? ';font-size:7px' : ''}">${t.mark}</i>`}${esc(t.name)}</span>`;
   const split = (title, inner, extra = '') => `<section class="wrap split"><div><h2>${title}</h2>${extra}</div><div>${inner}</div></section>`;
   function pageAbout() {
     return `
