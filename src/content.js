@@ -611,7 +611,6 @@ ${fig('sterling-brand-kit.webp', 'The updated brand style guide: logo, wordmarks
 <h2>Overview</h2>
 <p>Sterling Sewn was launching a new line of suits called The Heritage Collection. I designed the woven brand labels and supporting trims for it.</p>
 <p>Sterling Sewn is a family-owned luxury menswear brand. This project followed <a href="#sterling-sewn-logo">my redesign of its logo</a>.</p>
-${fig('sterling-tag-collage.webp', 'Woven labels and trims for The Heritage Collection, in every size and format.', 'fig-wide')}
 
 <h2>The challenge</h2>
 <p>The collection needed labels and trims in many sizes and formats, so I designed a system that worked across all of them and stayed consistent with the brand.</p>

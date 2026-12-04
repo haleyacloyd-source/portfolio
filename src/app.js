@@ -85,7 +85,7 @@
     scentbridge: ['m-shot', 'scentbridge-product.webp', '#E4ECEF'],
     mensuits: ['m-shot', 'mensuits-home.webp', '#EFE9E2'],
     'sterling-sewn-logo': ['m-fill', 'thumbs/sterling-sewn-logo.webp', '#E9E4DE'],
-    'sterling-sewn-labels': ['m-contain', 'thumbs/sterling-sewn-labels.webp', '#2E2E2E'],
+    'sterling-sewn-labels': ['m-fill', 'thumbs/sterling-sewn-labels-card.webp', '#2E2E2E'],
   };
   const SUB = {
     homefiniti: 'Redesigning the platform behind hundreds of home builder websites',
@@ -231,8 +231,8 @@
 
   const catLabel = (w) => (w.group ? GROUPS[w.group].title : CATEGORIES[w.cat].plain.replace(' & Graphic Design', ''));
   // case study heroes that use their own wide image instead of the card's
-  const HERO_IMG = { 'sterling-sewn-logo': 'thumbs/sterling-sewn-logo-hero.webp' };
-  const heroHTML = (id) => (HERO_IMG[id] ? `<div class="media m-fill" style="background:${THUMB[id][2]}"><img src="${IMG(HERO_IMG[id])}" alt=""></div>` : mediaHTML(id, '', true));
+  const HERO_IMG = { 'sterling-sewn-logo': ['thumbs/sterling-sewn-logo-hero.webp', 'm-fill'], 'sterling-sewn-labels': ['thumbs/sterling-sewn-labels.webp', 'm-contain'] };
+  const heroHTML = (id) => (HERO_IMG[id] ? `<div class="media ${HERO_IMG[id][1]}" style="background:${THUMB[id][2]}"><img src="${IMG(HERO_IMG[id][0])}" alt=""></div>` : mediaHTML(id, '', true));
   function pageCase(w) {
     const i = WORK.indexOf(w); const nx = WORK[(i + 1) % WORK.length];
     return `
