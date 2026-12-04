@@ -184,9 +184,19 @@
     ['AI', ['AI & LLM product design', 'Generative AI', 'AI-assisted design', 'AI prototyping with Claude Code']],
     ['Research', ['Research planning', 'User & stakeholder interviews', 'Contextual inquiry', 'Usability testing', 'UX audits', 'Journey mapping', 'Personas', 'Competitive analysis', 'A/B testing', 'Data-informed design']],
     ['Design systems', ['Enterprise design systems', 'Component libraries', 'Design tokens', 'Design-to-code parity', 'Documentation & governance', 'Design QA', 'Specifications & handoff']],
-    ['Tools', ['Figma', 'FigJam', 'Miro', 'Claude', 'Claude Code', 'Adobe Creative Suite', 'UserTesting', 'Hotjar', 'Google Analytics', 'Jira', 'Confluence', 'Shopify', 'WordPress', 'HTML & CSS', 'Git & GitHub', 'Netlify']],
     ['Certifications', ['Google Analytics', 'Claude Code']],
   ];
+  // Software on the About page: brand logos (assets/img/tools, from Simple Icons) or a letter mark where no logo is available.
+  const SW_LOGO = (name, file) => ({ name, file });
+  const SW_MARK = (name, mark, bg, fg) => ({ name, mark, bg, fg });
+  const SOFTWARE = [
+    ['Design', [SW_LOGO('Figma & FigJam', 'figma'), SW_LOGO('Sketch', 'sketch'), SW_MARK('Adobe XD', 'Xd', '#470137', '#FF61F6'), SW_MARK('InVision', 'in', '#FF3366', '#FFFFFF'), SW_MARK('Photoshop', 'Ps', '#001E36', '#31A8FF'), SW_MARK('Illustrator', 'Ai', '#330000', '#FF9A00'), SW_MARK('InDesign', 'Id', '#49021F', '#FF3366')]],
+    ['AI', [SW_LOGO('Claude & Claude Code', 'claude')]],
+    ['Build & ship', [SW_LOGO('HTML', 'html5'), SW_LOGO('CSS', 'css'), SW_LOGO('GitHub', 'github'), SW_LOGO('Cloudflare', 'cloudflare'), SW_LOGO('Netlify', 'netlify'), SW_LOGO('Shopify', 'shopify'), SW_LOGO('WordPress', 'wordpress')]],
+    ['Research', [SW_LOGO('Miro', 'miro'), SW_MARK('UserTesting', 'UT', '#111111', '#FFFFFF'), SW_LOGO('Hotjar', 'hotjar'), SW_LOGO('Google Analytics', 'googleanalytics')]],
+    ['Collaboration', [SW_LOGO('Jira', 'jira'), SW_LOGO('Confluence', 'confluence'), SW_LOGO('ClickUp', 'clickup')]],
+  ];
+  const swChip = (t) => `<span class="sw">${t.file ? `<img src="${IMG('tools/' + t.file + '.svg')}" alt="" width="20" height="20">` : `<i aria-hidden="true" style="background:${t.bg};color:${t.fg}">${t.mark}</i>`}${esc(t.name)}</span>`;
   const split = (title, inner, extra = '') => `<section class="wrap split"><div><h2>${title}</h2>${extra}</div><div>${inner}</div></section>`;
   function pageAbout() {
     return `
@@ -200,6 +210,7 @@
     <section class="wrap stats">${STATS.map((s) => `<div><b>${s.n}</b><span>${s.l}</span></div>`).join('')}</section>
     ${split('Experience', JOBS.map(([r, c, y, d]) => `<div class="row3"><span class="r"><b>${esc(r)}</b><span>${esc(c)}</span></span><span>${d}</span><span>${y}</span></div>`).join(''), '<a href="#resume">Full resume <span class="arr">→</span></a>')}
     ${split('Skills', ABOUT_SKILLS.map(([h, items]) => `<div class="skrow"><b>${h}</b><div class="tags">${items.map((i) => `<span>${esc(i)}</span>`).join('')}</div></div>`).join(''))}
+    ${split('Software', SOFTWARE.map(([h, items]) => `<div class="skrow"><b>${h}</b><div class="tags sw-tags">${items.map(swChip).join('')}</div></div>`).join(''))}
     ${split('Education', `<div class="row3"><span class="r"><b>${RESUME.education.school}</b><span>${RESUME.education.where}</span></span><span>${RESUME.education.degree}</span><span>${RESUME.education.year}</span></div>`)}
     ${contactHTML()}`;
   }
