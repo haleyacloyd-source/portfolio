@@ -155,7 +155,5 @@ const COVERS = (() => {
     </div>`;
   };
 
-  C['sterling-sewn-logo'] = () => ssMark('#EAE5DD', '#2E2E2E');
-
   return C;
 })();
