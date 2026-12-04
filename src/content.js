@@ -78,6 +78,7 @@ const WORK = [
 </dl>
 
 <h2>Design decisions</h2>
+${fig('hf-overview.webp', 'The redesigned overview: navigation grouped by task, the new top bar, and cards for marketing stats, content action items, Content Readiness, and listing feeds. Numbers are placeholders.')}
 <p><strong>Group the navigation by task, not by build order.</strong> I regrouped the long flat list into a handful of categories, opened the one most people use by default (communities and homes), and let users open as many groups as they like. The navigation scrolls on its own, and staff-only items sit at the bottom. When project managers share their screens, they can say that everything down there is just for staff.</p>
 <p><strong>Fix the names.</strong> I renamed the three confusing people pages. Each new name says who the records are about.</p>
 <div class="renames" role="table" aria-label="Renamed pages and features">
@@ -89,16 +90,24 @@ const WORK = [
   <div class="rn-row" role="row"><span role="cell"><s>Content Quality</s></span><span role="cell">Content Readiness</span></div>
 </div>
 <p><strong>Put the tools staff and clients ask for in the top bar.</strong> The top bar holds the client and market switcher, a Preview Website button, Reset Site Cache, notifications, help, and the profile menu. Support and the user guide moved under help, where people look for them. I also added a view-as-client toggle for super admins, so staff can show clients exactly what they’ll see.</p>
+${fig('hf-topbar.webp', 'The top bar, with the profile menu open. Super admins get the User View toggle to see the dashboard the way a client does.')}
 <p><strong>Turn alerts into action items.</strong> The Quality Alerts panel became Content Action Items. Each item names the actual problem and how many records it affects, then explains what it means and how to fix it, with buttons that go as close to the fix as possible. Items are tagged by priority, can be expanded or collapsed, and can be cleared and reviewed later, because a builder who chooses not to send listings to a feed doesn’t need a permanent alarm.</p>
+${fig('hf-actions.webp', 'Content Action Items. Each item says what failed, what it means for the builder, and how to fix it, with buttons that go straight to the records.')}
 <p><strong>Explain every number or remove it.</strong> I renamed Content Quality to Content Readiness, because the score measures whether content is there, not how good it is. Info icons explain each term. I reorganized marketing stats into visitors, leads, and conversions split into contact forms and tours, and took the confusing Emails Sent stat off the page.</p>
-${fig('homefiniti-report.webp', 'The marketing report with sample data: visitors, leads, and conversions split into contact forms and tours. Each number shows its change for the chosen date range.')}
+${fig('hf-stats.webp', 'Marketing stats split into visitors, leads, contact forms, and tours, each with its change for the chosen date range. Below, Content Readiness by record type and the status of each listing feed.')}
 <p><strong>Give color a consistent meaning.</strong> Status colors now signal only good, warning, and critical, and the old orange tiles are gone. The brand orange is reserved for brand moments, and primary actions use blue.</p>
 <p><strong>Replace stacking pop-ups with toasts.</strong> Confirmation messages used to stack on the page and had to be closed one at a time. Now they appear in a consistent spot, close on their own when they’re only informational, and stay in the notifications menu. Errors and warnings stay until dismissed, and errors are announced right away to screen readers.</p>
 ${animFig(HFT_HTML, 'Toasts with sample copy. Success and Info close on their own; Warning and Error stay until the user closes them.')}
 
 <h2>Building the component system</h2>
 <p>The redesign needed components that designers and developers could share. I built a Figma library of design tokens and components: color and type styles, buttons in three sizes and variants with defined states, inputs (text fields, dropdowns, comboboxes, search, date pickers, and date range pickers) in three sizes and seven states, menus and popovers, and toasts.</p>
+${fig('hf-buttons.webp', 'Buttons: primary, secondary, and tertiary, with and without icons, in three sizes and every state.', 'fig-scroll')}
+${figPair(fig('hf-textfield.webp', 'Text field variants across sizes and states.'), fig('hf-daterange.webp', 'Date range picker variants across sizes and states.'))}
+${figPair(fig('hf-checkbox.webp', 'Checkboxes, including indeterminate, across states.'), fig('hf-toggle.webp', 'Toggles across sizes and states.'))}
 <p>I structured the library to match how the developers build components in code: one source of variables, spacing set by the parent container, and components that adapt to where they’re placed. Figma and code stay in sync in both directions, and I use Claude Code to bring components from the codebase into Figma, so the library follows the new styling the developers are rolling out instead of duplicating the old theme.</p>
+${fig('hf-table.webp', 'The data table, assembled from header, cell, and row components plus a toolbar, bulk actions, and pagination.')}
+${fig('hf-color.webp', 'Color styles. Status colors only mean good, warning, or critical, and the brand orange is saved for brand moments.', 'fig-scroll')}
+${fig('hf-type.webp', 'The type scale, from display headings down to captions, buttons, and navigation.', 'fig-scroll')}
 <p>To keep developer-built pages from drifting, I’m researching a lightweight rule for which new pages need design and which can follow documented patterns. Standard list pages with a filter bar, table, and pager follow written rules. Large or interactive pages come to design.</p>
 
 <h2>What I left out of scope</h2>
