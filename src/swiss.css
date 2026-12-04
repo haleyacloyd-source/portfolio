@@ -473,3 +473,22 @@ main { min-height: 50vh; }
   .hh-srch .hh-ph { display: none; }
   .hh-ab { max-height: 0; }
 }
+
+/* Sterling Sewn animated logo (content.js ssMark): needle slides in, thread stitches itself, wordmark rises in, on a 12s loop */
+.ss-fig { margin: 28px 0; }
+.ss-stage svg { display: block; }
+.ss-stage path:not(.ss-draw) { fill: var(--ss-ink); }
+.ss-stage .ss-draw { fill: none; stroke: #fff; stroke-width: 15; stroke-linecap: butt; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.ss-slash { transform-box: fill-box; transform-origin: 50% 100%; }
+.cv:not(.cv-in) .ss-stage path:not(.ss-draw) { opacity: 0; }
+.cv-in .ss-needle { animation: ssNeedle 12s cubic-bezier(.2,.7,.2,1) infinite; }
+.cv-in .ss-draw { animation: ssDraw 12s cubic-bezier(.45,.05,.4,1) infinite; }
+.cv-in .ss-thread { animation: ssFade 12s linear infinite; }
+.cv-in .ss-l { animation: ssLetter 12s cubic-bezier(.2,.7,.2,1) infinite; animation-delay: calc(var(--i) * 60ms); }
+.cv-in .ss-slash { animation: ssSlash 12s cubic-bezier(.2,.7,.2,1) infinite; }
+@keyframes ssNeedle { 0% { opacity: 0; transform: translate(-70px, 84px); } 3% { opacity: 1; } 12%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes ssDraw { 0%, 9% { stroke-dashoffset: 1; stroke-opacity: 0; } 9.5% { stroke-opacity: 1; } 40%, 100% { stroke-dashoffset: 0; stroke-opacity: 1; } }
+@keyframes ssFade { 0%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes ssLetter { 0%, 38% { opacity: 0; transform: translateY(14px); } 46%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes ssSlash { 0%, 37% { opacity: 0; transform: scaleY(0); } 45%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+.card:hover .ss-stage path { animation-play-state: paused; }
