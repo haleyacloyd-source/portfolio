@@ -77,6 +77,10 @@ The Cluster and Assortment Planning Tool at Lowe's. When I joined, it was one of
 The decision to move to Figma had already been made before I joined Oneil. The team was working in Adobe XD, and they hired a dedicated UX designer to lead the migration, which is part of why they brought me on. I took it beyond moving files from one tool to another: I designed how designers, account managers, project managers and developers would work together in Figma, documented the process, and trained 30+ people on the new workflow.
 
 
+**What did you do on the Ecomdash website?**
+At Ecomdash, I designed and developed a WordPress marketing website with two areas of focus: a strong backend foundation for long-term website management, and an optimized user experience for higher conversion rates. I led the project from wireframes and high-fidelity mockups in Adobe XD through front-end development in HTML and CSS. I also ran A/B tests in Google Optimize, using user experience data from Google Analytics and Hotjar to improve conversions and performance. The deliverables were low- and high-fidelity mockups for cross-functional team review, updated brand guidelines, a library of custom visual content, and the fully developed WordPress website. We launched the new website, and year over year it delivered an 18.48% lower bounce rate, 15.96% longer page sessions, 7.94% more traffic, and a 3.98% higher organic new-user conversion rate. (Role: UX Designer and Web Developer. Tools: Adobe XD, Photoshop, Illustrator. Year: 2020.)
+
+
 ## Leadership and teams
 
 **Have you led or mentored other designers?**
