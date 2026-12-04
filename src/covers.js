@@ -1,6 +1,6 @@
 /* Product design covers: a full screen in the back and the key moment of the workflow pulled forward.
    Each cover is drawn on a fixed stage (620×400, or 1280×640 for the wide Homefiniti card) and scaled to fit its
-   card by fitCovers() in app.js. Everything is illustrative: names and numbers are made up, nothing is real data.
+   card by fitCovers() in app.js. Everything except Homefiniti is illustrative: names and numbers are made up, nothing is real data.
    Animation: .cv-in (added when the card scrolls into view) slides the screen and the detail in; small loops run after. */
 const COVERS = (() => {
   const chip = (bg, fg, fs = 10) => `display:inline-block;padding:2px 8px;border-radius:999px;background:${bg};color:${fg};font-size:${fs}px;font-weight:600`;
@@ -22,42 +22,12 @@ const COVERS = (() => {
 
   const C = {};
 
-  C.homefiniti = () => {
-    const L = (bg, fg) => chip(bg, fg, 11);
-    const leads = [['Jordan Ellis', 'Willow Creek', 'Tour request', 'New', L('#E8EDFB', '#2A3FA8')], ['Priya Shah', 'Stonebridge', 'Contact form', 'Contacted', L('#FFF4E0', '#8A5300')],
-      ['Marcus Lee', 'Willow Creek', 'Zillow', 'Tour booked', L('#E8F5EC', '#1E7A3E')], ['Ana Ortiz', 'Harbor Point', 'Contact form', 'New', L('#E8EDFB', '#2A3FA8')],
-      ['Sam Carter', 'Stonebridge', 'Realtor.com', 'Contacted', L('#FFF4E0', '#8A5300')], ['Lena Brooks', 'Harbor Point', 'Tour request', 'Tour booked', L('#E8F5EC', '#1E7A3E')]];
-    const stat = (k, v) => `<div style="padding:14px;border:1px solid #ECEEF3;border-radius:10px"><div style="font-size:11px;color:#6B6B6B">${k}</div><div style="font-size:22px;font-weight:600;margin-top:4px">${v}</div></div>`;
-    return `<div class="cv-stage" data-w="1280" data-h="640" style="background:#E1E7F6">
+  // Homefiniti uses Haley's real screens from the Figma library, with client data replaced by neutral bars.
+  C.homefiniti = () => `<div class="cv-stage" data-w="1280" data-h="640" style="background:#E1E7F6">
       ${label('INFORMATION ARCHITECTURE · COMPONENT-BASED UI', '#34427A')}
-      <div class="cv-back" style="left:40px;top:72px;width:880px;height:600px;border-radius:12px;display:flex">
-        <div style="width:180px;flex:none;background:#F7F8FB;border-right:1px solid #ECEEF3;padding:18px 14px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#3A3A3A">
-          <b style="font-size:14px;color:#111;margin:0 6px 14px">homefiniti</b>
-          <span style="padding:8px 10px;border-radius:6px;background:#E8EDFB;color:#2A3FA8;font-weight:600">Dashboard</span>
-          ${['Communities', 'Homes &amp; plans', 'Leads', 'Website', 'Listings', 'Reports'].map((t) => `<span style="padding:8px 10px">${t}</span>`).join('')}
-        </div>
-        <div style="flex:1;padding:20px 24px;display:flex;flex-direction:column;gap:16px">
-          <div style="display:flex;align-items:center"><b style="font-size:17px;font-weight:600">Dashboard</b><span style="margin-left:auto;padding:6px 12px;border:1px solid #DDE1EA;border-radius:6px;font-size:11px;color:#3A3A3A">Last 30 days</span></div>
-          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">${stat('Visitors', '12,480')}${stat('Leads', '342')}${stat('Conversions', '58')}</div>
-          <div style="border:1px solid #ECEEF3;border-radius:10px;overflow:hidden">
-            <div class="cv-th" style="grid-template-columns:1.6fr 1.4fr 1fr 1fr;background:#F7F8FB"><span>Lead</span><span>Community</span><span>Source</span><span>Status</span></div>
-            ${leads.map(([n, c, s, st, ch]) => `<div class="cv-tr" style="grid-template-columns:1.6fr 1.4fr 1fr 1fr;font-size:12px"><span style="font-weight:500">${n}</span><span>${c}</span><span>${s}</span><span><span style="${ch}">${st}</span></span></div>`).join('')}
-          </div>
-        </div>
-      </div>
-      <div class="cv-front" style="right:56px;top:96px;width:340px;padding:20px 22px">
-        <div style="display:flex;align-items:center"><span style="font-size:12px;color:#6B6B6B;font-weight:500">Conversions</span><span style="margin-left:auto;${chip('#E8F5EC', '#1E7A3E', 11)}">↑ 12%</span></div>
-        <div style="font-size:40px;font-weight:600;letter-spacing:-.02em;margin:6px 0 14px">58</div>
-        <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;background:#EEF0F5"><span class="cv-grow" style="width:71%;background:#2A3FA8"></span><span class="cv-grow" style="width:29%;background:#8FA0E8"></span></div>
-        <div style="display:flex;gap:18px;margin-top:12px;font-size:12px;color:#3A3A3A"><span class="cv-key"><i style="background:#2A3FA8"></i>Contact forms <b>41</b></span><span class="cv-key"><i style="background:#8FA0E8"></i>Tours <b>17</b></span></div>
-      </div>
-      <div class="cv-front cv-f2 cv-toast" style="right:120px;bottom:72px;width:370px">
-        <span class="cv-ok">${check()}</span>
-        <div><div style="font-size:13px;font-weight:600">The Willow plan is live</div><div style="font-size:11px;color:#C7CBD6">Sent to Zillow and Realtor.com</div></div>
-        <span style="margin-left:auto;font-size:11px;font-weight:600;color:#A5B4FC">View</span>
-      </div>
+      <div class="cv-back cv-img" style="left:40px;top:72px;width:880px;height:685px"><img src="${IMG('hf-cover-back.webp')}" alt="" loading="lazy"></div>
+      <div class="cv-front cv-img" style="right:48px;top:96px;width:340px;height:389px"><img src="${IMG('hf-cover-rings.webp')}" alt="" loading="lazy"></div>
     </div>`;
-  };
 
   C['ai-assistant'] = () => `<div class="cv-stage" data-w="620" data-h="400" style="background:#ECE8FA">
     ${label('CLAUDE API · STREAMING ANSWERS', '#4B3C86')}

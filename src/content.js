@@ -48,7 +48,7 @@ const WORK = [
   title: 'Homefiniti App', client: 'Oneil Interactive', year: '2026',
   tags: ['SaaS', 'Redesign', 'Design system'],
   kicker: 'Redesigning Homefiniti, the SaaS platform behind hundreds of home builder websites, from its navigation and terminology to a new component-based interface',
-  cover: { img: 'homefiniti-menus.webp', anim: 'hfa' },
+  cover: { img: 'hf-overview.webp', pos: 'left top' },
   meta: [
     ['Role', 'Senior Product Designer, Oneil Interactive'],
     ['Team', 'A product lead, developers, project managers, an account manager, and leadership as reviewers'],
@@ -78,7 +78,7 @@ const WORK = [
 </dl>
 
 <h2>Design decisions</h2>
-${fig('hf-overview.webp', 'The redesigned overview: navigation grouped by task, the new top bar, and cards for marketing stats, content action items, Content Readiness, and listing feeds. Numbers are placeholders.')}
+${fig('hf-overview.webp', 'The redesigned overview: navigation grouped by task, the new top bar, and cards for marketing stats, content action items, Content Readiness, and listing feeds. Client names and numbers are hidden.')}
 <p><strong>Group the navigation by task, not by build order.</strong> I regrouped the long flat list into a handful of categories, opened the one most people use by default (communities and homes), and let users open as many groups as they like. The navigation scrolls on its own, and staff-only items sit at the bottom. When project managers share their screens, they can say that everything down there is just for staff.</p>
 <p><strong>Fix the names.</strong> I renamed the three confusing people pages. Each new name says who the records are about.</p>
 <div class="renames" role="table" aria-label="Renamed pages and features">
