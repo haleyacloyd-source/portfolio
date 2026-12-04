@@ -344,6 +344,7 @@ main { min-height: 50vh; }
 .web-anim.wa-play .wa-view img { animation-play-state: running; }
 .card:hover .web-anim.wa-play .wa-view img { animation-play-state: paused; }
 @keyframes waScroll { 0%, 10% { object-position: 50% 0%; } 45%, 55% { object-position: 50% 100%; } 90%, 100% { object-position: 50% 0%; } }
+.wa-scentbridge .wa-view img { animation-duration: 40s; }  /* long page: scroll it slower */
 @media (prefers-reduced-motion: reduce) { .web-anim .wa-view img { animation: none; } }
 
 /* ---------- Product covers (src/covers.js): a screen in the back, the key moment pulled forward ---------- */
