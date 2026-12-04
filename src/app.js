@@ -85,7 +85,7 @@
     mensuits: ['m-shot', 'mensuits-home.webp', '#EFE9E2'],
     ecomdash: ['m-top', 'thumbs/ecomdash.webp', '#E9EEF2'],
     'sterling-sewn-logo': ['m-fill', 'thumbs/sterling-sewn-logo.webp', '#E9E4DE'],
-    'sterling-sewn-labels': ['m-fill', 'thumbs/sterling-sewn-labels.webp', '#2E2E2E'],
+    'sterling-sewn-labels': ['m-fill', 'thumbs/sterling-sewn-labels.webp', '#2E2E2E', 'center top'],
   };
   const SUB = {
     homefiniti: 'Redesigning the platform behind hundreds of home builder websites',
@@ -109,14 +109,14 @@
   const ANIM_COVER = new Set(['homefiniti', 'caps', 'pricing-tool', 'notification-panel', 'date-range-picker']);
   const WEB_SCROLL = { scentbridge: ['scentbridge-business.webp', 'scentbridge.com'], mensuits: ['mensuits-home.webp', 'mensuits.com'], ecomdash: ['ecomdash-home-long.webp', 'ecomdash.com'] };
   function mediaHTML(id, size = '', anim = false) {
-    const [mode, src, bg] = THUMB[id];
+    const [mode, src, bg, pos] = THUMB[id];
     if (typeof COVERS !== 'undefined' && COVERS[id]) return `<div class="media ${size} cv" role="img" aria-label="Illustration of ${esc(byId[id].title)}">${COVERS[id]()}</div>`;
     if (anim && WEB_SCROLL[id]) return `<div class="media ${size} web-anim" style="background:${bg}"><div class="wa-frame"><div class="as-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="wa-view"><img src="${IMG(WEB_SCROLL[id][0])}" alt="" loading="lazy"></div></div></div>`;
     if (anim && ANIM_COVER.has(id)) {
       if (id === 'homefiniti') return `<div class="media ${size} hfa-wrap anim-cover" style="background:${bg}">${HFA_HTML}</div>`;
       return `<div class="media ${size} va-wrap anim-cover" style="background:${bg}"><div class="va${VA_ENT.has(id) ? ' va-ent' : ' va-oneil'}" role="img" aria-label="Animated illustration of ${esc(byId[id].title)}"><div class="va-stage" aria-hidden="true">${VA[id]()}</div></div></div>`;
     }
-    const inner = mode === 'pers' ? persHTML() : `<img src="${IMG(src)}" alt="" loading="lazy">`;
+    const inner = mode === 'pers' ? persHTML() : `<img src="${IMG(src)}" alt="" loading="lazy"${pos ? ` style="object-position:${pos}"` : ''}>`;
     return `<div class="media ${size} ${mode === 'pers' ? '' : mode}" style="background:${bg}">${inner}</div>`;
   }
   const titleOf = (w) => w.title;
