@@ -8,8 +8,8 @@
   const ARR = '<span class="arr" aria-hidden="true">→</span>';
   const ARR_UR = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.5"/></svg>';
 
-  const PANEL = { homefiniti: 'sage', caps: 'smoke', 'pricing-tool': 'camel', 'notification-panel': 'mahogany', 'date-range-picker': 'brine', 'personas-journey-maps': 'sage', 'figma-way-of-working': 'smoke', scentbridge: 'camel', mensuits: 'camel', ecomdash: 'sage', 'sterling-sewn-logo': 'mahogany', 'sterling-sewn-labels': 'camel' };
-  const FRAMED = new Set(['homefiniti', 'scentbridge', 'mensuits', 'ecomdash']);
+  const PANEL = { homefiniti: 'sage', caps: 'smoke', 'pricing-tool': 'camel', 'notification-panel': 'mahogany', 'date-range-picker': 'brine', 'personas-journey-maps': 'sage', 'figma-way-of-working': 'smoke', hhhunt: 'sage', scentbridge: 'camel', mensuits: 'camel', 'sterling-sewn-logo': 'mahogany', 'sterling-sewn-labels': 'camel' };
+  const FRAMED = new Set(['homefiniti', 'hhhunt', 'scentbridge', 'mensuits']);
   const GLYPH = {
     caps: '<path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
     'pricing-tool': '<path d="M12 3v18M16.5 7.5c0-1.7-2-2.5-4.5-2.5S7.5 6 7.5 8s2 2.6 4.5 3 4.5 1.2 4.5 3.3-2 3.2-4.5 3.2-4.5-1-4.5-2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>',
@@ -81,9 +81,9 @@
     'personas-journey-maps': ['pers', '', '#E2F0EE'],
     'notification-panel': ['m-fill', 'thumbs/notification-panel.webp', '#ECE5F4'],
     'date-range-picker': ['m-fill', 'thumbs/date-range-picker.webp', '#F6E2E7'],
+    hhhunt: ['m-shot', 'hh/home.webp', '#EDE8E0'],
     scentbridge: ['m-shot', 'scentbridge-product.webp', '#E4ECEF'],
     mensuits: ['m-shot', 'mensuits-home.webp', '#EFE9E2'],
-    ecomdash: ['m-top', 'thumbs/ecomdash.webp', '#E9EEF2'],
     'sterling-sewn-logo': ['m-fill', 'thumbs/sterling-sewn-logo.webp', '#E9E4DE'],
     'sterling-sewn-labels': ['m-fill', 'thumbs/sterling-sewn-labels.webp', '#2E2E2E', 'center top'],
   };
@@ -95,9 +95,9 @@
     'personas-journey-maps': 'Six buyer personas and journey maps for sales and design',
     'notification-panel': 'A notification panel that brings analysts back at the right moments',
     'date-range-picker': 'Presets so analysts can set a single day or a long range in a few clicks',
+    hhhunt: 'A homebuilder website built around one clear next step',
     scentbridge: 'One site for B2B marketing and ecommerce',
     mensuits: 'A refined store with easier checkout',
-    ecomdash: 'A marketing website built for conversion',
     'sterling-sewn-logo': 'A logo that matches the brand’s values',
     'sterling-sewn-labels': 'Woven labels for a new line of suits',
   };
@@ -107,7 +107,7 @@
   };
   // Case study pages play an animated version of the cover for the product case studies.
   const ANIM_COVER = new Set(['homefiniti', 'caps', 'pricing-tool', 'notification-panel', 'date-range-picker']);
-  const WEB_SCROLL = { scentbridge: ['scentbridge-business.webp', 'scentbridge.com'], mensuits: ['mensuits-home.webp', 'mensuits.com'], ecomdash: ['ecomdash-home-long.webp', 'ecomdash.com'] };
+  const WEB_SCROLL = { scentbridge: ['scentbridge-business.webp', 'scentbridge.com'], mensuits: ['mensuits-home.webp', 'mensuits.com'], hhhunt: ['hh/home.webp', 'hhhunthomes.com'] };
   function mediaHTML(id, size = '', anim = false) {
     const [mode, src, bg, pos] = THUMB[id];
     if (typeof COVERS !== 'undefined' && COVERS[id]) return `<div class="media ${size} cv" role="img" aria-label="Illustration of ${esc(byId[id].title)}">${COVERS[id]()}</div>`;
@@ -148,7 +148,7 @@
     <div class="contact-side"><span>Based in Asheville, NC</span><a href="${CONTACT.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${MAILTO}">Email</a></div></div></section>`;
 
   function pageHome() {
-    const prod = ['pricing-tool', 'caps', 'figma-way-of-working', 'personas-journey-maps', 'notification-panel', 'date-range-picker', 'scentbridge', 'mensuits', 'sterling-sewn-logo', 'sterling-sewn-labels', 'ecomdash'];
+    const prod = ['pricing-tool', 'caps', 'figma-way-of-working', 'personas-journey-maps', 'notification-panel', 'date-range-picker', 'hhhunt', 'scentbridge', 'mensuits', 'sterling-sewn-logo', 'sterling-sewn-labels'];
     return `
     <section class="wrap s-hero">
       <div>
@@ -394,6 +394,21 @@
     if (was.length && !reduce) {
       const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('wa-play', e.isIntersecting)), { threshold: 0.3 });
       was.forEach((m) => io.observe(m));
+      cleanup.push(() => io.disconnect());
+    }
+
+    // HHHunt: fixed-size design pieces scale to the column, and their animations only run while on screen
+    const dzs = $$('.dz', main);
+    if (dzs.length) {
+      const fitDz = (w) => { const inn = w.firstElementChild; inn.style.transform = 'scale(' + (w.clientWidth / +inn.dataset.w) + ')'; };
+      const ro = new ResizeObserver((es) => es.forEach((e) => fitDz(e.target)));
+      dzs.forEach((w) => { fitDz(w); ro.observe(w); });
+      cleanup.push(() => ro.disconnect());
+    }
+    const hhs = $$('.hh-anim', main);
+    if (hhs.length && !reduce) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('hh-play', e.isIntersecting)), { threshold: 0.3 });
+      hhs.forEach((m) => io.observe(m));
       cleanup.push(() => io.disconnect());
     }
 

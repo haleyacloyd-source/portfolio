@@ -24,7 +24,7 @@ const CATEGORIES = {
   },
   'web-design': {
     title: 'Web <em>Design</em>', plain: 'Web Design', band: 'olive',
-    blurb: 'Ecommerce and marketing websites, from merged storefronts to a site I designed and built myself.',
+    blurb: 'Ecommerce and marketing websites, from merged storefronts to a homebuilder site built around one clear next step.',
     groups: null,
   },
   branding: {
@@ -432,6 +432,78 @@ ${fig('figma-guide.webp', 'The Figma Way of Working guide, with a quick referenc
 <p>The tool was the easy part. The migration worked because I designed it around how each role actually works, tied every convention to a problem someone described, and gave each role its own starting point so no one had to read the whole guide.</p>
 `},
 
+/* ===================================================== HHHUNT HOMES */
+{
+  id: 'hhhunt', cat: 'web-design', group: null,
+  title: 'HHHunt Homes', client: 'Oneil Interactive', year: '2026',
+  tags: ['Website', 'Homebuilder', 'Homefiniti'],
+  kicker: 'Redesigning a regional homebuilder’s website so every page leads buyers to one clear next step',
+  cover: { img: 'hh/home.webp' },
+  meta: [
+    ['Role', 'Senior Product Designer, Oneil Interactive'],
+    ['Team', 'A project manager, developers, and HHHunt’s marketing team'],
+    ['Platform', 'Marketing website on Homefiniti'],
+    ['Status', 'Designs approved, in development'],
+  ],
+  body: `
+<h2>Overview</h2>
+<p>HHHunt Homes builds single-family homes, townhomes, and condominiums across Virginia and North Carolina. Their website was nearly ten years old and hard for their team to update. As a client of Oneil Interactive, HHHunt is moving its site to Homefiniti, and I designed the new site from discovery through high-fidelity page designs. Engineers are building it now.</p>
+
+<h2>The challenge</h2>
+<p>The old site had been patched for years. Quick fixes like a sticky navigation bar and a text option helped, but the team needed a rebuild.</p>
+<p>Buyers had other problems too. There were too many steps and too many competing buttons between interest and an appointment. Pricing and move-in dates weren’t clear. Interactive floor plans were hard to use. And the brand felt more corporate than the warm, established builder HHHunt wanted to be.</p>
+
+<h2>Discovery</h2>
+<p>I worked from the kickoff meetings, HHHunt’s discovery workbook, and a visual A/B quiz where their team chose between design directions. A few answers shaped everything:</p>
+<ul>
+<li><strong>Homes first.</strong> Asked what a visitor should do first on the homepage, HHHunt picked “View available homes,” not “Contact sales.”</li>
+<li><strong>A faster path.</strong> Their #1 wish was a simpler, faster path from interest to an appointment.</li>
+<li><strong>Warm, not corporate.</strong> They wanted warm, modern, trustworthy, and refined, with big photography, and nothing that looked like a national production builder.</li>
+<li><strong>Photography over brand colors.</strong> They called their own blue and gold harsh and wanted photography to lead, with a softer tan.</li>
+<li><strong>Calm community pages.</strong> Community pages had to be easy to scan, with less text and no clutter.</li>
+</ul>
+
+<h2>Design decisions</h2>
+<p><strong>One clear next step on every page.</strong> I mapped each page template to what the buyer is thinking on that page, then gave it one primary action and only one or two lower-commitment options. The homepage leads to available homes, a community page to that community’s homes, and a home’s page to scheduling a tour. Texting stays one click away everywhere.</p>
+${fig('hh/community.webp', 'A community page: key facts in one row, the New Home Advisor beside the description, and Schedule a Tour pinned in the section bar.', 'fig-scroll')}
+<p><strong>Start with two questions.</strong> Instead of a contact form, the homepage asks when the buyer wants to move and where. Each answer narrows the homes they see next, so the first click is a choice, not a commitment.</p>
+<p><strong>Search that finishes your sentence.</strong> Search sits in the header on every page and suggests markets, communities, and floor plans as you type. List pages pair filters for location, price, size, home type, and status with a map.</p>
+<figure class="fig hh-fig"><div class="hh-anim dz" style="aspect-ratio:820/520"><div class="dz-in" data-w="820" style="width:820px;height:520px"><div class="hh-srch" style="height: 520px; border-radius: 14px; overflow: hidden; background: #EAE6E0; display: flex; justify-content: center; padding-top: 64px; box-sizing: border-box;">
+      <div style="width: 560px; font-family: 'Instrument Sans', Inter, sans-serif; color: #1F2A37;">
+        <div style="height: 56px; border: 1.5px solid #1F2A37; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; padding: 0 18px; gap: 12px; font-size: 18px;">
+          <span class="hh-ty" style="display: flex; align-items: center;"><b class="hh-t1" style="font-weight: 400;">W</b><b class="hh-t2" style="font-weight: 400;">i</b><b class="hh-t3" style="font-weight: 400;">l</b><i class="hh-caret" style="width: 1.5px; height: 22px; background: #1F2A37; margin-left: 2px;"></i></span>
+          <span class="hh-ph" style="color: #8A8F96;">Search communities, plans and cities</span>
+          <svg style="margin-left: auto;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2A37" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        </div>
+        <div class="hh-dd" style="margin-top: 10px; background: #FFFFFF; border-radius: 12px; box-shadow: 0 14px 40px rgba(31,42,55,0.14); padding: 10px 0; font-size: 16px;">
+          <div class="hh-r hh-r1" style="padding: 8px 20px 4px; font-size: 11px; letter-spacing: 0.14em; color: #6B6B6B;">MARKETS</div>
+          <div class="hh-r hh-r2 hh-hl1" style="padding: 10px 20px;"><b>Wil</b>mington, NC</div>
+          <div class="hh-r hh-r3" style="padding: 12px 20px 4px; font-size: 11px; letter-spacing: 0.14em; color: #6B6B6B;">COMMUNITIES</div>
+          <div class="hh-r hh-r4 hh-hl2" style="padding: 10px 20px; display: flex; justify-content: space-between;"><span>Fawn Valley</span><span style="color: #6B6B6B; font-size: 14px;"><b>Wil</b>mington, NC</span></div>
+          <div class="hh-r hh-r5 hh-hl3" style="padding: 10px 20px; display: flex; justify-content: space-between;"><span>McQuillan Pines</span><span style="color: #6B6B6B; font-size: 14px;"><b>Wil</b>mington, NC</span></div>
+          <div class="hh-r hh-r6" style="padding: 12px 20px 4px; font-size: 11px; letter-spacing: 0.14em; color: #6B6B6B;">FLOOR PLANS</div>
+          <div class="hh-r hh-r7" style="padding: 10px 20px; display: flex; justify-content: space-between;"><span>Grayson, Buckley, Brook</span><span style="color: #6B6B6B; font-size: 14px;">Fawn Valley</span></div>
+        </div>
+      </div>
+    </div></div></div><figcaption>Search suggests markets, communities and floor plans as you type, grouped by type.</figcaption></figure>
+<p><strong>Tell the community’s story without a wall of text.</strong> HHHunt said community stories felt like too much text. The new pages show it instead, with short area highlights and photos grouped by category.</p>
+<figure class="fig hh-fig"><div class="hh-anim dz" style="aspect-ratio:1600/1055;background:#F6F5F1;border-radius:var(--radius)"><div class="dz-in" data-w="1600" style="position:relative;width:1600px;height:1055px"><img src="${IMG('hh/area-head.webp')}" alt="Life in Wilmington has a lot to offer" style="position: absolute; left: 120px; top: 100px; width: 1360px; height: 140px;"><img src="${IMG('hh/area-left.png')}" alt="" style="position: absolute; left: 68px; top: 417px; width: 32px; height: 20px;"><img src="${IMG('hh/area-right.png')}" alt="" style="position: absolute; left: 1500px; top: 417px; width: 32px; height: 20px;"><div style="position: absolute; left: 140px; top: 271px; width: 1320px; height: 729px; overflow: hidden;"><div class="hh-car" style="display: flex; gap: 24px;"><img src="${IMG('hh/area-card1.webp')}" alt="" style="display: block; flex: none; width: 312px; height: 729px;"><img src="${IMG('hh/area-card2.webp')}" alt="" style="display: block; flex: none; width: 312px; height: 729px;"><img src="${IMG('hh/area-card3.webp')}" alt="" style="display: block; flex: none; width: 312px; height: 729px;"><img src="${IMG('hh/area-card4.webp')}" alt="" style="display: block; flex: none; width: 312px; height: 729px;"><img src="${IMG('hh/area-card1.webp')}" alt="" style="display: block; flex: none; width: 312px; height: 729px;"><img src="${IMG('hh/area-card2.webp')}" alt="" style="display: block; flex: none; width: 312px; height: 729px;"><img src="${IMG('hh/area-card3.webp')}" alt="" style="display: block; flex: none; width: 312px; height: 729px;"><img src="${IMG('hh/area-card4.webp')}" alt="" style="display: block; flex: none; width: 312px; height: 729px;"></div></div></div></div><figcaption>Area highlights by category. The cards slide sideways, one at a time.</figcaption></figure>
+<p><strong>Details that open in place.</strong> Longer content sits in accordions so pages stay calm. Only one item opens at a time and takes the whole panel, and the section keeps its height so the page never jumps.</p>
+<figure class="fig hh-fig"><div class="hh-anim dz" style="aspect-ratio:1600/679;background:#ECE7E1;border-radius:var(--radius)"><div class="dz-in" data-w="1600" style="position:relative;width:1600px;height:679px"><img src="${IMG('hh/values-photo.webp')}" alt="A family carrying boxes into their new home" style="position: absolute; left: 0; top: 0; width: 679px; height: 679px; object-fit: cover;"><div style="position: absolute; left: 679px; top: 0; width: 921px; height: 679px; background: #ECE7E1;"><img src="${IMG('hh/values-head.webp')}" alt="A brand you can trust" style="position: absolute; left: 109px; top: 134px; width: 450px; height: 98px;"><div style="position: absolute; left: 109px; top: 276px; width: 703px; height: 241px; overflow: hidden;"><div class="hh-ar hh-ar1" style="overflow: hidden;"><div style="position: relative; height: 32px;"><img src="${IMG('hh/values-t1.webp')}" alt="Employee centered" style="display: block; width: 641px; height: 32px;"><span style="position: absolute; right: 6px; top: 6px; width: 20px; height: 20px;"><i style="position: absolute; left: 0; top: 9.25px; width: 20px; height: 1.5px; background: #1A1A1A;"></i><i class="hh-av hh-av1" style="position: absolute; left: 9.25px; top: 0; width: 1.5px; height: 20px; background: #1A1A1A;"></i></span></div><div class="hh-ab hh-ab1" style="overflow: hidden;"><p style="margin: 0; padding-top: 20px; max-width: 600px; font-family: 'Instrument Sans', Inter, sans-serif; font-size: 18px; line-height: 30px; color: #1A1A1A;">A culture of respect and trust that inspires and empowers every team member.</p></div><div style="height: 16px;"></div><div style="height: 1px; background: #1A1A1A;"></div><div style="height: 15px;"></div></div><div class="hh-ar hh-ar2" style="overflow: hidden;"><div style="position: relative; height: 32px;"><img src="${IMG('hh/values-t2.webp')}" alt="Customer focused" style="display: block; width: 641px; height: 32px;"><span style="position: absolute; right: 6px; top: 6px; width: 20px; height: 20px;"><i style="position: absolute; left: 0; top: 9.25px; width: 20px; height: 1.5px; background: #1A1A1A;"></i><i class="hh-av hh-av2" style="position: absolute; left: 9.25px; top: 0; width: 1.5px; height: 20px; background: #1A1A1A;"></i></span></div><div class="hh-ab hh-ab2" style="overflow: hidden;"><p style="margin: 0; padding-top: 20px; max-width: 600px; font-family: 'Instrument Sans', Inter, sans-serif; font-size: 18px; line-height: 30px; color: #1A1A1A;">Homes designed and built for every stage and phase of life, because no two buyers are alike.</p></div><div style="height: 16px;"></div><div style="height: 1px; background: #1A1A1A;"></div><div style="height: 15px;"></div></div><div class="hh-ar hh-ar3" style="overflow: hidden;"><div style="position: relative; height: 32px;"><img src="${IMG('hh/values-t3.webp')}" alt="Quality provider" style="display: block; width: 641px; height: 32px;"><span style="position: absolute; right: 6px; top: 6px; width: 20px; height: 20px;"><i style="position: absolute; left: 0; top: 9.25px; width: 20px; height: 1.5px; background: #1A1A1A;"></i><i class="hh-av hh-av3" style="position: absolute; left: 9.25px; top: 0; width: 1.5px; height: 20px; background: #1A1A1A;"></i></span></div><div class="hh-ab hh-ab3" style="overflow: hidden;"><p style="margin: 0; padding-top: 20px; max-width: 600px; font-family: 'Instrument Sans', Inter, sans-serif; font-size: 18px; line-height: 30px; color: #1A1A1A;">Consistent quality, in-house architecture, and personalized design options.</p></div><div style="height: 16px;"></div><div style="height: 1px; background: #1A1A1A;"></div><div style="height: 15px;"></div></div><div class="hh-ar hh-ar4" style="overflow: hidden;"><div style="position: relative; height: 32px;"><img src="${IMG('hh/values-t4.webp')}" alt="Community partner" style="display: block; width: 641px; height: 32px;"><span style="position: absolute; right: 6px; top: 6px; width: 20px; height: 20px;"><i style="position: absolute; left: 0; top: 9.25px; width: 20px; height: 1.5px; background: #1A1A1A;"></i><i class="hh-av hh-av4" style="position: absolute; left: 9.25px; top: 0; width: 1.5px; height: 20px; background: #1A1A1A;"></i></span></div><div class="hh-ab hh-ab4" style="overflow: hidden;"><p style="margin: 0; padding-top: 20px; max-width: 600px; font-family: 'Instrument Sans', Inter, sans-serif; font-size: 18px; line-height: 30px; color: #1A1A1A;">Building value and enriching the lives of employees, customers, and community partners.</p></div><div style="height: 16px;"></div><div style="height: 1px; background: #1A1A1A;"></div><div style="height: 15px;"></div></div></div></div></div></div><figcaption>The About page’s values open one at a time. The open item takes the whole panel, so the section never changes height.</figcaption></figure>
+<p><strong>A warmer, photography-led look.</strong> Large lifestyle photos lead. The brand blue is kept for type and the footer, and a soft sage and tan replace the harsh blue and gold blocks. Serif headings add warmth, and motion only responds to what the visitor does.</p>
+<figure class="fig hh-fig"><div class="hh-anim hh-map"><div style="border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #FFFFFF;">
+      <div style="height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #E5E5E5; background: #F4F4F2;"><i style="width: 10px; height: 10px; border-radius: 50%; background: #CFCFCB;"></i><i style="width: 10px; height: 10px; border-radius: 50%; background: #CFCFCB;"></i><i style="width: 10px; height: 10px; border-radius: 50%; background: #CFCFCB;"></i><span style="margin-left: 16px; font-size: 12px; color: #6B6B6B;">hhhunthomes.com/communities</span></div>
+      <div style="position: relative;"><img src="${IMG('hh/map-base.webp')}" alt="Community list beside a map of Wilmington" style="display: block; width: 100%;"><img class="hh-lm-pop" src="${IMG('hh/map-pop.webp')}" alt="Hovering a map pin shows that community's card" style="position: absolute; left: 69.0625%; top: 26.2274%; width: 20%;"><svg class="hh-lm-cur" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 58%; top: 88%; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.35));"><path d="M4 2l15 9.5-6.6 1.4 3.9 7.6-2.9 1.5-3.9-7.7L4 19z" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"></path></svg></div>
+    </div></div><figcaption>Hovering a pin on the map shows that community’s photo, price, and key facts without leaving the list.</figcaption></figure>
+<p><strong>Words that sound like HHHunt.</strong> “New Home Advisor” instead of “sales team,” “Text us” instead of “chat,” and “Calculate my payment” instead of “mortgage calculator.”</p>
+
+<h2>Outcome</h2>
+<p>HHHunt approved the designs, and engineers are building the new site on Homefiniti. It connects to their CRM and home-building systems, keeps the tools buyers rely on (texting, interactive floor plans, virtual tours, community maps, and the payment calculator), and sends listings to Zillow, Realtor.com, Homes.com, and NewHomeSource.</p>
+
+<h2>Reflections</h2>
+<p>The most useful thing I did was decide what each page is for before designing it. Once every template had one job, the layouts got simpler, and conversations with HHHunt moved from “can we add another button” to “which action matters most here.”</p>
+`},
+
 /* ===================================================== SCENTBRIDGE */
 {
   id: 'scentbridge', cat: 'web-design', group: null,
@@ -489,32 +561,6 @@ ${figPair(fig('mensuits-filter-mobile.webp', 'Filtering on mobile.', 'fig-phone'
 <h2>Outcome</h2>
 <p>We launched the new website and its products, and online orders grew monthly revenue by 71%.</p>
 ${figPair(fig('mensuits-photoshoot.webp', 'From the product launch photoshoot.'), fig('mensuits-portrait.webp', 'Launch photography.'))}
-`},
-
-/* ===================================================== ECOMDASH */
-{
-  id: 'ecomdash', cat: 'web-design', group: null,
-  title: 'Ecomdash', client: 'Ecomdash', year: '2020',
-  tags: ['WordPress', 'A/B testing', 'Front-end'],
-  kicker: 'Designing and building a WordPress marketing website for long-term management and higher conversion rates',
-  cover: { img: 'ecomdash-home-long.webp' },
-  meta: [
-    ['Role', 'UX Designer, Web Developer'],
-    ['Tools', 'Adobe XD, Photoshop, Illustrator'],
-    ['Year', '2020'],
-  ],
-  body: `
-<h2>Overview</h2>
-<p>At Ecomdash, I designed and developed a WordPress marketing website with two areas of focus: a strong backend foundation for long-term website management, and an optimized user experience for higher conversion rates.</p>
-${fig('ecomdash-record.gif', 'The redesigned homepage.', 'fig-wide')}
-
-<h2>What I did</h2>
-<p>I led the project from wireframes and high-fidelity mockups in Adobe XD through front-end development in HTML and CSS. I also ran A/B tests in Google Optimize, using user experience data from Google Analytics and Hotjar to improve conversions and performance. The deliverables were low- and high-fidelity mockups for cross-functional team review, updated brand guidelines, a library of custom visual content, and the fully developed WordPress website.</p>
-${figPair(fig('ecomdash-wireframe.webp', 'Wireframe used for testing.', 'fig-scroll'), fig('ecomdash-home-long.webp', 'High-fidelity homepage.', 'fig-scroll'))}
-
-<h2>Outcome</h2>
-<p>We launched the new website. Year over year, it delivered:</p>
-${stats([['−18.48%', 'bounce rate'], ['+15.96%', 'page session duration'], ['+7.94%', 'traffic'], ['+3.98%', 'organic new-user conversion rate']])}
 `},
 
 /* ===================================================== STERLING LOGO */

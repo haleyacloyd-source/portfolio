@@ -394,3 +394,82 @@ main { min-height: 50vh; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .cv-img img { display: block; width: 100%; height: auto; }
 .cv-back.cv-img { border-radius: 14px; }
+
+/* HHHunt case study: design pieces drawn at a fixed size, scaled to the column (see app.js) */
+.dz { position: relative; width: 100%; overflow: hidden; border-radius: var(--radius); }
+.dz-in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.hh-fig img { max-width: none; }
+.hh-map img { max-width: 100%; }
+/* their animations wait until the figure is on screen */
+.hh-anim, .hh-anim * { animation-play-state: paused; }
+.hh-anim.hh-play, .hh-anim.hh-play * { animation-play-state: running; }
+.hh-srch .hh-t1,.hh-srch .hh-t2,.hh-srch .hh-t3{opacity:0}
+.hh-srch .hh-t1{animation:hh_t1 10s infinite}
+.hh-srch .hh-t2{animation:hh_t2 10s infinite}
+.hh-srch .hh-t3{animation:hh_t3 10s infinite}
+@keyframes hh_t1{0%,9%{opacity:0}10%,92%{opacity:1}93%,100%{opacity:0}}
+@keyframes hh_t2{0%,14%{opacity:0}15%,92%{opacity:1}93%,100%{opacity:0}}
+@keyframes hh_t3{0%,19%{opacity:0}20%,92%{opacity:1}93%,100%{opacity:0}}
+.hh-srch .hh-ph{animation:hh_ph 10s infinite}
+@keyframes hh_ph{0%,9%{opacity:1}9.5%,93%{opacity:0;width:0;overflow:hidden}94%,100%{opacity:1}}
+.hh-srch .hh-caret{animation:hh_blink 1s steps(1) infinite}
+@keyframes hh_blink{50%{opacity:0}}
+.hh-srch .hh-dd{opacity:0;transform:translateY(-6px);animation:hh_dd 10s infinite}
+@keyframes hh_dd{0%,22%{opacity:0;transform:translateY(-6px)}26%,90%{opacity:1;transform:none}93%,100%{opacity:0;transform:translateY(-6px)}}
+.hh-srch .hh-r1{animation:hh_rw1 10s infinite}
+@keyframes hh_rw1{0%,25.5%{opacity:0}28.5%,90%{opacity:1}93%,100%{opacity:0}}
+.hh-srch .hh-r2{animation:hh_rw2 10s infinite}
+@keyframes hh_rw2{0%,27.0%{opacity:0}30.0%,90%{opacity:1}93%,100%{opacity:0}}
+.hh-srch .hh-r3{animation:hh_rw3 10s infinite}
+@keyframes hh_rw3{0%,28.5%{opacity:0}31.5%,90%{opacity:1}93%,100%{opacity:0}}
+.hh-srch .hh-r4{animation:hh_rw4 10s infinite}
+@keyframes hh_rw4{0%,30.0%{opacity:0}33.0%,90%{opacity:1}93%,100%{opacity:0}}
+.hh-srch .hh-r5{animation:hh_rw5 10s infinite}
+@keyframes hh_rw5{0%,31.5%{opacity:0}34.5%,90%{opacity:1}93%,100%{opacity:0}}
+.hh-srch .hh-r6{animation:hh_rw6 10s infinite}
+@keyframes hh_rw6{0%,33.0%{opacity:0}36.0%,90%{opacity:1}93%,100%{opacity:0}}
+.hh-srch .hh-r7{animation:hh_rw7 10s infinite}
+@keyframes hh_rw7{0%,34.5%{opacity:0}37.5%,90%{opacity:1}93%,100%{opacity:0}}
+.hh-srch .hh-hl1{animation:hh_hl1 10s infinite}
+@keyframes hh_hl1{0%,42%{background:#fff}43%,52%{background:#F1EEE9}53%,100%{background:#fff}}
+.hh-srch .hh-hl2{animation:hh_hl2 10s infinite}
+@keyframes hh_hl2{0%,52%{background:#fff}53%,62%{background:#F1EEE9}63%,100%{background:#fff}}
+.hh-srch .hh-hl3{animation:hh_hl3 10s infinite}
+@keyframes hh_hl3{0%,62%{background:#fff}63%,76%{background:#F1EEE9}77%,100%{background:#fff}}
+.hh-ab1{max-height:0;animation:hh_ab1 24s infinite}
+@keyframes hh_ab1{0%,3.75%{max-height:0}5.00%,21.25%{max-height:175px}22.50%,100%{max-height:0}}
+.hh-av1{animation:hh_av1 24s infinite}
+@keyframes hh_av1{0%,3.75%{transform:scaleY(1)}5.00%,21.25%{transform:scaleY(0)}22.50%,100%{transform:scaleY(1)}}
+.hh-ab2{max-height:0;animation:hh_ab2 24s infinite}
+@keyframes hh_ab2{0%,28.75%{max-height:0}30.00%,46.25%{max-height:175px}47.50%,100%{max-height:0}}
+.hh-av2{animation:hh_av2 24s infinite}
+@keyframes hh_av2{0%,28.75%{transform:scaleY(1)}30.00%,46.25%{transform:scaleY(0)}47.50%,100%{transform:scaleY(1)}}
+.hh-ab3{max-height:0;animation:hh_ab3 24s infinite}
+@keyframes hh_ab3{0%,53.75%{max-height:0}55.00%,71.25%{max-height:175px}72.50%,100%{max-height:0}}
+.hh-av3{animation:hh_av3 24s infinite}
+@keyframes hh_av3{0%,53.75%{transform:scaleY(1)}55.00%,71.25%{transform:scaleY(0)}72.50%,100%{transform:scaleY(1)}}
+.hh-ab4{max-height:0;animation:hh_ab4 24s infinite}
+@keyframes hh_ab4{0%,78.75%{max-height:0}80.00%,96.25%{max-height:175px}97.50%,100%{max-height:0}}
+.hh-av4{animation:hh_av4 24s infinite}
+@keyframes hh_av4{0%,78.75%{transform:scaleY(1)}80.00%,96.25%{transform:scaleY(0)}97.50%,100%{transform:scaleY(1)}}
+.hh-ar1{animation:hh_ar1 24s infinite}
+@keyframes hh_ar1{0%{max-height:64px;opacity:1}28.75%{max-height:64px;opacity:1}30.00%{max-height:0;opacity:0}46.25%{max-height:0;opacity:0}47.50%{max-height:64px;opacity:1}53.75%{max-height:64px;opacity:1}55.00%{max-height:0;opacity:0}71.25%{max-height:0;opacity:0}72.50%{max-height:64px;opacity:1}78.75%{max-height:64px;opacity:1}80.00%{max-height:0;opacity:0}96.25%{max-height:0;opacity:0}97.50%{max-height:64px;opacity:1}100%{max-height:64px;opacity:1}}
+.hh-ar2{animation:hh_ar2 24s infinite}
+@keyframes hh_ar2{0%{max-height:64px;opacity:1}3.75%{max-height:64px;opacity:1}5.00%{max-height:0;opacity:0}21.25%{max-height:0;opacity:0}22.50%{max-height:64px;opacity:1}53.75%{max-height:64px;opacity:1}55.00%{max-height:0;opacity:0}71.25%{max-height:0;opacity:0}72.50%{max-height:64px;opacity:1}78.75%{max-height:64px;opacity:1}80.00%{max-height:0;opacity:0}96.25%{max-height:0;opacity:0}97.50%{max-height:64px;opacity:1}100%{max-height:64px;opacity:1}}
+.hh-ar3{animation:hh_ar3 24s infinite}
+@keyframes hh_ar3{0%{max-height:64px;opacity:1}3.75%{max-height:64px;opacity:1}5.00%{max-height:0;opacity:0}21.25%{max-height:0;opacity:0}22.50%{max-height:64px;opacity:1}28.75%{max-height:64px;opacity:1}30.00%{max-height:0;opacity:0}46.25%{max-height:0;opacity:0}47.50%{max-height:64px;opacity:1}78.75%{max-height:64px;opacity:1}80.00%{max-height:0;opacity:0}96.25%{max-height:0;opacity:0}97.50%{max-height:64px;opacity:1}100%{max-height:64px;opacity:1}}
+.hh-ar4{animation:hh_ar4 24s infinite}
+@keyframes hh_ar4{0%{max-height:64px;opacity:1}3.75%{max-height:64px;opacity:1}5.00%{max-height:0;opacity:0}21.25%{max-height:0;opacity:0}22.50%{max-height:64px;opacity:1}28.75%{max-height:64px;opacity:1}30.00%{max-height:0;opacity:0}46.25%{max-height:0;opacity:0}47.50%{max-height:64px;opacity:1}53.75%{max-height:64px;opacity:1}55.00%{max-height:0;opacity:0}71.25%{max-height:0;opacity:0}72.50%{max-height:64px;opacity:1}100%{max-height:64px;opacity:1}}
+.hh-car{animation:hh_car 20s ease-in-out infinite;}
+@keyframes hh_car{0%,20%{transform:translateX(0)}25%,45%{transform:translateX(-336px)}50%,70%{transform:translateX(-672px)}75%,95%{transform:translateX(-1008px)}100%{transform:translateX(-1344px)}}
+.hh-lm-pop{opacity:0;transform:translateY(8px) scale(0.97);transform-origin:50% 100%;animation:hh_lmPop 9s ease-in-out infinite}
+@keyframes hh_lmPop{0%,36%{opacity:0;transform:translateY(8px) scale(0.97)}42%,76%{opacity:1;transform:none}82%,100%{opacity:0;transform:translateY(8px) scale(0.97)}}
+.hh-lm-cur{animation:hh_lmCur 9s ease-in-out infinite}
+@keyframes hh_lmCur{0%,10%{left:58%;top:88%}34%,78%{left:78.6%;top:61.5%}96%,100%{left:58%;top:88%}}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-anim * { animation: none !important; }
+  .hh-srch .hh-t1, .hh-srch .hh-t2, .hh-srch .hh-t3, .hh-srch .hh-dd, .hh-srch .hh-r { opacity: 1; transform: none; }
+  .hh-srch .hh-ph { display: none; }
+  .hh-ab { max-height: 0; }
+}
