@@ -85,7 +85,7 @@
     scentbridge: ['m-shot', 'scentbridge-product.webp', '#E4ECEF'],
     mensuits: ['m-shot', 'mensuits-home.webp', '#EFE9E2'],
     'sterling-sewn-logo': ['m-fill', 'thumbs/sterling-sewn-logo.webp', '#E9E4DE'],
-    'sterling-sewn-labels': ['m-fill', 'thumbs/sterling-sewn-labels.webp', '#2E2E2E', 'center top'],
+    'sterling-sewn-labels': ['m-fill', 'thumbs/sterling-sewn-labels.webp', '#2E2E2E'],
   };
   const SUB = {
     homefiniti: 'Redesigning the platform behind hundreds of home builder websites',
