@@ -5,7 +5,6 @@
 const COVERS = (() => {
   const chip = (bg, fg, fs = 10) => `display:inline-block;padding:2px 8px;border-radius:999px;background:${bg};color:${fg};font-size:${fs}px;font-weight:600`;
   const S = { p: chip('#EEF3FC', '#1D5FD1'), a: chip('#E8F5EC', '#1E7A3E'), r: chip('#FDECEC', '#B42318'), h: chip('#FFF4E0', '#8A5300') };
-  const label = (t, c) => `<span class="cv-label" style="color:${c}">${t}</span>`;
   const check = (s = 15, sw = 3) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${sw}"><path d="M20 6 9 17l-5-5"/></svg>`;
   const bell = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1D5FD1" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
   const appBar = (name, sub) => `<div class="cv-bar"><b>${name}</b><span>${sub}</span></div>`;
@@ -24,13 +23,11 @@ const COVERS = (() => {
 
   // Homefiniti uses Haley's real screens from the Figma library, with client data replaced by neutral bars.
   C.homefiniti = () => `<div class="cv-stage" data-w="1280" data-h="640" style="background:#E1E7F6">
-      ${label('INFORMATION ARCHITECTURE · COMPONENT-BASED UI', '#34427A')}
       <div class="cv-back cv-img" style="left:40px;top:72px;width:880px;height:685px"><img src="${IMG('hf-cover-back.webp')}" alt="" loading="lazy"></div>
       <div class="cv-front cv-img" style="right:48px;top:110px;width:340px;height:371px"><img src="${IMG('hf-cover-rings.webp')}" alt="" loading="lazy"></div>
     </div>`;
 
   C['ai-assistant'] = () => `<div class="cv-stage" data-w="620" data-h="400" style="background:#ECE8FA">
-    ${label('CLAUDE API · STREAMING ANSWERS', '#4B3C86')}
     <div class="cv-back" style="left:28px;top:64px;width:360px;padding:16px;border-radius:12px;display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;gap:8px;align-items:flex-start"><span style="width:24px;height:24px;border-radius:50%;background:#CFC6F0;flex:none"></span><span style="padding:9px 12px;border:1px solid #E3DFF5;border-radius:4px 12px 12px 12px;font-size:11.5px;line-height:1.4">Hi, I’m Haley! Ask me anything about my work, or pick a question below.</span></div>
       <div style="display:flex;flex-wrap:wrap;gap:6px">${['What did you design at Lowe’s?', 'How do you work with engineers?', 'What are you most proud of?'].map((q) => `<span style="padding:5px 10px;border:1px solid #E3DFF5;border-radius:999px;font-size:10.5px">${q}</span>`).join('')}</div>
@@ -44,7 +41,6 @@ const COVERS = (() => {
   </div>`;
 
   C['pricing-tool'] = () => `<div class="cv-stage" data-w="620" data-h="400" style="background:#DCE6F2">
-    ${label('APPROVALS · EXCEPTIONS', '#2B4A6B')}
     <div class="cv-back" style="left:28px;top:64px;width:520px">
       ${appBar('PRICING', 'Submissions')}
       ${pricingRows.map(([n, i, s, c]) => `<div class="cv-tr" style="grid-template-columns:2.4fr 1fr 1.1fr"><span style="font-weight:500">${n}</span><span>${i}</span><span><span style="${c}">${s}</span></span></div>`).join('')}
@@ -61,7 +57,6 @@ const COVERS = (() => {
     const ver = (n, m, sel) => `<div style="padding:8px 10px;border-radius:7px;border:1px solid ${sel ? '#1D5FD1' : '#ECECEC'};background:${sel ? '#EEF3FC' : '#fff'}"><b style="font-size:11px">${n}</b><div style="font-size:10px;color:#6B6B6B;margin-top:2px">${m}</div></div>`;
     const cl = [['Urban compact', 212, 284], ['Suburban core', 486, 312], ['Rural large', 198, 296], ['Coastal', 134, 301], ['Pro-heavy', 156, 318], ['Seasonal north', 98, 276]];
     return `<div class="cv-stage" data-w="620" data-h="400" style="background:#F4E6D8">
-      ${label('VERSIONS · COMPARE · PUBLISH', '#7A4A1E')}
       <div class="cv-back" style="left:28px;top:64px;width:500px">
         ${appBar('CAPS', 'Workbook')}
         <div style="display:flex;gap:14px;padding:14px 16px">
@@ -87,7 +82,6 @@ const COVERS = (() => {
       ['Client review', '#FFF6E8', [['Contact form', 'Account manager', '#B42318'], ['Gallery', 'Account manager', '#B42318']]], ['Dev handoff', '#EAF6EE', [['Homepage', 'Developer', '#1E7A3E']]]];
     const role = (t, bg, fg) => `<span style="${chip(bg, fg, 11)}">${t}</span>`;
     return `<div class="cv-stage" data-w="620" data-h="400" style="background:#E3EBE2">
-      ${label('ADOBE XD → FIGMA · 30+ PEOPLE TRAINED', '#355A33')}
       <div class="cv-back" style="left:28px;top:64px;width:560px;padding:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
         ${phases.map(([n, bg, cards]) => `<div style="background:${bg};border-radius:8px;padding:8px;min-height:250px"><div style="font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#3A3A3A;margin-bottom:8px">${n}</div>${cards.map(([t, w, c]) => `<div style="background:#fff;border-radius:6px;padding:7px 8px;margin-bottom:6px;box-shadow:0 1px 2px rgba(0,0,0,.06)"><div style="font-size:10px;font-weight:500">${t}</div><div style="${tag(c)}">${w}</div></div>`).join('')}</div>`).join('')}
       </div>
@@ -104,7 +98,6 @@ const COVERS = (() => {
     const ps = [['GB', 'Growth Builder', '#2F7A68', 82], ['EB', 'Established Builder', '#4A6FD1', 55], ['CB', 'Custom Builder', '#B45309', 40],
       ['FB', 'First-Time Builder', '#7C4DCC', 90], ['MM', 'Marketing Manager', '#C2416B', 65], ['SA', 'Sales Agent', '#4B5563', 48]];
     return `<div class="cv-stage" data-w="620" data-h="400" style="background:#DDEEE8">
-      ${label('6 BUYER PERSONAS · JOURNEY MAPS', '#22594A')}
       <div class="cv-back cv-bare" style="left:28px;top:64px;display:grid;grid-template-columns:repeat(3,150px);gap:10px">
         ${ps.map(([i, n, c, b]) => `<div style="background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 2px rgba(20,70,55,.08)"><span class="cv-av" style="background:${c}">${i}</span><div style="font-size:11px;font-weight:600;margin-top:8px">${n}</div><div style="font-size:9.5px;color:#6B6B6B;margin:2px 0 8px">Urgency</div><div style="height:4px;border-radius:2px;background:#EEF0F0"><div class="cv-grow" style="width:${b}%;height:4px;border-radius:2px;background:${c}"></div></div></div>`).join('')}
       </div>
@@ -118,7 +111,6 @@ const COVERS = (() => {
   };
 
   C['notification-panel'] = () => `<div class="cv-stage" data-w="620" data-h="400" style="background:#F5E4EA">
-    ${label('COMPLEX WORKFLOWS · NOTIFICATION SYSTEM', '#7A2E4A')}
     <div class="cv-back" style="left:28px;top:64px;width:330px">
       <div style="display:flex;gap:14px;padding:12px 14px 0;font-size:11px;font-weight:500;border-bottom:1px solid #ECECEC"><span style="padding-bottom:9px;border-bottom:2px solid #1D5FD1">All 3</span><span style="color:#6B6B6B">Needs action</span><span style="color:#6B6B6B">Completed</span></div>
       ${notes.map(([t, m, on]) => `<div style="display:flex;gap:10px;padding:11px 14px;border-bottom:1px solid #F2F2F2"><span style="margin-top:4px;width:7px;height:7px;border-radius:50%;background:${on ? '#1D5FD1' : '#D0D0D0'};flex:none"></span><div><div style="font-size:11px;font-weight:600">${t}</div><div style="font-size:10px;color:#6B6B6B;margin-top:2px">${m}</div></div></div>`).join('')}
@@ -141,7 +133,6 @@ const COVERS = (() => {
     }
     const pre = [['Today', 'Nov 9'], ['Yesterday', 'Nov 8'], ['Last week', 'Oct 29 – Nov 4'], ['Current week', 'Nov 5 – Nov 11', 1], ['Next week', 'Nov 12 – 18'], ['Custom', '']];
     return `<div class="cv-stage" data-w="620" data-h="400" style="background:#F5ECD7">
-      ${label('PRESETS · CUSTOM RANGES', '#6B4E12')}
       <div class="cv-back" style="left:28px;top:64px;width:380px;padding:14px 16px">
         <div style="display:flex;align-items:center;font-size:12px;font-weight:600;margin-bottom:10px"><span style="color:#9A9A9A">‹</span><span style="flex:1;text-align:center">November</span><span style="color:#9A9A9A">›</span></div>
         <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;font-size:10px">

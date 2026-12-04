@@ -504,7 +504,13 @@
         const st = m.firstElementChild; if (!st) return;
         const W = +st.dataset.w, H = +st.dataset.h, w = m.clientWidth, h = m.clientHeight;
         const k = Math.min(w / W, h / H);
-        st.style.transform = `translate(${(w - W * k) / 2}px, ${(h - H * k) / 2}px) scale(${k})`;
+        // Center the drawn screens (not the whole stage) in the card. If they're taller than the card, keep the stage centered so the screen bleeds off the bottom.
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        for (const el of st.children) { x0 = Math.min(x0, el.offsetLeft); y0 = Math.min(y0, el.offsetTop); x1 = Math.max(x1, el.offsetLeft + el.offsetWidth); y1 = Math.max(y1, el.offsetTop + el.offsetHeight); }
+        const fits = isFinite(x0) && (y1 - y0) * k <= h && (x1 - x0) * k <= w;
+        const tx = fits ? (w - (x1 - x0) * k) / 2 - x0 * k : (w - W * k) / 2;
+        const ty = fits ? (h - (y1 - y0) * k) / 2 - y0 * k : (h - H * k) / 2;
+        st.style.transform = `translate(${tx}px, ${ty}px) scale(${k})`;
         m.style.background = st.style.background;
       };
       const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
