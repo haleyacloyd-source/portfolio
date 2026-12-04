@@ -110,6 +110,7 @@
   const WEB_SCROLL = { scentbridge: ['scentbridge-business.webp', 'scentbridge.com'], mensuits: ['mensuits-home.webp', 'mensuits.com'], ecomdash: ['ecomdash-home-long.webp', 'ecomdash.com'] };
   function mediaHTML(id, size = '', anim = false) {
     const [mode, src, bg] = THUMB[id];
+    if (typeof COVERS !== 'undefined' && COVERS[id]) return `<div class="media ${size} cv" role="img" aria-label="Illustration of ${esc(byId[id].title)}">${COVERS[id]()}</div>`;
     if (anim && WEB_SCROLL[id]) return `<div class="media ${size} web-anim" style="background:${bg}"><div class="wa-frame"><div class="as-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="wa-view"><img src="${IMG(WEB_SCROLL[id][0])}" alt="" loading="lazy"></div></div></div>`;
     if (anim && ANIM_COVER.has(id)) {
       if (id === 'homefiniti') return `<div class="media ${size} hfa-wrap anim-cover" style="background:${bg}">${HFA_HTML}</div>`;
@@ -132,7 +133,7 @@
     ['Limit reached', '<span style="color:var(--ink-2)">Sounds like we should talk! Let’s continue on a call.</span>'],
     ['Error', '<span style="color:var(--ink-2)">Couldn’t connect. <u>Try again</u></span>'],
   ].map(([t, b]) => `<div class="st"><b>${t}</b>${b}</div>`).join('');
-  const aiCardHTML = () => `<a class="card" href="#ai-assistant" data-k="all product-design applications"><div class="media ai-media"><div class="ai-flow"><span>Your question</span><i>↓</i><span>Cloudflare Function</span><i>↓</i><span>Claude, answering from my work</span></div><div class="ai-states">${AI_STATES()}</div></div><span class="cap"><b>Portfolio AI Assistant →<span class="tag-ai">NEW · AI</span></b><span>Designing and building the chat that answers questions about my work</span></span></a>`;
+  const aiCardHTML = () => `<a class="card" href="#ai-assistant" data-k="all product-design applications"><div class="media cv" role="img" aria-label="Illustration of the Portfolio AI Assistant">${COVERS['ai-assistant']()}</div><span class="cap"><b>Portfolio AI Assistant →<span class="tag-ai">NEW · AI</span></b><span>Designing and building the chat that answers questions about my work</span></span></a>`;
 
   const SERVICES = [
     ['UX research & synthesis', 'Interviews, audits, personas and journey maps that turn into design decisions.', 'personas-journey-maps'],
@@ -425,6 +426,27 @@
         cleanup.push(() => ro.disconnect());
       });
       cleanup.push(() => play.disconnect());
+    }
+
+    // product covers: scale each fixed-size stage to its card, then play the entrance when it scrolls into view
+    const cvs = $$('.media.cv', main);
+    if (cvs.length) {
+      const fit = (m) => {
+        const st = m.firstElementChild; if (!st) return;
+        const W = +st.dataset.w, H = +st.dataset.h, w = m.clientWidth, h = m.clientHeight;
+        const k = Math.min(w / W, h / H);
+        st.style.transform = `translate(${(w - W * k) / 2}px, ${(h - H * k) / 2}px) scale(${k})`;
+        m.style.background = st.style.background;
+      };
+      const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
+      cvs.forEach((m) => { fit(m); ro.observe(m); });
+      cleanup.push(() => ro.disconnect());
+      if (reduce) cvs.forEach((m) => m.classList.add('cv-in'));
+      else {
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('cv-in'); io.unobserve(e.target); } }), { threshold: 0.3 });
+        cvs.forEach((m) => io.observe(m));
+        cleanup.push(() => io.disconnect());
+      }
     }
 
     // demos

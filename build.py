@@ -13,7 +13,7 @@ js = ((root / "src/analytics.js").read_text() + "\n" + "const HFA_HTML = " + jso
       + "const HFK_HTML = " + json.dumps((root / "src/hfk.html").read_text()).replace("</", "<\\/") + ";\n"
       + "const HFT_HTML = " + json.dumps((root / "src/hft.html").read_text()).replace("</", "<\\/") + ";\n"
       + (root / "src/hfk-hft.js").read_text() + "\n"
-      + (root / "src/hfa.js").read_text() + "\n" + (root / "src/content.js").read_text() + "\n" + (root / "src/va.js").read_text()) + "\n" + (root / "src/chat.js").read_text() + "\n" + (root / "src/app.js").read_text()
+      + (root / "src/hfa.js").read_text() + "\n" + (root / "src/content.js").read_text() + "\n" + (root / "src/va.js").read_text()) + "\n" + (root / "src/chat.js").read_text() + "\n" + (root / "src/covers.js").read_text() + "\n" + (root / "src/app.js").read_text()
 
 # fingerprint every image so updated files get new URLs (they're cached for a year)
 import hashlib, re
