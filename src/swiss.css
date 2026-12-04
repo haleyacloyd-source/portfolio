@@ -348,7 +348,7 @@ main { min-height: 50vh; }
 
 /* ---------- Product covers (src/covers.js): a screen in the back, the key moment pulled forward ---------- */
 .media.cv { font-family: Inter, system-ui, sans-serif; color: #111; }
-.cv-stage { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; }
+.cv-stage { position: absolute; left: 0; top: 0; overflow: visible; transform-origin: 0 0; }  /* visible so card shadows fade out instead of ending on the stage edge; .media clips */
 .cv-stage[data-w="620"] { width: 620px; height: 400px; }
 .cv-stage[data-w="1280"] { width: 1280px; height: 640px; }
 .cv-label { position: absolute; left: 28px; top: 24px; font: 500 11px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .06em; }
@@ -484,3 +484,7 @@ main { min-height: 50vh; }
   .hh-srch .hh-ph { display: none; }
   .hh-ab { max-height: 0; }
 }
+
+/* home grid: one card animates at a time (app.js sequencer adds .is-live); the rest hold still */
+.bento-seq .card:not(.is-live) .media *, .bento-seq .card:not(.is-live) .media *::before, .bento-seq .card:not(.is-live) .media *::after { animation-play-state: paused !important; }
+.cv-reset, .cv-reset * { transition: none !important; }

@@ -469,6 +469,34 @@
       });
     }
 
+    // home grid: one card animates at a time, in order, each overlapping the next a little.
+    // Cards start in their finished state; the live one replays its entrance and runs its loop.
+    const seqGrid = $('#work-grid .bento', main);
+    if (seqGrid && !reduce) {
+      seqGrid.classList.add('bento-seq');
+      const cards = $$('.card', seqGrid).filter((c) => c.querySelector('.media.cv, .web-anim'));
+      const settle = (m, replay) => { m.classList.add('cv-reset'); if (replay) m.classList.remove('cv-in'); else m.classList.add('cv-in'); void m.offsetWidth; m.classList.remove('cv-reset'); if (replay) m.classList.add('cv-in'); };
+      cards.forEach((c) => { const m = c.querySelector('.media.cv'); if (m) settle(m, false); });
+      const vis = new Set();
+      const sio = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? vis.add(e.target) : vis.delete(e.target))), { threshold: 0.4 });
+      cards.forEach((c) => sio.observe(c));
+      let cur = null; let tNext; let tOff;
+      const step = () => {
+        const list = cards.filter((c) => vis.has(c) && !c.hidden);
+        if (!list.length) { tNext = setTimeout(step, 600); return; }
+        const prev = cur;
+        cur = list[(list.indexOf(prev) + 1) % list.length];
+        if (cur !== prev) {
+          cur.classList.add('is-live');
+          const m = cur.querySelector('.media.cv'); if (m) settle(m, true);
+          if (prev) tOff = setTimeout(() => prev.classList.remove('is-live'), 900);
+        }
+        tNext = setTimeout(step, 5200);
+      };
+      step();
+      cleanup.push(() => { clearTimeout(tNext); clearTimeout(tOff); sio.disconnect(); });
+    }
+
     // product covers: scale each fixed-size stage to its card, then play the entrance when it scrolls into view
     const cvs = $$('.media.cv', main);
     if (cvs.length) {
