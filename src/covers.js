@@ -26,7 +26,7 @@ const COVERS = (() => {
   C.homefiniti = () => `<div class="cv-stage" data-w="1280" data-h="640" style="background:#E1E7F6">
       ${label('INFORMATION ARCHITECTURE · COMPONENT-BASED UI', '#34427A')}
       <div class="cv-back cv-img" style="left:40px;top:72px;width:880px;height:685px"><img src="${IMG('hf-cover-back.webp')}" alt="" loading="lazy"></div>
-      <div class="cv-front cv-img" style="right:48px;top:96px;width:340px;height:389px"><img src="${IMG('hf-cover-rings.webp')}" alt="" loading="lazy"></div>
+      <div class="cv-front cv-img" style="right:48px;top:110px;width:340px;height:371px"><img src="${IMG('hf-cover-rings.webp')}" alt="" loading="lazy"></div>
     </div>`;
 
   C['ai-assistant'] = () => `<div class="cv-stage" data-w="620" data-h="400" style="background:#ECE8FA">
