@@ -230,13 +230,15 @@
   }
 
   const catLabel = (w) => (w.group ? GROUPS[w.group].title : CATEGORIES[w.cat].plain.replace(' & Graphic Design', ''));
+  // heroes kept at their image's own ratio, as wide as the article's figures
+  const COVER_FIT = new Set(['sterling-sewn-logo']);
   function pageCase(w) {
     const i = WORK.indexOf(w); const nx = WORK[(i + 1) % WORK.length];
     return `
     <section class="wrap cs-top"><span class="crumb"><a href="#work">Work</a> / ${esc(catLabel(w))}</span>
       <h1>${esc(w.title)}</h1><p class="cs-kick">${w.kicker}</p>
       <dl class="cs-meta">${w.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-      <div class="cs-cover-s">${mediaHTML(w.id, '', true)}</div></section>
+      <div class="cs-cover-s${COVER_FIT.has(w.id) ? ' fit' : ''}">${mediaHTML(w.id, '', true)}</div></section>
     <div class="wrap cs-body2">
       <nav class="toc" aria-label="On this page"><span class="label">On this page</span><div id="toc"></div></nav>
       <article class="prose" id="prose">${w.body}</article>
