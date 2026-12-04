@@ -426,6 +426,21 @@
         cleanup.push(() => ro.disconnect());
       });
       cleanup.push(() => play.disconnect());
+      // side-by-side pairs take turns: the left one scrolls down and back, then the right one, and so on
+      $$('.prose .fig-pair', main).forEach((pair) => {
+        const ms = $$('.autoscroll', pair);
+        if (ms.length < 2) return;
+        ms.forEach((m, i) => {
+          m.classList.add('as-seq');
+          if (i === 0) m.classList.add('as-go');
+          m.querySelector('img').addEventListener('animationend', () => {
+            const next = ms[(i + 1) % ms.length];
+            m.classList.remove('as-go');
+            void next.offsetWidth;
+            next.classList.add('as-go');
+          });
+        });
+      });
     }
 
     // product covers: scale each fixed-size stage to its card, then play the entrance when it scrolls into view

@@ -315,6 +315,8 @@ main { min-height: 50vh; }
 .autoscroll img { display: block; will-change: transform; animation: asScroll 20s ease-in-out infinite; animation-play-state: paused; }
 .autoscroll.as-play img { animation-play-state: running; }
 .autoscroll:hover img { animation-play-state: paused; }
+.autoscroll.as-seq img { animation-name: none; animation-iteration-count: 1; }
+.autoscroll.as-seq.as-go img { animation-name: asScroll; }
 @keyframes asScroll { 0%, 10% { transform: translateY(0); } 45%, 55% { transform: translateY(var(--end, 0)); } 90%, 100% { transform: translateY(0); } }
 @media (max-width: 620px) { .autoscroll .as-view { height: 460px; } }
 @media (prefers-reduced-motion: reduce) { .rv.rv-pre { opacity: 1; transform: none; } .autoscroll img { animation: none; } }
