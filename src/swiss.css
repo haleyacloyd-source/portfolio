@@ -330,7 +330,9 @@ main { min-height: 50vh; }
 .web-anim .wa-frame { position: absolute; left: 8%; right: 8%; top: 9%; bottom: 0; background: #fff; border-radius: 10px 10px 0 0; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 40px -22px rgba(17,17,17,.3); }
 .web-anim .wa-view { position: relative; flex: 1; min-height: 0; }
 .web-anim .wa-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; animation: waScroll 18s ease-in-out infinite; transition: none; }
-.card:hover .web-anim img { animation-play-state: paused; }
+.web-anim .wa-view img { animation-play-state: paused; }
+.web-anim.wa-play .wa-view img { animation-play-state: running; }
+.card:hover .web-anim.wa-play .wa-view img { animation-play-state: paused; }
 @keyframes waScroll { 0%, 10% { object-position: 50% 0%; } 45%, 55% { object-position: 50% 100%; } 90%, 100% { object-position: 50% 0%; } }
 @media (prefers-reduced-motion: reduce) { .web-anim .wa-view img { animation: none; } }
 

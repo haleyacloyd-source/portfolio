@@ -389,6 +389,14 @@
       car.scrollBy({ left: Number(bt.dataset.car) * step, behavior: reduce ? 'auto' : 'smooth' });
     }));
 
+    // homepage and cover browser frames: the page inside only scrolls while it is on screen
+    const was = $$('.web-anim', main);
+    if (was.length && !reduce) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('wa-play', e.isIntersecting)), { threshold: 0.3 });
+      was.forEach((m) => io.observe(m));
+      cleanup.push(() => io.disconnect());
+    }
+
     // animated dashboard covers
     $$('.hfa', main).forEach((el) => cleanup.push(mountHfa(el)));
     $$('.hfk', main).forEach((el) => cleanup.push(mountHfk(el)));
@@ -610,8 +618,10 @@
       else if (t.hasAttribute('data-reset')) { items = seed(); tab = 'all'; start(); }
       render();
     });
-    render(); start();
-    return stop;
+    render();
+    const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { seen.disconnect(); start(); } }, { threshold: 0.3 });
+    seen.observe(root);
+    return () => { seen.disconnect(); stop(); };
   }
 
   /* ---------- global: nav + phone menu ---------- */
