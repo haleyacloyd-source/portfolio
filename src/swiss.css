@@ -53,8 +53,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .s-head { border-top: 1.5px solid var(--ink); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .s-head h2 { margin: 0; font-size: clamp(32px, 3.4vw, 44px); line-height: 1; letter-spacing: -0.035em; }
 .s-head a { font-size: 14px; font-weight: 500; text-decoration: none; }
-.pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.pills button { font: 500 13px/1 var(--f-sans); padding: 9px 14px; border-radius: 999px; background: var(--bg-2); color: var(--ink); border: 0; cursor: pointer; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills button { font: 500 15px/1 var(--f-sans); padding: 12px 18px; border-radius: 999px; background: var(--bg-2); color: var(--ink); border: 0; cursor: pointer; }
 .pills button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 
 /* work cards */

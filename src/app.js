@@ -56,7 +56,7 @@
   const tagFor = (w) => (w.group ? GROUPS[w.group].title : CATEGORIES[w.cat].plain.replace(' & Graphic Design', ''));
   const ECOM = new Set(['scentbridge', 'mensuits']);
   const LEAD = new Set(['homefiniti', 'personas-journey-maps', 'figma-way-of-working']);
-  const keysFor = (w) => ['all', w.cat === 'product-design' ? 'product-design' : 'other', w.group || '', ECOM.has(w.id) ? 'ecommerce' : '', LEAD.has(w.id) ? 'leadership' : ''].join(' ');
+  const keysFor = (w) => ['all', w.cat === 'product-design' ? 'product-design' : 'other', w.cat === 'product-design' ? '' : w.cat, w.group || '', ECOM.has(w.id) ? 'ecommerce' : '', LEAD.has(w.id) ? 'leadership' : ''].join(' ');
   const countFor = (k) => WORK.filter((w) => keysFor(w).split(' ').includes(k)).length;
   const pillsFor = (w) => (w.cat === 'product-design' ? ['Product design', GROUPS[w.group].title] : [w.cat === 'branding' ? 'Branding' : 'Web design']).concat(ECOM.has(w.id) ? ['Ecommerce'] : []).concat(LEAD.has(w.id) ? ['Leadership'] : []);
   const SKILL_ICONS = [
@@ -161,7 +161,7 @@
       ${chatHTML('home')}
     </section>
     <section class="wrap s-sec" id="work-list">
-      <div class="s-head"><h2>Work</h2><div class="pills" role="group" aria-label="Filter work">${[['all', 'All'], ['product-design', 'Product design'], ['ux-research', 'Research'], ['other', 'Web &amp; brand']].map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div></div>
+      <div class="s-head"><h2>Work</h2><div class="pills" role="group" aria-label="Filter work">${[['all', 'All'], ['product-design', 'Product design'], ['applications', 'Apps'], ['ux-research', 'Research'], ['web-design', 'Websites'], ['branding', 'Branding']].map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div></div>
       <div class="s-work" id="work-grid">
         <div class="s-grid bento">${BENTO.map(([id, k]) => (id === 'ai' ? aiCardHTML() : cardHTML(id, '', '', k || ''))).join('')}</div>
       </div>
