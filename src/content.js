@@ -630,7 +630,7 @@ ${figPair(fig('sterling-label-in-suit.webp', 'The finished label, sewn into a He
 
 /* resume --------------------------------------------------------------- */
 const RESUME = {
-  summary: 'Senior Product Designer with 9+ years of experience designing B2B SaaS platforms and enterprise applications. Currently leads design for Homefiniti, a SaaS platform that powers hundreds of home builder websites and their Zillow and Realtor.com listings. Previously spent four years designing Lowe’s internal merchandising tools, used daily by thousands of employees. Grounds complex workflow design in user research, journey mapping, and usability testing, and partners closely with product and engineering, using Claude Code to build Figma component libraries that mirror production code so designs ship as intended.',
+  summary: 'Senior Product Designer with 9+ years of experience designing enterprise software, B2B SaaS platforms, and analytics products, with a focus on data-dense interfaces. Currently leads design for Homefiniti, a SaaS platform that powers hundreds of home builder websites and their Zillow and Realtor.com listings. Previously spent four years designing Lowe’s internal merchandising tools, used daily by thousands of employees. Grounds complex workflow design in user research, journey mapping, and usability testing, and partners closely with product and engineering, using Claude Code to build Figma component libraries that mirror production code so designs ship as intended.',
   jobs: [
     { co: 'Oneil Interactive', where: 'Baltimore, MD', role: 'Senior Product Designer', dates: '03/2026 – Present', points: [
       'Lead end-to-end product design for Homefiniti, Oneil Interactive’s B2B SaaS platform behind hundreds of home builder websites, owning its UX strategy and shaping roadmap priorities with product and engineering partners',
@@ -648,9 +648,9 @@ const RESUME = {
       'Created logos and brand style guides, including a new identity for luxury menswear brand Sterling Sewn',
     ]},
     { co: 'Lowe’s Companies, Inc.', where: 'Charlotte, NC', role: 'Digital Product Designer', dates: '04/2020 – 03/2024', points: [
-      'Owned design as the sole designer for two internal merchandising applications that thousands of employees relied on, the Cluster and Assortment Planning Tool and the Pricing Tool, two years each',
+      'Owned design as the sole designer for two internal enterprise software applications for merchandising that thousands of employees relied on, the Cluster and Assortment Planning Tool and the Pricing Tool, two years each',
       'Carried each product’s design decisions through multiple releases and handoffs, including the Pricing Tool’s expansion to Canada',
-      'Designed and shipped complex workflows, data tables, and notification features across multiple releases, taking work from wireframes and prototypes through engineering handoff',
+      'Designed and shipped data-dense interfaces, complex workflows, data tables, and notification features across multiple releases, taking work from wireframes and prototypes through engineering handoff',
       'Conducted one-on-one user interviews and discovery research, synthesizing findings into personas, affinity maps, swim lanes, and current-state user flows',
       'Facilitated ideation, prioritization, and alignment workshops with product managers, UX architects, and users, and tested low- and high-fidelity prototypes with users before handoff',
       'Represented all merchandising product UX designers on Lowe’s Design Council, ensuring new components and workflows aligned with the enterprise UI library while designing custom components for each product, such as a notification center, dynamic data tables, and data visualization tools',
