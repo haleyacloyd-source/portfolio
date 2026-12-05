@@ -161,7 +161,7 @@
       ${chatHTML('home')}
     </section>
     <section class="wrap s-sec" id="work-list">
-      <div class="s-head"><h2>Work</h2><div class="pills" role="group" aria-label="Filter work">${[['all', 'All'], ['product-design', 'Product design'], ['applications', 'Apps'], ['ux-research', 'Research'], ['web-design', 'Websites'], ['branding', 'Branding']].map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div></div>
+      <div class="s-head"><h2>Work</h2><div class="pills" role="group" aria-label="Filter work">${[['all', 'All'], ['product-design', 'Product Design'], ['applications', 'Apps'], ['component-design', 'Components'], ['ux-research', 'Research'], ['web-design', 'Websites'], ['branding', 'Branding']].map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div></div>
       <div class="s-work" id="work-grid">
         <div class="s-grid bento">${BENTO.map(([id, k]) => (id === 'ai' ? aiCardHTML() : cardHTML(id, '', '', k || ''))).join('')}</div>
       </div>
@@ -315,13 +315,47 @@
     $$('.chat-mount', main).forEach((el) => { if (window.mountChat) cleanup.push(window.mountChat(el)); });
     // work filters
     const pills = $$('.pills button', main);
+    const bento = $('#work-grid .bento', main);
+    // Bento packing: every card keeps its designed size (lg 2x2, tall 1x2) unless that would leave a hole
+    // above the last row once a filter hides other cards. Then the last big card shrinks to 1x1, one at a time,
+    // until the grid packs from the top. Only the 3-column layout needs this; smaller screens don't use 2-row tiles.
+    const packBento = () => {
+      if (!bento) return;
+      const cards = $$('.card', bento);
+      cards.forEach((c) => { if (c.dataset.size === undefined) c.dataset.size = c.classList.contains('lg') ? 'lg' : c.classList.contains('tall') ? 'tall' : ''; });
+      const vis = cards.filter((c) => !c.hidden);
+      const size = new Map(vis.map((c) => [c, c.dataset.size]));
+      const cols = getComputedStyle(bento).gridTemplateColumns.split(' ').length;
+      const holes = () => {
+        const grid = []; const free = (r, c) => !(grid[r] && grid[r][c]);
+        let last = 0;
+        for (const c of vis) {
+          const s = size.get(c), w = s === 'lg' ? 2 : 1, h = s ? 2 : 1;
+          for (let r = 0, done = false; !done; r++) for (let x = 0; x + w <= cols && !done; x++) {
+            let ok = true; for (let i = 0; i < h; i++) for (let j = 0; j < w; j++) if (!free(r + i, x + j)) ok = false;
+            if (ok) { for (let i = 0; i < h; i++) { grid[r + i] = grid[r + i] || []; for (let j = 0; j < w; j++) grid[r + i][x + j] = 1; } last = Math.max(last, r + h - 1); done = true; }
+          }
+        }
+        for (let r = 0; r < last; r++) for (let x = 0; x < cols; x++) if (free(r, x)) return true;
+        // last row: empty cells are fine only after the final card, not under a 2-row tile's neighbour
+        return false;
+      };
+      if (cols === 3) {
+        const big = vis.filter((c) => size.get(c));
+        while (holes() && big.length) size.set(big.pop(), '');
+      }
+      cards.forEach((c) => { const s = c.hidden ? c.dataset.size : size.get(c); c.classList.toggle('lg', s === 'lg'); c.classList.toggle('tall', s === 'tall'); });
+    };
     pills.forEach((b) => b.addEventListener('click', () => {
       const k = b.dataset.f;
       pills.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       $$('#work-grid .card', main).forEach((c) => { c.hidden = !c.dataset.k.split(' ').includes(k); });
       const g = $('#work-grid .s-grid', main); if (g) g.hidden = !$$('.card:not([hidden])', g).length;
       $('#work-list', main).hidden = false;
+      packBento();
+      if (!reduce) $$('#work-grid .card:not([hidden])', main).forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: i * 40, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
     }));
+    if (bento) { packBento(); addEventListener('resize', packBento); cleanup.push(() => removeEventListener('resize', packBento)); }
   }
 
   /* ---------- enhancements per page ---------- */
