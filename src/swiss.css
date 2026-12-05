@@ -41,7 +41,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* hero */
 /* the name fills the width; the title heads the intro, beside the chat */
-.s-hero { padding-block: clamp(56px, 8.4vw, 120px) clamp(48px, 6.7vw, 96px); }
+.s-hero { padding-block: clamp(32px, 4.2vw, 60px) clamp(48px, 6.7vw, 96px); }
 .s-hero h1 { margin: 0; font-size: clamp(48px, 14.2vw, 200px); line-height: .9; letter-spacing: -0.06em; white-space: nowrap; }
 .s-hero-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; margin-top: clamp(48px, 8.9vw, 128px); }
 .s-sub { margin: 0; font-size: clamp(28px, 2.5vw, 36px); line-height: 1.1; letter-spacing: -0.035em; color: var(--ink); }
