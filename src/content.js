@@ -190,7 +190,7 @@ ${figPair(fig('caps-affinity-map.webp', 'Affinity map of pain points, opportunit
 
 <h2>The problem</h2>
 <p>Price changes moved in volume, and plenty could go wrong with a batch: items rejected, files on hold, submissions over a limit, price zones in conflict. Analysts needed to see what happened to each submission, understand why, and act on it without losing time or trust in the system. Every outcome needed a clear state, a clear explanation, and a clear next step.</p>
-${PT_FIGS.figure(PT_FIGS.lifecycle(), 'How a submission moves from upload to approval, and the outcomes that needed their own design. Rebuilt for this case study with made-up data; the real screens are proprietary.')}
+${PT_FIGS.figure(PT_FIGS.lifecycle(), 'How a submission moves from upload to approval, and the outcomes that needed their own design. Rebuilt for this case study with details blocked out; the real screens are proprietary.')}
 
 <h2>My role</h2>
 <p>I owned the design of the workflows, notification system, data tables, and component specifications, working with a UX architect, product managers, and engineers. As the sole design owner after the original designers left, the product’s history, and the reasoning behind its patterns, lived with me.</p>
@@ -201,13 +201,12 @@ ${PT_FIGS.figure(PT_FIGS.lifecycle(), 'How a submission moves from upload to app
   <span>Rejected</span><span>On hold</span><span>Over limit</span><span>Zero change</span><span>Multi-reason rejection</span>
 </div>
 <p><strong>Explain every rejection.</strong> Rejections show their reasons in context, including cases with multiple reasons, with dialogs for entering and reviewing the reason behind a decision.</p>
-${PT_FIGS.figure(PT_FIGS.dashboard(), 'The submissions dashboard with a multi-reason rejection open. Each reason says how many items it affects and what to do about it, so analysts can fix the 61 rejected items without redoing the 357 that went through.')}
+${PT_FIGS.figure(PT_FIGS.dashboard(), 'The submissions dashboard with a multi-reason rejection open. Each reason comes with its own next step, so analysts can fix only the items that failed without redoing the ones that went through.')}
 <p><strong>Make overrides deliberate.</strong> Where analysts could override a result, I designed explicit selection and confirmation steps so a high-stakes action was never one accidental click.</p>
 ${PT_FIGS.figure(PT_FIGS.override(), 'Overriding exceptions: analysts pick the items, give a required reason, and confirm a button that names the count.')}
 <p><strong>Show progress honestly.</strong> Uploads and processing aren’t instant, so I designed progress and processing states that let analysts know the system was working.</p>
 ${PT_FIGS.figure(PT_FIGS.progress(), 'Upload and processing states. Analysts can see which step a batch is on and leave the page, and a notification brings them back when it’s ready.')}
 <p><strong>Carry the same logic into approvals.</strong> For price tests, I designed the full life of a test: creating it, watching it process, reviewing it, and approving or denying it with a confirmation step before it completed.</p>
-${PT_FIGS.figure(PT_FIGS.priceTest(), 'A price test in review. The confirmation spells out what approving will change and when, before anything goes live.')}
 
 <h2>Notifications: connecting the states</h2>
 <p>Because processing happens in the background, analysts can’t watch every submission. I designed a notification panel to bring them back at the right moments, with a dedicated file-processing error workflow and calls to action that took analysts straight to the next step. The panel has <a href="#notification-panel">its own case study</a>.</p>

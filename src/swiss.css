@@ -586,3 +586,8 @@ main { min-height: 50vh; }
 .pf-resh { height: 36px; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: #6B717C; }
 .pf-res b { text-align: right; }
 .pf-rb { height: 10px; border-radius: 5px; background: #F0F2F6; overflow: hidden; } .pf-rb i { display: block; height: 100%; border-radius: 5px; background: #1F4FC4; }
+.pf-sk { display: inline-block; max-width: 100%; border-radius: 999px; background: #E3E7EE; vertical-align: middle; }
+.pf-sks { display: flex; flex-direction: column; gap: 9px; }
+.pf-out .pf-sks { padding-top: 4px; }
+.pf-reason .pf-sks { gap: 8px; margin: 4px 0 6px !important; }
+.pf-dh .pf-sks { gap: 10px; padding-top: 4px; }
