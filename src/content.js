@@ -427,7 +427,7 @@ ${fig('figma-swimlane.webp', 'The process at a glance: four phases, four roles a
 
 <h2>Rollout</h2>
 <p>I created a template project so every new client starts from the same structure, standardized page setup and naming, and chose a small set of plugins and wireframing kits to support the workflow.</p>
-${fig('figma-guide.webp', 'The Figma Way of Working guide, with a quick reference for each role.', 'fig-wide')}
+${fig('figma-guide.webp', 'The Figma Handoff Workflow guide, with a quick reference for each role.', 'fig-wide')}
 
 <h2>Outcome</h2>
 <p>The workflow, templates, and documentation are now used by the entire team. I trained 30+ people across roles, using role-specific instructions so each person learned only what their job needed.</p>
