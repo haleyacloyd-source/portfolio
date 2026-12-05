@@ -152,13 +152,16 @@
     const BENTO = [['homefiniti', 'lg'], ['hhhunt', 'tall'], ['ai'], ['sterling-sewn-logo'], ['personas-journey-maps'], ['scentbridge', 'tall'], ['caps', 'lg'], ['pricing-tool', 'lg'], ['mensuits'], ['notification-panel'], ['sterling-sewn-labels'], ['figma-way-of-working'], ['date-range-picker']];
     return `
     <section class="wrap s-hero">
+      <h1>Haley Cloyd</h1>
+      <div class="s-hero-row">
       <div>
-        <h1>Haley Cloyd,<br>Senior product designer for enterprise software &amp; SaaS</h1>
+        <h2 class="s-sub">Senior product designer for enterprise software &amp; SaaS</h2>
         <div class="s-intro"><p>Product designer with 9+ years of experience. I designed internal tools used by thousands of employees at <b>Lowe’s</b>, and now I lead design for <b>Homefiniti</b> at Oneil Interactive.</p>
         <p>I design <b>complex workflows</b>, <b>design systems</b> and <b>research-led</b> interfaces for data-heavy software.</p></div>
         <div class="s-actions"><a class="btn btn-solid" href="${MAILTO}">Email me</a><a class="btn btn-ghost" href="#about">About me <span class="arr">→</span></a></div>
       </div>
       ${chatHTML('home')}
+      </div>
     </section>
     <section class="wrap s-sec" id="work-list">
       <div class="s-head"><h2>Work</h2><div class="pills" role="group" aria-label="Filter work">${[['all', 'All'], ['product-design', 'Product Design'], ['web-design', 'Web Design'], ['branding', 'Branding'], ['ux-research', 'Research']].map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div></div>
