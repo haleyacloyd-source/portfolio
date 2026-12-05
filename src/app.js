@@ -161,7 +161,7 @@
       ${chatHTML('home')}
     </section>
     <section class="wrap s-sec" id="work-list">
-      <div class="s-head"><h2>Work</h2><div class="pills" role="group" aria-label="Filter work">${[['all', 'All'], ['product-design', 'Product Design'], ['applications', 'Apps'], ['component-design', 'Components'], ['ux-research', 'Research'], ['web-design', 'Websites'], ['branding', 'Branding']].map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div></div>
+      <div class="s-head"><h2>Work</h2><div class="pills" role="group" aria-label="Filter work">${[['all', 'All'], ['product-design', 'Product Design'], ['web-design', 'Web Design'], ['branding', 'Branding'], ['ux-research', 'Research']].map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div></div>
       <div class="s-work" id="work-grid">
         <div class="s-grid bento">${BENTO.map(([id, k]) => (id === 'ai' ? aiCardHTML() : cardHTML(id, '', '', k || ''))).join('')}</div>
       </div>
