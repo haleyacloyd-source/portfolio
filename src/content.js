@@ -471,7 +471,7 @@ ${fig('figma-guide.webp', 'The Figma Handoff Workflow guide, with a quick refere
 <p><strong>One clear next step on every page.</strong> I mapped each page template to what the buyer is thinking on that page, then gave it one primary action and only one or two lower-commitment options. The homepage leads to available homes, a community page to that community’s homes, and a home’s page to scheduling a tour. Texting stays one click away everywhere.</p>
 ${fig('hh/community.webp', 'A community page: key facts in one row, the New Home Advisor beside the description, and Schedule a Tour pinned in the section bar.', 'fig-scroll')}
 <p><strong>Start with two questions.</strong> Instead of a contact form, the homepage asks when the buyer wants to move and where. Each answer narrows the homes they see next, so the first click is a choice, not a commitment.</p>
-<p><strong>Search that finishes your sentence.</strong> Search sits in the header on every page and suggests markets, communities, and floor plans as you type. List pages pair filters for location, price, size, home type, and status with a map.</p>
+<p><strong>Search that finishes your sentence.</strong> Search sits in the header on every page and suggests markets, communities, and floor plans as you type. List pages offer filters for location, price, size, home type, and status.</p>
 <figure class="fig hh-fig"><div class="hh-anim dz" style="aspect-ratio:820/520"><div class="dz-in" data-w="820" style="width:820px;height:520px"><div class="hh-srch" style="height: 520px; border-radius: 14px; overflow: hidden; background: #EAE6E0; display: flex; justify-content: center; padding-top: 64px; box-sizing: border-box;">
       <div style="width: 560px; font-family: 'Instrument Sans', Inter, sans-serif; color: #1F2A37;">
         <div style="height: 56px; border: 1.5px solid #1F2A37; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; padding: 0 18px; gap: 12px; font-size: 18px;">
@@ -498,7 +498,7 @@ ${fig('hh/community.webp', 'A community page: key facts in one row, the New Home
 <p><strong>Words that sound like HHHunt.</strong> “New Home Advisor” instead of “sales team,” “Text us” instead of “chat,” and “Calculate my payment” instead of “mortgage calculator.”</p>
 
 <h2>Outcome</h2>
-<p>HHHunt approved the designs, and engineers are building the new site on Homefiniti. It connects to their CRM and home-building systems, keeps the tools buyers rely on (texting, interactive floor plans, virtual tours, community maps, and the payment calculator), and sends listings to Zillow, Realtor.com, Homes.com, and NewHomeSource.</p>
+<p>HHHunt approved the designs, and engineers are building the new site on Homefiniti. It connects to their CRM and home-building systems, keeps the tools buyers rely on (texting, interactive floor plans, virtual tours, and the payment calculator), and sends listings to Zillow, Realtor.com, Homes.com, and NewHomeSource.</p>
 
 <h2>Reflections</h2>
 <p>The most useful thing I did was decide what each page is for before designing it. Once every template had one job, the layouts got simpler, and conversations with HHHunt moved from “can we add another button” to “which action matters most here.”</p>

@@ -9,10 +9,6 @@ const COVERS = (() => {
   const bell = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1D5FD1" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
   const appBar = (name, sub) => `<div class="cv-bar"><b>${name}</b><span>${sub}</span></div>`;
 
-  const pricingRows = [
-    [170, 'Processing', S.p], [150, 'Needs review', S.h], [130, 'Approved', S.a], [160, 'Rejected', S.r],
-    [140, 'Approved', S.a], [115, 'Approved', S.a], [135, 'Approved', S.a],
-  ];
   const notes = [
     ['Batch #2041 needs your approval', '418 items · 9:42 AM', 1], ['File processed with 2 errors', 'spring-markdowns.xlsx · 8:15 AM', 1],
     ['Exceptions flagged on Paint', '12 items · 7:58 AM', 1], ['Batch #2038 approved', 'Yesterday', 0], ['Upload complete', 'Yesterday', 0],
@@ -42,18 +38,8 @@ const COVERS = (() => {
     </div>
   </div>`;
 
-  C['pricing-tool'] = () => `<div class="cv-stage" data-w="620" data-h="400" style="background:#DCE6F2">
-    <div class="cv-back" style="left:28px;top:64px;width:520px">
-      ${appBar('PRICING', 'Submissions')}
-      ${pricingRows.map(([w, s, c]) => `<div class="cv-tr" style="grid-template-columns:2.4fr 1fr 1.1fr"><span>${skel(w)}</span><span>${skel(34)}</span><span><span style="${c}">${s}</span></span></div>`).join('')}
-    </div>
-    <div class="cv-front" style="right:28px;bottom:32px;width:300px;padding:18px 20px">
-      <div style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:#8A5300;text-transform:uppercase;letter-spacing:.05em"><span class="cv-pulse" style="background:#E39A1C"></span>Exceptions found</div>
-      <div style="margin:12px 0 10px">${skel(190, 12)}</div>
-      <div style="margin-bottom:16px">${skel(220)}</div>
-      <div style="display:flex;gap:8px"><span class="cv-btn" style="flex:1">Review exceptions</span><span class="cv-btn cv-btn-2">Skip</span></div>
-    </div>
-  </div>`;
+  // Pricing Tool: the submission lifecycle figure from the case study (pricing-figs.js), drawn on a fixed stage
+  C['pricing-tool'] = () => '<div class="cv-stage" data-w="1200" data-h="560" style="width:1200px;height:560px;background:#EDF1F7">' + PT_FIGS.lifecycle() + '</div>';
 
   C.caps = () => {
     const ver = (n, m, sel) => `<div style="padding:8px 10px;border-radius:7px;border:1px solid ${sel ? '#1D5FD1' : '#ECECEC'};background:${sel ? '#EEF3FC' : '#fff'}"><b style="font-size:11px">${n}</b><div style="font-size:10px;color:#6B6B6B;margin-top:2px">${m}</div></div>`;
