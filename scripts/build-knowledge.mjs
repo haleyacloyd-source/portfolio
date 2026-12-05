@@ -7,7 +7,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const src = fs.readFileSync(path.join(root, 'src/content.js'), 'utf8');
+// pricing-figs.js defines figure helpers that content.js calls, so it loads first (the same order as build.py).
+const src = fs.readFileSync(path.join(root, 'src/pricing-figs.js'), 'utf8') + '\n' + fs.readFileSync(path.join(root, 'src/content.js'), 'utf8');
 
 // content.js is a plain browser script; give it the globals it expects and read its constants back.
 const sandbox = { HFA_HTML: '', HFK_HTML: '', HFT_HTML: '' };
