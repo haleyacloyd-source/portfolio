@@ -645,7 +645,14 @@
     });
     root.addEventListener('pointerover', (e) => {
       const t = e.target.closest('[data-d]');
-      if (t && st.start && !st.end) { st.hover = new Date(Number(t.dataset.d)); render(); }
+      if (!t || !st.start || st.end) return;
+      const h = Number(t.dataset.d);
+      if (st.hover && st.hover.getTime() === h) return;
+      st.hover = new Date(h);
+      // Only repaint the highlight. Rebuilding the grid here replaced the day under the pointer,
+      // which fired pointerover again and swallowed the click on the end date.
+      const lo = Math.min(st.start.getTime(), h), hi = Math.max(st.start.getTime(), h);
+      root.querySelectorAll('.drp-grid [data-d]').forEach((c) => { const v = Number(c.dataset.d); c.classList.toggle('hov', v > lo && v < hi); });
     });
     render();
   }
