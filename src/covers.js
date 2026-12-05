@@ -10,14 +10,16 @@ const COVERS = (() => {
   const appBar = (name, sub) => `<div class="cv-bar"><b>${name}</b><span>${sub}</span></div>`;
 
   const pricingRows = [
-    ['Spring markdowns · Region 4', '418', 'Processing', S.p], ['Competitive match · Paint', '96', 'Needs review', S.h],
-    ['Clearance · Outdoor', '1,204', 'Approved', S.a], ['Cost increase · Fasteners', '312', 'Rejected', S.r],
-    ['Regional zone pricing', '2,860', 'Approved', S.a], ['Promo end · Tools', '77', 'Approved', S.a], ['Seasonal · Garden', '540', 'Approved', S.a],
+    [170, 'Processing', S.p], [150, 'Needs review', S.h], [130, 'Approved', S.a], [160, 'Rejected', S.r],
+    [140, 'Approved', S.a], [115, 'Approved', S.a], [135, 'Approved', S.a],
   ];
   const notes = [
     ['Batch #2041 needs your approval', '418 items · 9:42 AM', 1], ['File processed with 2 errors', 'spring-markdowns.xlsx · 8:15 AM', 1],
     ['Exceptions flagged on Paint', '12 items · 7:58 AM', 1], ['Batch #2038 approved', 'Yesterday', 0], ['Upload complete', 'Yesterday', 0],
   ];
+
+  // gray bars stand in for private details (names, numbers) on the Lowe's covers
+  const skel = (w, h = 8) => `<i style="display:inline-block;width:${w}px;max-width:100%;height:${h}px;border-radius:999px;background:#E3E7EE;vertical-align:middle"></i>`;
 
   const C = {};
 
@@ -43,12 +45,12 @@ const COVERS = (() => {
   C['pricing-tool'] = () => `<div class="cv-stage" data-w="620" data-h="400" style="background:#DCE6F2">
     <div class="cv-back" style="left:28px;top:64px;width:520px">
       ${appBar('PRICING', 'Submissions')}
-      ${pricingRows.map(([n, i, s, c]) => `<div class="cv-tr" style="grid-template-columns:2.4fr 1fr 1.1fr"><span style="font-weight:500">${n}</span><span>${i}</span><span><span style="${c}">${s}</span></span></div>`).join('')}
+      ${pricingRows.map(([w, s, c]) => `<div class="cv-tr" style="grid-template-columns:2.4fr 1fr 1.1fr"><span>${skel(w)}</span><span>${skel(34)}</span><span><span style="${c}">${s}</span></span></div>`).join('')}
     </div>
     <div class="cv-front" style="right:28px;bottom:32px;width:300px;padding:18px 20px">
-      <div style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:#8A5300;text-transform:uppercase;letter-spacing:.05em"><span class="cv-pulse" style="background:#E39A1C"></span>12 exceptions</div>
-      <div style="font-size:17px;font-weight:600;margin:8px 0 4px;letter-spacing:-.01em">Competitive match · Paint</div>
-      <div style="font-size:12px;color:#6B6B6B;margin-bottom:14px">Below margin floor on 12 of 96 items</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:#8A5300;text-transform:uppercase;letter-spacing:.05em"><span class="cv-pulse" style="background:#E39A1C"></span>Exceptions found</div>
+      <div style="margin:12px 0 10px">${skel(190, 12)}</div>
+      <div style="margin-bottom:16px">${skel(220)}</div>
       <div style="display:flex;gap:8px"><span class="cv-btn" style="flex:1">Review exceptions</span><span class="cv-btn cv-btn-2">Skip</span></div>
     </div>
   </div>`;
