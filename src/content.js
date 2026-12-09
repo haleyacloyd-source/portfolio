@@ -47,7 +47,7 @@ const WORK = [
   id: 'homefiniti', cat: 'product-design', group: 'applications',
   title: 'Homefiniti App', client: 'Oneil Interactive', year: '2026',
   tags: ['SaaS', 'Redesign', 'Design system'],
-  kicker: 'Redesigning Homefiniti, the CRM that runs about 150 home builders’ websites, from its navigation and terminology to a new component-based interface',
+  kicker: 'Redesigning Homefiniti, the CRM that runs 150+ home builders’ websites, from its navigation and terminology to a new component-based interface',
   cover: { img: 'hf-overview.webp', pos: 'left top' },
   meta: [
     ['Role', 'Senior Product Designer, Oneil Interactive'],
@@ -57,7 +57,7 @@ const WORK = [
   ],
   body: `
 <h2>Overview</h2>
-<p>Homefiniti is Oneil Interactive’s proprietary SaaS platform for home builders. It runs about 150 home builders’ websites and sends their listings to Zillow, Realtor.com, Homes.com, and NewHomeSource. Builders use it to manage the communities, plans, and homes for sale on their sites, update website content, manage photos and files, and review leads. Oneil’s own staff use it to build and maintain content for clients.</p>
+<p>Homefiniti is Oneil Interactive’s proprietary SaaS platform for home builders. It runs 150+ home builders’ websites and sends their listings to Zillow, Realtor.com, Homes.com, and NewHomeSource. Builders use it to manage the communities, plans, and homes for sale on their sites, update website content, manage photos and files, and review leads. Oneil’s own staff use it to build and maintain content for clients.</p>
 <p>I lead end-to-end product design for Homefiniti, and I redesigned the entire application: its navigation and information architecture, the names of its pages and features, and a component-based interface that replaces its ten-year-old admin theme. Engineers are now building the new designs. This case study walks through that work, using the navigation and overview page as the main examples.</p>
 
 <h2>The challenge</h2>

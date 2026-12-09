@@ -88,7 +88,7 @@
     'sterling-sewn-labels': ['m-fill', 'thumbs/sterling-sewn-labels-card.webp', '#2E2E2E'],
   };
   const SUB = {
-    homefiniti: 'Redesigning the CRM behind about 150 home builders’ websites',
+    homefiniti: 'Redesigning the CRM behind 150+ home builders’ websites',
     'pricing-tool': 'Approval and exception workflows for high-volume price changes',
     caps: 'Design ownership of the tool that decides what goes on every store’s shelves',
     'figma-way-of-working': 'Moving an agency from Adobe XD to Figma',
@@ -177,7 +177,7 @@
   }
 
   const JOBS = [
-    ['Senior Product Designer', 'Oneil Interactive', 'Mar 2026 – Now', 'Lead design for Homefiniti, a CRM that runs about 150 home builders’ websites and their listings.'],
+    ['Senior Product Designer', 'Oneil Interactive', 'Mar 2026 – Now', 'Lead design for Homefiniti, a CRM that runs 150+ home builders’ websites and their listings.'],
     ['UX/UI Designer', 'Southbound Digital Marketing & Branding Solutions', 'Apr 2024 – Mar 2026', 'Designed and built 30+ Shopify sites, nearly all mobile-first, for client brands like MenSuits, ScentBridge, Giorgio Men’s Wear and WeddingSuits.com.'],
     ['Digital Product Designer', 'Lowe’s', 'Apr 2020 – Mar 2024', 'Sole designer for two internal merchandising tools used daily by thousands of employees, the Pricing Tool and CAPS.'],
     ['UX/UI Designer', 'Ecomdash', 'May 2017 – Apr 2020', 'Managed the marketing website, then started designing the product with its UX director in Figma. That’s how I moved from websites to software.'],
@@ -206,7 +206,7 @@
     return `
     <section class="wrap ab-hero">
       <div class="ab-txt"><h1>Hi, I’m Haley. I design the tools people rely on to get their work done.</h1>
-        <p>For more than nine years I’ve designed enterprise software and B2B SaaS products. At Lowe’s, I designed internal tools that thousands of employees use every day. Now I lead design for Homefiniti, the CRM that runs about 150 home builders’ websites and the listings they send to Zillow and Realtor.com.</p>
+        <p>For more than nine years I’ve designed enterprise software and B2B SaaS products. At Lowe’s, I designed internal tools that thousands of employees use every day. Now I lead design for Homefiniti, the CRM that runs 150+ home builders’ websites and the listings they send to Zillow and Realtor.com.</p>
         <p>My favorite way to work is by staying close to the people who use what I design and the engineers who build it. I test early, verify often, and document every decision made.</p>
         <div class="s-actions" style="margin-top:0"><a class="btn btn-solid" href="${MAILTO}">Email me</a><a class="btn btn-ghost" href="#resume">View full resume <span class="arr">→</span></a></div></div>
       <img src="${IMG('haley-portrait-crop.webp')}" alt="Haley Cloyd">
