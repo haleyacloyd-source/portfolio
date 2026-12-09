@@ -114,7 +114,7 @@ ${fig('hf-type.webp', 'The type scale, from display headings down to captions, b
 <p>Several findings would need development or back-end work, so I recorded them for a scope decision instead of designing around them: breaking conversions out by type, keeping more than one year of analytics, reworking how scores are weighted, notifications that are per user, and remembering each user’s filters and sort order.</p>
 
 <h2>Outcome</h2>
-${stats([['−18%', 'support tickets'], ['−24%', 'onboarding time'], ['−35%', 'design QA bugs and handoff rework']])}
+${stats([['18%', 'fewer support tickets'], ['24%', 'faster onboarding'], ['35%', 'fewer design QA bugs and less handoff rework']])}
 <p>The redesign cut support tickets 18% and onboarding time 24%, and building the component library from the codebase cut design QA bugs and handoff rework 35%. I also designed a theming and configuration system that lets builders apply their own styling to website templates, turn sections on or off, and choose layouts without custom builds, which reduced custom requests 42% and dev time 29%.</p>
 <p> I took it from discovery through wireframes, which the product lead and leadership reviewed, to high-fidelity designs and a component library that the developers are building from.</p>
 
@@ -166,7 +166,7 @@ ${figPair(fig('caps-affinity-map.webp', 'Affinity map of pain points, opportunit
 <p>I produced low- and high-fidelity mockups and tested them with planners. Research findings led to adjustments before handoff.</p>
 
 <h2>Outcome</h2>
-${stats([['35%', 'faster tasks'], ['−28%', 'flow drop-off'], ['−25%', 'support tickets']])}
+${stats([['35%', 'faster tasks'], ['28%', 'less flow drop-off'], ['25%', 'fewer support tickets']])}
 <p>The redesign made planners’ tasks 35% faster, cut flow drop-off 28%, and reduced support tickets 25%. The work went through handoff to engineering, one of several handoffs over the time I owned CAPS. I can’t share the final screens because the product is proprietary.</p>
 
 <h2>Reflections</h2>
@@ -218,7 +218,7 @@ ${PT_FIGS.figure(PT_FIGS.progress(), 'Upload and processing states. Analysts can
 <p>The workflows relied on data tables built for scanning and acting on large lists, and a <a href="#date-range-picker">date range picker with presets</a>, which has its own case study. Every Lowe’s internal product started from the enterprise UI library maintained by the Design Council, where I represented the merchandising product designers. When the Pricing tool needed something the library didn’t cover, I designed a custom component that followed the library’s rules and documented it in a specification library so engineers built it consistently.</p>
 
 <h2>Outcome</h2>
-${stats([['35%', 'faster tasks'], ['−30%', 'flow drop-off'], ['−18%', 'support tickets'], ['−15%', 'accidental or incorrect overrides']])}
+${stats([['35%', 'faster tasks'], ['30%', 'less flow drop-off'], ['18%', 'fewer support tickets'], ['15%', 'fewer accidental or incorrect overrides']])}
 <p>I handed off the workflows, notification system, and components to engineering, then extended them over later phases, including a Canada variant. Over that time, tasks got 35% faster, flow drop-off fell 30%, and support tickets fell 18%. I can’t share the final screens because the product is proprietary.</p>
 
 <h2>Reflections</h2>
