@@ -688,7 +688,7 @@ const CONTACT = {
 const STATS = [
   { n: '9+', l: 'Years designing software' },
   { n: '5+', l: 'Years designing internal products' },
-  { n: '150', l: 'Home builders’ websites run by the platform I design' },
+  { n: '150+', l: 'Home builders’ websites run by the platform I design' },
   { n: '30+', l: 'People I trained on a new Figma workflow' },
 ];
 
