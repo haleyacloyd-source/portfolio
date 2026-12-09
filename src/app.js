@@ -215,7 +215,7 @@
     ${split('Experience', JOBS.map(([r, c, y, d]) => `<div class="row3"><span class="r"><b>${esc(r)}</b><span>${esc(c)}</span></span><span>${d}</span><span>${y}</span></div>`).join(''), '<a href="#resume">Full resume <span class="arr">→</span></a>')}
     ${split('Skills', ABOUT_SKILLS.map(([h, items]) => `<div class="skrow"><b>${h}</b><div class="tags">${items.map((i) => `<span>${esc(i)}</span>`).join('')}</div></div>`).join(''))}
     ${split('Software', SOFTWARE.map(([h, items]) => `<div class="skrow"><b>${h}</b><div class="tags sw-tags">${items.map(swChip).join('')}</div></div>`).join(''))}
-    ${split('Education', `<div class="row3"><span class="r"><b>${RESUME.education.school}</b><span>${RESUME.education.where}</span></span><span>${RESUME.education.degree}</span><span>${RESUME.education.year}</span></div>`)}
+    ${split('Education', `<div class="row3"><span class="r"><img class="edu-logo" src="${IMG('logos/usc-horizontal.png')}" alt="${RESUME.education.school}" width="240" height="48"><span>${RESUME.education.where}</span></span><span>${RESUME.education.degree}</span><span>${RESUME.education.year}</span></div>`)}
     ${contactHTML()}`;
   }
 
