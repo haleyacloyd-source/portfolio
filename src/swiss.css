@@ -188,7 +188,7 @@ section.stats span { font-size: 15px; color: var(--ink-2); }
 .row3 .r b { font-size: 18px; font-weight: 500; letter-spacing: -0.015em; }
 .row3 .r span, .row3 > span { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
 .row3 > span:last-child { font-size: 14px; text-align: right; }
-.row3 .r .edu-logo { width: 240px; height: auto; margin-bottom: 10px; }
+.row3 .r .edu-logo { width: 240px; height: auto; }
 @media (max-width: 760px) { .row3 { grid-template-columns: 1fr; gap: 6px; } .row3 > span:last-child { text-align: left; } }
 .skrow { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; padding-block: 22px; border-bottom: 1px solid var(--line); align-items: start; }
 .skrow b { font-size: 16px; font-weight: 500; }
