@@ -170,13 +170,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .ab-txt { display: flex; flex-direction: column; gap: 26px; }
 .ab-hero img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 28%; border-radius: var(--radius); }
 @media (max-width: 860px) { .ab-hero { grid-template-columns: 1fr; } .ab-hero img { order: -1; max-width: 420px; } }
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; padding-top: clamp(64px, 8vw, 96px); }
+section.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; padding-top: clamp(64px, 8vw, 96px); }
 /* the About page stats band: no full-width rules (those are for the stats inside case studies) */
 section.stats { border-block: 0; }
-.stats div { display: flex; flex-direction: column; gap: 8px; padding-block: 28px; border-top: 1px solid var(--line); }
-.stats b { font-size: clamp(40px, 4vw, 56px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
-.stats span { font-size: 15px; color: var(--ink-2); }
-@media (max-width: 860px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; } }
+section.stats div { display: flex; flex-direction: column; gap: 8px; padding-block: 28px; border-top: 1px solid var(--line); }
+section.stats b { font-size: clamp(40px, 4vw, 56px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+section.stats span { font-size: 15px; color: var(--ink-2); }
+@media (max-width: 860px) { section.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; } }
 .split { padding-top: clamp(72px, 8vw, 112px); display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 40px; }
 .split > div:first-child { border-top: 1.5px solid var(--ink); padding-top: 24px; }
 .split > div:first-child h2 { margin: 0; font-size: 40px; line-height: 1; letter-spacing: -0.035em; }

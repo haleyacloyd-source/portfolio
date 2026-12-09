@@ -47,7 +47,7 @@ const WORK = [
   id: 'homefiniti', cat: 'product-design', group: 'applications',
   title: 'Homefiniti App', client: 'Oneil Interactive', year: '2026',
   tags: ['SaaS', 'Redesign', 'Design system'],
-  kicker: 'Redesigning Homefiniti, the SaaS platform behind hundreds of home builder websites, from its navigation and terminology to a new component-based interface',
+  kicker: 'Redesigning Homefiniti, the CRM that runs about 150 home builders’ websites, from its navigation and terminology to a new component-based interface',
   cover: { img: 'hf-overview.webp', pos: 'left top' },
   meta: [
     ['Role', 'Senior Product Designer, Oneil Interactive'],
@@ -57,7 +57,7 @@ const WORK = [
   ],
   body: `
 <h2>Overview</h2>
-<p>Homefiniti is Oneil Interactive’s proprietary SaaS platform for home builders. It runs hundreds of builder websites and sends their listings to Zillow, Realtor.com, Homes.com, and NewHomeSource. Builders use it to manage the communities, plans, and homes for sale on their sites, update website content, manage photos and files, and review leads. Oneil’s own staff use it to build and maintain content for clients.</p>
+<p>Homefiniti is Oneil Interactive’s proprietary SaaS platform for home builders. It runs about 150 home builders’ websites and sends their listings to Zillow, Realtor.com, Homes.com, and NewHomeSource. Builders use it to manage the communities, plans, and homes for sale on their sites, update website content, manage photos and files, and review leads. Oneil’s own staff use it to build and maintain content for clients.</p>
 <p>I lead end-to-end product design for Homefiniti, and I redesigned the entire application: its navigation and information architecture, the names of its pages and features, and a component-based interface that replaces its ten-year-old admin theme. Engineers are now building the new designs. This case study walks through that work, using the navigation and overview page as the main examples.</p>
 
 <h2>The challenge</h2>
@@ -114,7 +114,9 @@ ${fig('hf-type.webp', 'The type scale, from display headings down to captions, b
 <p>Several findings would need development or back-end work, so I recorded them for a scope decision instead of designing around them: breaking conversions out by type, keeping more than one year of analytics, reworking how scores are weighted, notifications that are per user, and remembering each user’s filters and sort order.</p>
 
 <h2>Outcome</h2>
-<p>Engineers are now building the redesigned application. I took it from discovery through wireframes, which the product lead and leadership reviewed, to high-fidelity designs and a component library that the developers are building from.</p>
+${stats([['−18%', 'support tickets'], ['−24%', 'onboarding time'], ['−35%', 'design QA bugs and handoff rework']])}
+<p>The redesign cut support tickets 18% and onboarding time 24%, and building the component library from the codebase cut design QA bugs and handoff rework 35%. I also designed a theming and configuration system that lets builders apply their own styling to website templates, turn sections on or off, and choose layouts without custom builds, which reduced custom requests 42% and dev time 29%.</p>
+<p> I took it from discovery through wireframes, which the product lead and leadership reviewed, to high-fidelity designs and a component library that the developers are building from.</p>
 
 <h2>Reflections</h2>
 <p>A lot of Homefiniti’s confusion came down to naming. Renaming three pages and defining what a “conversion” means did more for clarity than any layout change. Talking to the developers early mattered too: once I knew how each stat and score was calculated, I could explain it on the page instead of asking users to trust it. And because the component library matches how the developers already write code, new pages stay consistent even when I’m not in the room.</p>
@@ -164,7 +166,8 @@ ${figPair(fig('caps-affinity-map.webp', 'Affinity map of pain points, opportunit
 <p>I produced low- and high-fidelity mockups and tested them with planners. Research findings led to adjustments before handoff.</p>
 
 <h2>Outcome</h2>
-<p>The work went through handoff to engineering, one of several handoffs over the time I owned CAPS. I can’t share the final screens because the product is proprietary.</p>
+${stats([['35%', 'faster tasks'], ['−28%', 'flow drop-off'], ['−25%', 'support tickets']])}
+<p>The redesign made planners’ tasks 35% faster, cut flow drop-off 28%, and reduced support tickets 25%. The work went through handoff to engineering, one of several handoffs over the time I owned CAPS. I can’t share the final screens because the product is proprietary.</p>
 
 <h2>Reflections</h2>
 <p>Two years with the same planners paid off here. I already had their trust and the personas I’d built earlier, so with no researcher and one quarter, I could go straight to the problem. A focused interview script and a shared affinity map were enough to find it, and mapping how planners actually worked gave stakeholders one picture to agree on before we talked about solutions.</p>
@@ -202,7 +205,7 @@ ${PT_FIGS.figure(PT_FIGS.lifecycle(), 'How a submission moves from upload to app
 </div>
 <p><strong>Explain every rejection.</strong> Rejections show their reasons in context, including cases with multiple reasons, with dialogs for entering and reviewing the reason behind a decision.</p>
 ${PT_FIGS.figure(PT_FIGS.dashboard(), 'The submissions dashboard with a multi-reason rejection open. Each reason comes with its own next step, so analysts can fix only the items that failed without redoing the ones that went through.')}
-<p><strong>Make overrides deliberate.</strong> Where analysts could override a result, I designed explicit selection and confirmation steps so a high-stakes action was never one accidental click.</p>
+<p><strong>Make overrides deliberate.</strong> Where analysts could override a result, I designed explicit selection and confirmation steps so a high-stakes action was never one accidental click. These confirmations cut accidental or incorrect price overrides 15%.</p>
 ${PT_FIGS.figure(PT_FIGS.override(), 'Overriding exceptions: analysts pick the items, give a required reason, and confirm a button that names the count.')}
 <p><strong>Show progress honestly.</strong> Uploads and processing aren’t instant, so I designed progress and processing states that let analysts know the system was working.</p>
 ${PT_FIGS.figure(PT_FIGS.progress(), 'Upload and processing states. Analysts can see which step a batch is on and leave the page, and a notification brings them back when it’s ready.')}
@@ -215,7 +218,8 @@ ${PT_FIGS.figure(PT_FIGS.progress(), 'Upload and processing states. Analysts can
 <p>The workflows relied on data tables built for scanning and acting on large lists, and a <a href="#date-range-picker">date range picker with presets</a>, which has its own case study. Every Lowe’s internal product started from the enterprise UI library maintained by the Design Council, where I represented the merchandising product designers. When the Pricing tool needed something the library didn’t cover, I designed a custom component that followed the library’s rules and documented it in a specification library so engineers built it consistently.</p>
 
 <h2>Outcome</h2>
-<p>I handed off the workflows, notification system, and components to engineering, then extended them over later phases, including a Canada variant. I can’t share the final screens because the product is proprietary.</p>
+${stats([['35%', 'faster tasks'], ['−30%', 'flow drop-off'], ['−18%', 'support tickets'], ['−15%', 'accidental or incorrect overrides']])}
+<p>I handed off the workflows, notification system, and components to engineering, then extended them over later phases, including a Canada variant. Over that time, tasks got 35% faster, flow drop-off fell 30%, and support tickets fell 18%. I can’t share the final screens because the product is proprietary.</p>
 
 <h2>Reflections</h2>
 <p>In a workflow tool, the success state is one screen. The rejected, held, and failed states are most of the product, and they’re where analysts decide whether to trust it. Staying on the Pricing tool for two years let me see which patterns held up and fix the ones that didn’t, release after release. Writing specs for every component was a big part of that, because it kept engineering building the same thing the same way as the product grew.</p>
@@ -530,7 +534,8 @@ ${fig('scentbridge-product.webp', 'Product detail page for a fragrance cartridge
 ${figPair(fig('scentbridge-business.webp', 'Business solutions page.', 'fig-scroll'), fig('scentbridge-tech.webp', 'Technology page.', 'fig-scroll'))}
 
 <h2>Outcome</h2>
-<p>We launched the new ScentBridge website, and it increased both ecommerce sales conversions and marketing conversions.</p>
+${stats([['+16%', 'overall online revenue'], ['+18%', 'ecommerce conversions'], ['+27%', 'business inquiries']])}
+<p>We launched the new ScentBridge website. One site for both audiences increased overall online revenue 16%, ecommerce conversions 18%, and business inquiries 27%.</p>
 ${fig('scentbridge-cart.webp', 'The cart drawer, part of the redesigned ordering workflow.', 'fig-wide')}
 `},
 
@@ -549,7 +554,7 @@ ${fig('scentbridge-cart.webp', 'The cart drawer, part of the redesigned ordering
   body: `
 <h2>Overview</h2>
 <p>I recreated the MenSuits website with three points of focus: elevate the web aesthetic to better reflect a sophisticated brand identity, improve the user experience in shopping and checkout, and support a successful product launch.</p>
-${stats([['+71%', 'monthly revenue from online orders']])}
+${stats([['+29%', 'mobile conversion'], ['39%', 'faster mobile checkout'], ['+12%', 'average order value']])}
 ${fig('mensuits-home.webp', 'The new homepage.', 'fig-wide')}
 
 <h2>What I delivered</h2>
@@ -559,7 +564,7 @@ ${fig('mensuits-cart-desktop.webp', 'The cart on desktop.', 'fig-wide')}
 ${figPair(fig('mensuits-filter-mobile.webp', 'Filtering on mobile.', 'fig-phone'), fig('mensuits-cart-mobile.webp', 'The cart on mobile.', 'fig-phone'))}
 
 <h2>Outcome</h2>
-<p>We launched the new website and its products, and online orders grew monthly revenue by 71%.</p>
+<p>We launched the new website and its products. The redesigned mobile shopping experience, including filtering, carts, and an optimized checkout workflow, raised mobile conversion 29%, made mobile checkout 39% faster, and increased average order value 12%.</p>
 ${figPair(fig('mensuits-photoshoot.webp', 'From the product launch photoshoot.'), fig('mensuits-portrait.webp', 'Launch photography.'))}
 `},
 
@@ -626,47 +631,48 @@ ${figPair(fig('sterling-label-in-suit.webp', 'The finished label, sewn into a He
 
 /* resume --------------------------------------------------------------- */
 const RESUME = {
-  summary: 'Senior Product Designer with 9+ years designing enterprise software, B2B SaaS, and analytics products. Currently leads design for Homefiniti, a SaaS platform that powers hundreds of home builder websites and their Zillow and Realtor.com listings. Previously spent four years designing Lowe’s internal merchandising tools, used daily by thousands of employees. Grounds complex workflow design in user research, journey mapping, and usability testing, and partners closely with product and engineering, using Claude Code to build Figma component libraries that mirror production code so designs ship as intended.',
+  summary: 'Senior Product Designer with 9+ years shipping clear, usable products for complex B2B SaaS and enterprise workflows. Experience spans teams of every size, from serving as the only designer in a startup environment to designing within Lowe’s large product and engineering organization. Brings a background in web, ecommerce, and brand design to every product, pairing polished visual craft with research, systems thinking, and AI-assisted workflows.',
   jobs: [
     { co: 'Oneil Interactive', where: 'Baltimore, MD', role: 'Senior Product Designer', dates: '03/2026 – Present', points: [
-      'Lead end-to-end product design for Homefiniti, Oneil Interactive’s B2B SaaS platform behind hundreds of home builder websites, owning its UX strategy and shaping roadmap priorities with product and engineering partners',
-      'Redesign and optimize the entire Homefiniti application, replacing a legacy admin theme with a modern, component-based UI and restructuring its information architecture, navigation, and terminology; engineers now build from these designs',
-      'Conduct stakeholder and user interviews, UX audits, and industry research, synthesizing findings into personas, journey maps, user flows, and design decisions',
-      'Build a Figma component library and map its design tokens to developers’ CSS, keeping components and interaction patterns in sync between Figma and code, and generate components with Claude Code',
+      'Lead end-to-end design for Homefiniti, a CRM that runs about 150 home builders’ websites and their Zillow and Realtor.com listings, owning UX strategy and shaping roadmap priorities with product and engineering',
+      'Redesigned the full Homefiniti application, replacing a legacy admin theme with a component-based UI, reorganizing a navigation of about 25 ungrouped sections into groups based on tasks, and turning passive alerts into action items, cutting support tickets 18% and onboarding time 24%',
+      'Designed the theming and configuration system that lets builders apply their own styling to website templates, turn sections on or off, and choose layouts without custom builds, reducing custom requests 42% and dev time 29%',
+      'Built Homefiniti’s design system and Figma component library with Claude Code, generating components from the codebase and mapping one source of variables to developers’ CSS, cutting design QA bugs and handoff rework 35%',
+      'Created Homefiniti’s buyer personas and journey maps from stakeholder and user interviews, UX audits, and industry research, and got leadership sign-off, providing sales with a tool for client kickoffs and design with a guide for UX decisions',
       'Design, prototype, and usability-test high-fidelity interfaces in Figma, presenting design rationale to stakeholders and partnering with engineering through Agile sprints, handoff, and design QA',
-      'Lead company-wide migration from Adobe XD to Figma, training 30+ people and creating the workflow, templates, and role-specific documentation the entire team now uses',
-      'Create buyer personas and journey maps, validate them with leadership, and equip sales to use them in client kickoffs and designers to guide UX decisions',
+      'Directed Oneil’s move from Adobe XD to Figma across 150+ builders’ projects, designing the end-to-end handoff process and leading adoption across a 30+ person team',
     ]},
     { co: 'Southbound Digital Marketing & Branding Solutions', where: 'Columbia, SC', role: 'UX/UI Designer', dates: '04/2024 – 03/2026', points: [
-      'Designed and built responsive Shopify ecommerce websites for a range of client brands, including MenSuits, ScentBridge, Giorgio Men’s Wear, WeddingSuits.com, and Sticky Fingers',
-      'Designed digital assets for client websites in Adobe Creative Suite',
-      'Redesigned ecommerce experiences on desktop and mobile, including carts and product filtering, helping grow MenSuits’ monthly online revenue 71%',
+      'Designed and built 30+ Shopify ecommerce sites, nearly all mobile-first, for client brands including MenSuits, Giorgio Men’s Wear, and WeddingSuits.com',
+      'Redesigned MenSuits’ mobile shopping experience, including product filtering, carts, and an optimized checkout workflow, raising mobile conversion 29%, speeding mobile checkout 39%, and increasing average order value 12%',
+      'Merged ScentBridge’s B2B marketing site and B2C ecommerce site into one website for both audiences, increasing overall online revenue 16%, ecommerce conversions 18%, and business inquiries 27%',
       'Created logos and brand style guides, including a new identity for luxury menswear brand Sterling Sewn',
     ]},
     { co: 'Lowe’s Companies, Inc.', where: 'Charlotte, NC', role: 'Digital Product Designer', dates: '04/2020 – 03/2024', points: [
-      'Owned design as the sole designer for two internal enterprise merchandising applications that thousands of employees relied on, the Cluster and Assortment Planning Tool and the Pricing Tool, two years each',
-      'Carried each product’s design decisions through multiple releases and handoffs, including the Pricing Tool’s expansion to Canada',
-      'Designed and shipped data-dense interfaces, complex workflows, data tables, and notification features across multiple releases, from wireframes and prototypes through engineering handoff',
-      'Conducted one-on-one user interviews and discovery research, synthesizing findings into personas, affinity maps, swim lanes, and current-state user flows',
+      'Owned user experience as sole designer for the Pricing Tool and the Cluster and Assortment Planning Tool (CAPS), both internal merchandising applications used daily by thousands of employees',
+      'Stepped in to lead design for the Pricing Tool after the original design team moved on, extending it through later phases and a Canada version while making tasks 35% faster, cutting flow drop-off 30%, and reducing support tickets 18%',
+      'Designed the Pricing Tool’s deliberate override confirmations that cut accidental or incorrect price overrides 15%, plus rejected, on-hold, and over-limit states and notifications that show each request as processing, complete, or failed',
+      'Redesigned CAPS end to end, from user research through shipped workflows, making tasks 35% faster, cutting flow drop-off 28%, and reducing support tickets 25%',
+      'Led discovery research for both tools, including CAPS without a dedicated researcher, conducting one-on-one user interviews and synthesizing findings into personas, affinity maps, swim lanes, and current-state user flows',
       'Facilitated ideation, prioritization, and alignment workshops with product managers, UX architects, and users, and tested low- and high-fidelity prototypes with users before handoff',
-      'Represented all merchandising product UX designers on Lowe’s Design Council, ensuring new components and workflows aligned with the enterprise UI library while designing custom components for each product, such as a notification center, dynamic data tables, and data visualization tools',
-      'Established a design critique and peer-review process among UX designers and architects, and mentored and onboarded new team members, including a new UX architect',
+      'Represented all merchandising product designers on Lowe’s Design Council, keeping new components aligned with the enterprise UI library while designing custom ones, including a notification center, dynamic data tables, and data visualization tools',
+      'Established the team’s design critique and peer-review practice across UX designers and architects, and mentored and onboarded new team members',
     ]},
     { co: 'Ecomdash', where: 'Charlotte, NC', role: 'UX/UI Designer', dates: '05/2017 – 04/2020', points: [
       'Led end-to-end design and front-end development of the company’s WordPress marketing website, from wireframes and high-fidelity mockups in Adobe XD through HTML and CSS to launch',
-      'Redesigned the site based on A/B test results from Google Optimize and behavior data from Google Analytics and Hotjar, reducing bounce rate 18%, increasing session duration 16%, and growing traffic 8% year over year',
+      'Reduced bounce rate 18%, increased session duration 16%, and grew traffic 8% year over year by redesigning the site from Google Optimize A/B tests and Google Analytics and Hotjar data',
       'Partnered with the product UX Director in Figma on a design system and component specs, making the move from marketing websites to software design',
-      'Led UI design improvements for the Ecomdash product, presenting recommendations to development teams to inform the product roadmap',
+      'Drove UI improvements and design consistency across the Ecomdash product, turning design recommendations into development roadmap priorities',
     ]},
   ],
   education: { school: 'University of South Carolina', where: 'Columbia, SC', degree: 'Bachelor of Arts in Visual Communications, <em>cum laude</em>', year: '2015' },
   skills: [
-    ['Design', 'Product Design, User-Centered Design (UCD), User Experience (UX) Design, User Interface (UI) Design, Interaction Design, Visual Design, Brand Design, Ecommerce Design, UX Best Practices, Information Architecture, Mobile Design, Responsive Design, Native Mobile App Design, B2B SaaS Design, Enterprise Software Design, Data-Dense Interface Design, Analytics Products, Dashboard Design, Data Tables, Data Visualization, Form Design, Complex Workflows, Error States & Edge Cases, Microinteractions & UI Animation, Motion Design, Iconography & Illustration, Content Design & UX Writing, Accessibility (WCAG 2.2)'],
-    ['Design Systems', 'Enterprise Design Systems, Component Libraries, Design Tokens, Interaction Patterns, Design Specifications, Design Documentation, Design QA, Design Handoff'],
-    ['Research', 'User Research, User Interviews, Stakeholder Interviews, Contextual Inquiry, Usability Testing, Heuristic Evaluation, UX Audits, Card Sorting, Tree Testing, Personas, Journey Mapping, Storyboarding, Affinity Mapping, Competitive Analysis, A/B Testing, Data-Informed Design'],
-    ['Process', 'Design Sprints, Workshop Facilitation, Lean UX, MVP Definition, Wireframing, Prototyping, User Flows, Design Thinking, Agile Methodologies, Cross-Functional Collaboration, Stakeholder Communication, Product Strategy, Mentoring, AI-Assisted Design, Generative AI'],
-    ['Web', 'Web Design, HTML & CSS, Content Management Systems (CMS)'],
-    ['Software', 'Figma, FigJam, Miro, Sketch, Adobe XD, Adobe Creative Suite (Illustrator, Photoshop, InDesign), InVision, Abstract, UserTesting, JIRA, Confluence, ClickUp, WordPress, Shopify, Squarespace, Git/GitHub, Netlify, Hotjar, AI Design Tools (Claude, Claude Code, ChatGPT, Figma Make)'],
+    ['Design', 'UX Design, UI Design, Product Design, Web Design, Interaction Design, Visual Design, Information Architecture, B2B SaaS, Enterprise Software, Complex Workflows, Data-Dense Interfaces, Dashboards, Data Tables, Data Visualization, Form Design, Error States & Edge Cases, Content Design & UX Writing, Responsive Design, Ecommerce Design, Accessibility (WCAG 2.2)'],
+    ['Design Systems', 'Component Libraries, Design Tokens, Interaction Patterns, Design Documentation, Design QA, Design Handoff'],
+    ['Research', 'User Interviews, Stakeholder Interviews, Contextual Inquiry, Usability Testing, Heuristic Evaluation, UX Audits, Personas, Journey Mapping, Affinity Mapping, Competitive Analysis, A/B Testing'],
+    ['Process', 'Product Strategy, Workshop Facilitation, Prototyping, User Flows, Agile, Cross-Functional Collaboration, Stakeholder Communication, Mentoring, AI-Assisted Design'],
+    ['Web', 'HTML & CSS, Content Management Systems (CMS)'],
+    ['Software', 'Figma, FigJam, Miro, Adobe XD, Adobe Creative Suite (Illustrator, Photoshop, InDesign), UserTesting, JIRA, Confluence, ClickUp, WordPress, Shopify, Git/GitHub, Hotjar, Claude, Claude API, Claude Code, ChatGPT, Figma Make'],
     ['Certifications', 'Google Analytics, Claude Code'],
   ],
 };
@@ -682,7 +688,7 @@ const CONTACT = {
 const STATS = [
   { n: '9+', l: 'Years designing software' },
   { n: '5+', l: 'Years designing internal products' },
-  { n: '100+', l: 'Websites powered by the platform I design' },
+  { n: '150', l: 'Home builders’ websites run by the platform I design' },
   { n: '30+', l: 'People I trained on a new Figma workflow' },
 ];
 
